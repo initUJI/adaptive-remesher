@@ -36,3 +36,17 @@ None of these models is in the 19-mesh dataset used to design the flow.
 - no failure other than the exclusions above.
 
 The result is reported as passed or failed against these thresholds, whichever it is.
+
+## Round 1 result and amendment (written after round 1, before round 2 was run)
+
+Round 1 (the 21 `showcase` models) left **1 mesh** after the exclusions fixed above: 6 files could not be
+loaded by the application's reader (`vtkGLTFReader`), 3 have no texture coordinates after loading, 2 have no
+base-colour image, and 9 use more than one textured material. One mesh cannot show that the flow
+generalizes, so the criteria are not evaluated on round 1 alone; its result is reported as it is.
+
+Round 2 widens the pool with a rule fixed now, before downloading: **every other model** of the same
+repository with the standard `glTF-Binary` variant between 0.5 MB and 25 MB whose `LICENSE.md` lists only
+`CC0-1.0` and/or `CC-BY-4.0` (41 models; `PlaysetLightTest` is left out because it also lists
+`CC-BY-NC-SA-4.0`), without the `showcase` restriction. The same exclusions, the same flow, the same
+success criteria. Round 2 is a deviation from the first plan and is reported as such; the criteria are
+evaluated on rounds 1 and 2 together and the rounds are also reported separately.

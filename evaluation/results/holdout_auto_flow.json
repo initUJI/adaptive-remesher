@@ -1,0 +1,115 @@
+{
+  "results": [
+    {
+      "model": "DamagedHelmet",
+      "category": "Hold-out",
+      "in_dataset": false,
+      "input_tris": 15452,
+      "output_tris": 3279,
+      "reduction_pct": 78.78,
+      "reduction_lowered_to_pct": 78.75,
+      "geometry_error_pct": 0.7629,
+      "runtime_s": 33.86,
+      "flow_cut_seams": false,
+      "flow_new_atlas": true,
+      "flow_bake_normal": true,
+      "textured": true,
+      "base_error_mean_pct": 4.5056,
+      "base_error_p95_pct": 28.2324,
+      "emissive_error_mean_pct": 0.0991,
+      "emissive_error_p95_pct": 0.0,
+      "normal_error_mean_deg": 11.9785,
+      "normal_error_p95_deg": 42.4231,
+      "roughness_error_mean_pct": 4.4408,
+      "roughness_error_p95_pct": 28.0431,
+      "metallic_error_mean_pct": 5.9787,
+      "metallic_error_p95_pct": 44.0325,
+      "occlusion_error_mean_pct": 2.1904,
+      "occlusion_error_p95_pct": 12.346,
+      "shading_normal_mean_deg": 4.8732,
+      "shading_normal_p95_deg": 27.5155
+    }
+  ],
+  "excluded": [
+    {
+      "model": "AnisotropyBarnLamp.glb",
+      "reason": "no texture coordinates"
+    },
+    {
+      "model": "CarConcept.glb",
+      "reason": "no texture coordinates"
+    },
+    {
+      "model": "ChronographWatch.glb",
+      "reason": "no texture coordinates"
+    },
+    {
+      "model": "CommercialRefrigerator.glb",
+      "reason": "cannot be loaded as a triangle mesh (VTKExecutionError)"
+    },
+    {
+      "model": "DiffuseTransmissionPlant.glb",
+      "reason": "3 textured materials"
+    },
+    {
+      "model": "DiffuseTransmissionTeacup.glb",
+      "reason": "2 textured materials"
+    },
+    {
+      "model": "GlassHurricaneCandleHolder.glb",
+      "reason": "2 textured materials"
+    },
+    {
+      "model": "IridescenceLamp.glb",
+      "reason": "3 textured materials"
+    },
+    {
+      "model": "IridescentDishWithOlives.glb",
+      "reason": "no base-colour image"
+    },
+    {
+      "model": "MaterialsVariantsShoe.glb",
+      "reason": "3 textured materials"
+    },
+    {
+      "model": "MosquitoInAmber.glb",
+      "reason": "2 textured materials"
+    },
+    {
+      "model": "PotOfCoals.glb",
+      "reason": "2 textured materials"
+    },
+    {
+      "model": "PotOfCoalsAnimationPointer.glb",
+      "reason": "cannot be loaded as a triangle mesh (VTKExecutionError)"
+    },
+    {
+      "model": "ScatterAnemone.glb",
+      "reason": "cannot be loaded as a triangle mesh (VTKExecutionError)"
+    },
+    {
+      "model": "ScatterPlant.glb",
+      "reason": "no texture coordinates"
+    },
+    {
+      "model": "SheenChair.glb",
+      "reason": "5 textured materials"
+    },
+    {
+      "model": "SheenWoodLeatherSofa.glb",
+      "reason": "cannot be loaded as a triangle mesh (VTKExecutionError)"
+    },
+    {
+      "model": "SpecularSilkPouf.glb",
+      "reason": "cannot be loaded as a triangle mesh (VTKExecutionError)"
+    },
+    {
+      "model": "ToyCar.glb",
+      "reason": "2 textured materials"
+    },
+    {
+      "model": "USDShaderBallForGltf.glb",
+      "reason": "no base-colour image"
+    }
+  ]
+}
