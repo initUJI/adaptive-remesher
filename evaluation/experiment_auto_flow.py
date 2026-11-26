@@ -41,7 +41,7 @@ def run(display, category, path, in_dataset=True):
         texture = rc.load_base_color_texture(path)
         if texture is not None:
             maps = MaterialMaps(base=np.ascontiguousarray(texture.to_array()))
-    has_material = maps is not None and maps.available()
+    has_material = bool(maps is not None and maps.available())
     flow = rc.auto_flow_options(source, maps is not None and maps.normal is not None, has_material, xatlas_available())
     t0 = time.perf_counter()
     res = rc.run_decimation_pipeline(
@@ -54,7 +54,7 @@ def run(display, category, path, in_dataset=True):
         ),
     )
     final, final_maps = res.mesh, None
-    textured = rc.mesh_has_texture_coords(source) and has_material
+    textured = bool(rc.mesh_has_texture_coords(source) and has_material)
     if textured and flow.new_atlas:
         final, final_maps = new_atlas(source, res.mesh, maps)
     elif textured:

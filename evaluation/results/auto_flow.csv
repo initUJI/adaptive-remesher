@@ -1,21 +1,21 @@
 model,category,in_dataset,input_tris,output_tris,reduction_pct,reduction_lowered_to_pct,geometry_error_pct,runtime_s,flow_cut_seams,flow_new_atlas,flow_bake_normal,textured,base_error_mean_pct,base_error_p95_pct,emissive_error_mean_pct,emissive_error_p95_pct,normal_error_mean_deg,normal_error_p95_deg,shading_normal_mean_deg,shading_normal_p95_deg,metallic_error_p95_pct,occlusion_error_mean_pct,roughness_error_p95_pct,occlusion_error_p95_pct,metallic_error_mean_pct,roughness_error_mean_pct
-Sculpture of man and woman (Egyptian excavation),Characters,True,59996,5998,90.0,,0.2404,22.99,True,True,False,"['base', 'emissive']",0.3269,0.9691,0.3269,0.9691,,,,,,,,,,
-"1993.165 Statuette of a Woman: ""The Stargazer""",Characters,True,15000,1498,90.01,,0.4603,25.24,True,True,True,"['base', 'normal', 'metal_rough', 'occlusion']",0.3865,1.3851,,,13.492,38.6545,0.8543,2.9667,0.0,0.294,2.9798,0.8314,0.0,0.6733
-Statuette of a Woman in Hunting Clothes,Characters,True,130504,13050,90.0,,0.1539,28.3,True,True,True,"['base', 'normal', 'metal_rough']",0.397,1.1244,,,5.3839,13.7931,0.5387,1.6685,0.0,,1.0504,,0.0,0.3701
-Barrel 03,Objects,True,1473,532,63.88,63.75,0.9711,27.58,False,True,True,"['base', 'normal', 'metal_rough']",2.0702,7.9857,,,11.4566,56.3083,2.4875,11.1457,5.0402,,39.5019,,1.8273,7.0154
-Carrot Cake,Objects,True,13790,2924,78.8,78.75,0.7657,29.59,False,True,True,"['base', 'normal', 'metal_rough']",1.1177,3.0949,,,23.0832,66.6167,5.8983,16.2213,1.52,,7.5181,,0.4229,1.8635
-Carved Wooden Elephant,Objects,True,2752,602,78.12,78.125,0.95,19.35,False,True,True,"['base', 'normal', 'metal_rough']",0.5743,1.8838,,,16.5409,44.9375,1.2988,4.7309,4.4853,,4.4853,,1.2527,1.2527
-Bolt Cutters 01,Mechanical,True,3410,443,87.01,86.875,0.6444,30.8,False,True,True,"['base', 'normal', 'metal_rough']",2.2857,8.7333,,,28.7267,68.9331,10.8542,58.9083,44.8554,,17.869,,6.5049,3.2558
-Drill 01,Mechanical,True,2926,693,76.32,76.25,0.8372,25.56,False,True,True,"['base', 'normal', 'metal_rough']",3.9073,49.6997,,,20.6164,67.7311,7.1803,48.5122,1.3461,,9.4317,,1.1396,1.7758
-Trilobite: Agnostid,Organic,True,211874,21175,90.01,,0.7993,35.03,True,True,False,['base'],0.2289,0.6945,,,,,,,,,,,,
-Blastoid: Pentremites godani (PRI 70771),Organic,True,446670,44659,90.0,,0.3431,45.99,True,True,False,"['base', 'emissive']",0.1327,0.5268,0.1327,0.5268,,,,,,,,,,
-Vertebrate: T. rex tooth (PRI 55205),Organic,True,108958,10980,89.92,,0.7359,33.8,True,True,False,['base'],0.5391,1.7688,,,,,,,,,,,,
-Loewe (lion),Organic,True,405680,40563,90.0,,0.193,43.41,False,True,False,['base'],0.3364,1.2375,,,,,,,,,,,,
+Sculpture of man and woman (Egyptian excavation),Characters,True,59996,5998,90.0,,0.2404,22.99,True,True,False,True,0.3269,0.9691,0.3269,0.9691,,,,,,,,,,
+"1993.165 Statuette of a Woman: ""The Stargazer""",Characters,True,15000,1498,90.01,,0.4603,25.24,True,True,True,True,0.3865,1.3851,,,13.492,38.6545,0.8543,2.9667,0.0,0.294,2.9798,0.8314,0.0,0.6733
+Statuette of a Woman in Hunting Clothes,Characters,True,130504,13050,90.0,,0.1539,28.3,True,True,True,True,0.397,1.1244,,,5.3839,13.7931,0.5387,1.6685,0.0,,1.0504,,0.0,0.3701
+Barrel 03,Objects,True,1473,532,63.88,63.75,0.9711,27.58,False,True,True,True,2.0702,7.9857,,,11.4566,56.3083,2.4875,11.1457,5.0402,,39.5019,,1.8273,7.0154
+Carrot Cake,Objects,True,13790,2924,78.8,78.75,0.7657,29.59,False,True,True,True,1.1177,3.0949,,,23.0832,66.6167,5.8983,16.2213,1.52,,7.5181,,0.4229,1.8635
+Carved Wooden Elephant,Objects,True,2752,602,78.12,78.125,0.95,19.35,False,True,True,True,0.5743,1.8838,,,16.5409,44.9375,1.2988,4.7309,4.4853,,4.4853,,1.2527,1.2527
+Bolt Cutters 01,Mechanical,True,3410,443,87.01,86.875,0.6444,30.8,False,True,True,True,2.2857,8.7333,,,28.7267,68.9331,10.8542,58.9083,44.8554,,17.869,,6.5049,3.2558
+Drill 01,Mechanical,True,2926,693,76.32,76.25,0.8372,25.56,False,True,True,True,3.9073,49.6997,,,20.6164,67.7311,7.1803,48.5122,1.3461,,9.4317,,1.1396,1.7758
+Trilobite: Agnostid,Organic,True,211874,21175,90.01,,0.7993,35.03,True,True,False,True,0.2289,0.6945,,,,,,,,,,,,
+Blastoid: Pentremites godani (PRI 70771),Organic,True,446670,44659,90.0,,0.3431,45.99,True,True,False,True,0.1327,0.5268,0.1327,0.5268,,,,,,,,,,
+Vertebrate: T. rex tooth (PRI 55205),Organic,True,108958,10980,89.92,,0.7359,33.8,True,True,False,True,0.5391,1.7688,,,,,,,,,,,,
+Loewe (lion),Organic,True,405680,40563,90.0,,0.193,43.41,False,True,False,True,0.3364,1.2375,,,,,,,,,,,,
 Weisshai Great White Shark,Scanned,True,5912,660,88.84,,0.5829,0.1,True,False,False,False,,,,,,,,,,,,,,
 Vegetable Garden,Scanned,True,16694,2398,85.64,85.625,0.9751,1.8,False,False,False,False,,,,,,,,,,,,,,
-"Curled Rat netsuke, test scan",Scanned,True,63998,6450,89.92,,0.729,24.32,True,True,False,['base'],0.1749,0.5334,,,,,,,,,,,,
+"Curled Rat netsuke, test scan",Scanned,True,63998,6450,89.92,,0.729,24.32,True,True,False,True,0.1749,0.5334,,,,,,,,,,,,
 Stanford Bunny (reconstruction),Scanned,True,69451,6945,90.0,,0.228,0.61,False,False,False,False,,,,,,,,,,,,,,
 Stanford Armadillo (reconstruction),Scanned,True,345944,34594,90.0,,0.1032,4.83,False,False,False,False,,,,,,,,,,,,,,
 Electrocardiograph Machine (AI-generated),Generated,True,1869988,186995,90.0,,0.0415,42.87,False,False,False,False,,,,,,,,,,,,,,
-Realistic Heart (AI-generated),Generated,True,31400,3128,90.04,,0.8272,25.18,False,True,False,['base'],0.3274,0.9663,,,,,,,,,,,,
-"Meshy AI doctor (T-pose, extra)",Generated,False,460224,45968,90.01,,0.2368,52.63,True,True,False,['base'],0.3406,1.6731,,,,,,,,,,,,
+Realistic Heart (AI-generated),Generated,True,31400,3128,90.04,,0.8272,25.18,False,True,False,True,0.3274,0.9663,,,,,,,,,,,,
+"Meshy AI doctor (T-pose, extra)",Generated,False,460224,45968,90.01,,0.2368,52.63,True,True,False,True,0.3406,1.6731,,,,,,,,,,,,

@@ -12,10 +12,7 @@
     "flow_cut_seams": true,
     "flow_new_atlas": true,
     "flow_bake_normal": false,
-    "textured": [
-      "base",
-      "emissive"
-    ],
+    "textured": true,
     "base_error_mean_pct": 0.3269,
     "base_error_p95_pct": 0.9691,
     "emissive_error_mean_pct": 0.3269,
@@ -34,12 +31,7 @@
     "flow_cut_seams": true,
     "flow_new_atlas": true,
     "flow_bake_normal": true,
-    "textured": [
-      "base",
-      "normal",
-      "metal_rough",
-      "occlusion"
-    ],
+    "textured": true,
     "base_error_mean_pct": 0.3865,
     "base_error_p95_pct": 1.3851,
     "normal_error_mean_deg": 13.492,
@@ -66,11 +58,7 @@
     "flow_cut_seams": true,
     "flow_new_atlas": true,
     "flow_bake_normal": true,
-    "textured": [
-      "base",
-      "normal",
-      "metal_rough"
-    ],
+    "textured": true,
     "base_error_mean_pct": 0.397,
     "base_error_p95_pct": 1.1244,
     "normal_error_mean_deg": 5.3839,
@@ -95,11 +83,7 @@
     "flow_cut_seams": false,
     "flow_new_atlas": true,
     "flow_bake_normal": true,
-    "textured": [
-      "base",
-      "normal",
-      "metal_rough"
-    ],
+    "textured": true,
     "base_error_mean_pct": 2.0702,
     "base_error_p95_pct": 7.9857,
     "normal_error_mean_deg": 11.4566,
@@ -124,11 +108,7 @@
     "flow_cut_seams": false,
     "flow_new_atlas": true,
     "flow_bake_normal": true,
-    "textured": [
-      "base",
-      "normal",
-      "metal_rough"
-    ],
+    "textured": true,
     "base_error_mean_pct": 1.1177,
     "base_error_p95_pct": 3.0949,
     "normal_error_mean_deg": 23.0832,
@@ -153,11 +133,7 @@
     "flow_cut_seams": false,
     "flow_new_atlas": true,
     "flow_bake_normal": true,
-    "textured": [
-      "base",
-      "normal",
-      "metal_rough"
-    ],
+    "textured": true,
     "base_error_mean_pct": 0.5743,
     "base_error_p95_pct": 1.8838,
     "normal_error_mean_deg": 16.5409,
@@ -182,11 +158,7 @@
     "flow_cut_seams": false,
     "flow_new_atlas": true,
     "flow_bake_normal": true,
-    "textured": [
-      "base",
-      "normal",
-      "metal_rough"
-    ],
+    "textured": true,
     "base_error_mean_pct": 2.2857,
     "base_error_p95_pct": 8.7333,
     "normal_error_mean_deg": 28.7267,
@@ -211,11 +183,7 @@
     "flow_cut_seams": false,
     "flow_new_atlas": true,
     "flow_bake_normal": true,
-    "textured": [
-      "base",
-      "normal",
-      "metal_rough"
-    ],
+    "textured": true,
     "base_error_mean_pct": 3.9073,
     "base_error_p95_pct": 49.6997,
     "normal_error_mean_deg": 20.6164,
@@ -240,9 +208,7 @@
     "flow_cut_seams": true,
     "flow_new_atlas": true,
     "flow_bake_normal": false,
-    "textured": [
-      "base"
-    ],
+    "textured": true,
     "base_error_mean_pct": 0.2289,
     "base_error_p95_pct": 0.6945
   },
@@ -259,10 +225,7 @@
     "flow_cut_seams": true,
     "flow_new_atlas": true,
     "flow_bake_normal": false,
-    "textured": [
-      "base",
-      "emissive"
-    ],
+    "textured": true,
     "base_error_mean_pct": 0.1327,
     "base_error_p95_pct": 0.5268,
     "emissive_error_mean_pct": 0.1327,
@@ -281,9 +244,7 @@
     "flow_cut_seams": true,
     "flow_new_atlas": true,
     "flow_bake_normal": false,
-    "textured": [
-      "base"
-    ],
+    "textured": true,
     "base_error_mean_pct": 0.5391,
     "base_error_p95_pct": 1.7688
   },
@@ -300,9 +261,7 @@
     "flow_cut_seams": false,
     "flow_new_atlas": true,
     "flow_bake_normal": false,
-    "textured": [
-      "base"
-    ],
+    "textured": true,
     "base_error_mean_pct": 0.3364,
     "base_error_p95_pct": 1.2375
   },
@@ -349,9 +308,7 @@
     "flow_cut_seams": true,
     "flow_new_atlas": true,
     "flow_bake_normal": false,
-    "textured": [
-      "base"
-    ],
+    "textured": true,
     "base_error_mean_pct": 0.1749,
     "base_error_p95_pct": 0.5334
   },
@@ -413,9 +370,7 @@
     "flow_cut_seams": false,
     "flow_new_atlas": true,
     "flow_bake_normal": false,
-    "textured": [
-      "base"
-    ],
+    "textured": true,
     "base_error_mean_pct": 0.3274,
     "base_error_p95_pct": 0.9663
   },
@@ -432,9 +387,7 @@
     "flow_cut_seams": true,
     "flow_new_atlas": true,
     "flow_bake_normal": false,
-    "textured": [
-      "base"
-    ],
+    "textured": true,
     "base_error_mean_pct": 0.3406,
     "base_error_p95_pct": 1.6731
   }
