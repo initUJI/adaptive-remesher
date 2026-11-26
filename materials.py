@@ -893,14 +893,18 @@ def bake_material_maps(
     )
 
 
+NEW_ATLAS_SIZE = 2048
+
+
 def new_atlas(high: pv.PolyData, result: pv.PolyData, maps: MaterialMaps, size: Optional[int] = None,
               progress: Optional[Callable[[float], None]] = None):
     """The result of a decimation with a new texture layout and its maps: `result` is
     parameterized again with xatlas (`reparametrize`: a few large charts packed without
     overlap, no face stretched across a seam) and every map of `high`'s material is
-    baked onto it (`bake_material_maps`). At the size of the model's own maps (up to
-    2048 pixels) unless `size` says otherwise. Needs the optional `xatlas` package.
-    Returns (mesh with the new UV, MaterialMaps)."""
-    size = default_bake_size(maps) if size is None else size
+    baked onto it (`bake_material_maps`). At `NEW_ATLAS_SIZE` pixels unless `size` says
+    otherwise: xatlas covers less of the square than most source atlases, so at the size of
+    a 1024-pixel source the new layout has fewer texels per area and the colour error doubles.
+    Needs the optional `xatlas` package. Returns (mesh with the new UV, MaterialMaps)."""
+    size = NEW_ATLAS_SIZE if size is None else size
     low = reparametrize(result, size=size)
     return low, bake_material_maps(high, low, maps, size=size, progress=progress)

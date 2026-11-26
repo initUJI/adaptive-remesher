@@ -106,6 +106,41 @@ def save_texture_with_mesh(
 SEAM_FREEZE_LIMIT = 0.15
 
 
+@dataclass
+class AutoFlow:
+    """The options the automatic flow chooses for a model (see `auto_flow_options`)."""
+
+    engine: int
+    auto_error_protection: bool
+    error_max_iterations: int
+    lower_reduction_if_needed: bool
+    protect_uv_seams: bool
+    cut_seams: bool
+    bake_normal_map: bool
+    new_atlas: bool
+
+
+def auto_flow_options(mesh: pv.PolyData, has_normal_map: bool, has_material: bool, xatlas_ok: bool) -> AutoFlow:
+    """What the automatic flow does with `mesh`, from what the evaluation found best: the
+    QEM engine (it reaches the requested reduction), error validation with the reduction
+    lowered when the limit cannot be met, UV seams cut along when they cover few vertices
+    (`should_cut_uv_seams`) and never frozen, the normal map baked after decimating when the
+    model has one, and a new texture atlas on export when xatlas is installed and the model
+    is textured (it has UV and a material). The requested reduction and the error limit are
+    not part of it: they are the user's."""
+    has_uv = mesh_has_texture_coords(mesh)
+    return AutoFlow(
+        engine=ENGINE_QEM,
+        auto_error_protection=True,
+        error_max_iterations=3,
+        lower_reduction_if_needed=True,
+        protect_uv_seams=False,
+        cut_seams=bool(has_uv and should_cut_uv_seams(mesh)),
+        bake_normal_map=bool(has_uv and has_normal_map),
+        new_atlas=bool(xatlas_ok and has_uv and has_material),
+    )
+
+
 def seam_vertex_fraction(mesh: pv.PolyData) -> float:
     """Share of `mesh`'s vertices that sit on UV seams (0 without UV)."""
     if not mesh_has_texture_coords(mesh) or mesh.n_points == 0:

@@ -4,6 +4,17 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Evaluated (automatic flow) / Changed (new atlas size)
+- `remesh_core.auto_flow_options` holds the flow's decisions (the app and the evaluation use the
+  same function); `experiment_auto_flow.py` runs the whole chain with it on the 19 meshes (and
+  an optional extra OBJ through `ADAPTIVE_REMESHER_EXTRA_OBJ`): all within 1% (max 0.98%), median
+  reduction 90.0% (min 63.9%), colour 0.39% median on the 14 textured meshes, shading-normal angle
+  2.5 deg median (95th pct 11.1, worst 10.9), median 25.6 s per mesh (max 46 s); the extra AI
+  model (460,224 tris): 90.0%, 0.24% geometric, 0.34% colour, 53 s.
+- `new_atlas` always bakes at `NEW_ATLAS_SIZE` = 2048 px: baking at the size of a 1024 px source
+  gave twice the colour error (0.72% vs 0.40% median) because xatlas covers less of the square than
+  the source atlases.
+
 ### Added (automatic flow)
 - "Automatic flow (choose the options from the model)" (on by default; `_apply_auto_flow`): for
   each loaded model it sets the QEM engine, error validation with the reduction lowered when

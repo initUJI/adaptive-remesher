@@ -811,7 +811,9 @@ source removes it: 0.40% colour and 2.5 deg shading-normal error (medians, 13 / 
 when exporting (checkbox `new_atlas_cb`, also in batch) and not at every Apply. `bake_material_maps`
 bakes the normal map with all candidates together (`_bake`, shared work) and keeps the best.
 
-**Automatic flow (`_apply_auto_flow`).** One checkbox that applies, per loaded model, the choices the
+**Automatic flow (`auto_flow_options`, `_apply_auto_flow`).** The decisions are in `remesh_core.auto_flow_options`
+(used by the app and by `experiment_auto_flow.py`, which evaluates the whole chain: all 19 meshes within 1%,
+colour 0.39% and shading normals 2.5 deg median); `new_atlas` bakes at 2048 px (`NEW_ATLAS_SIZE`). One checkbox that applies, per loaded model, the choices the
 evaluation supports: QEM (reaches the requested reduction; DecimatePro stops at a median 68%),
 error validation + `lower_reduction_if_needed`, `should_cut_uv_seams` (cut at <15% seam vertices,
 nothing on a fragmented atlas, no freezing), `best_normal_map` when there is a normal map, bake

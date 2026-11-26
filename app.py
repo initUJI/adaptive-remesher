@@ -66,6 +66,7 @@ from remesh_core import (
     SEAM_FREEZE_LIMIT,
     seam_protection_limits_reduction,
     seam_vertex_fraction,
+    auto_flow_options,
     should_cut_uv_seams,
     transfer_texture_coords,
     uv_seam_point_mask,
@@ -873,29 +874,27 @@ class AdaptiveRemesherWindow(QMainWindow):
         error limit are the user's. Says what it chose in the stats."""
         if not self.auto_flow_cb.isChecked() or mesh is None:
             return
-        self.engine_combo.setCurrentIndex(ENGINE_QEM)
-        self.auto_error_cb.setChecked(True)
-        self.error_max_iterations_spin.setValue(3)
-        self.lower_reduction_cb.setChecked(True)
-        has_uv = mesh_has_texture_coords(mesh)
-        has_material = self.maps is not None and self.maps.available() or self.texture is not None
-        chosen = ["QEM engine", "error limit with the reduction lowered when needed"]
-        if has_uv:
-            self._seam_auto = True  # the per-file policy of the batch export follows the flow too
-            self.protect_uv_seams_cb.setChecked(False)
-            self.cut_seams_cb.setChecked(should_cut_uv_seams(mesh))
-            chosen.append(
-                "UV seams cut along after decimating" if self.cut_seams_cb.isChecked()
-                else "UV seams left alone (fragmented atlas)"
-            )
         has_normal_map = self.maps is not None and self.maps.normal is not None
-        self.auto_bake_cb.setChecked(has_normal_map)
-        if has_normal_map:
+        has_material = self.maps is not None and self.maps.available() or self.texture is not None
+        flow = auto_flow_options(mesh, has_normal_map, bool(has_material), xatlas_available())
+        self.engine_combo.setCurrentIndex(flow.engine)
+        self.auto_error_cb.setChecked(flow.auto_error_protection)
+        self.error_max_iterations_spin.setValue(flow.error_max_iterations)
+        self.lower_reduction_cb.setChecked(flow.lower_reduction_if_needed)
+        chosen = ["QEM engine", "error limit with the reduction lowered when needed"]
+        if mesh_has_texture_coords(mesh):
+            self._seam_auto = True  # the per-file policy of the batch export follows the flow too
+            self.protect_uv_seams_cb.setChecked(flow.protect_uv_seams)
+            self.cut_seams_cb.setChecked(flow.cut_seams)
+            chosen.append(
+                "UV seams cut along after decimating" if flow.cut_seams else "UV seams left alone (fragmented atlas)"
+            )
+        self.auto_bake_cb.setChecked(flow.bake_normal_map)
+        if flow.bake_normal_map:
             chosen.append("normal map baked after decimating")
         self.bake_size_combo.setCurrentText("Auto")
-        wants_atlas = bool(xatlas_available() and has_uv and has_material)
-        self.new_atlas_cb.setChecked(wants_atlas)
-        if wants_atlas:
+        self.new_atlas_cb.setChecked(flow.new_atlas)
+        if flow.new_atlas:
             chosen.append("new texture atlas on export")
         self.stats_label.setText(self.stats_label.text() + "\nAutomatic flow: " + ", ".join(chosen) + ".")
         self._refresh_availability()

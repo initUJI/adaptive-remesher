@@ -146,6 +146,16 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   (centroids): 85.4-96.9%. Both sides, 9 meshes: 89-101% (median 95.7%); no mesh is
   below the 1% threshold in the application and above it in the reference. Run:
   `python -u -m evaluation.experiment_error_sampling`.
+- **`experiment_auto_flow.py`** — the whole chain with the options of `auto_flow_options` (the
+  application's "Automatic flow") on the 19 meshes: pipeline (QEM, 90%, 1%, lowering of the
+  reduction), UV transfer (cut at seams when the flow says so), `best_normal_map`, and a new
+  2048 px xatlas atlas with every map baked. All 19 within 1% (max 0.98%); reduction median 90.0%
+  (min 63.9%, 6 lowered); cut at seams on 8, normal bake on 7, new atlas on the 14 textured
+  (the heart has a texture); colour 0.39% median (95th pct 1.31, worst 3.91 on the drill),
+  shading normals 2.5 deg (95th pct 11.1, worst 10.9), roughness 1.8%, metallic 1.1%; time
+  median 25.6 s, max 46 s. An optional extra OBJ (`ADAPTIVE_REMESHER_EXTRA_OBJ`, e.g. an
+  AI-generated Meshy model of 460,224 tris): 90.0%, 0.24% geometric, 0.34% colour, 53 s.
+  Run: `python -u -m evaluation.experiment_auto_flow`.
 - **`experiment_engine_comparison.py`** — vtkDecimatePro vs. QEM, same
   settings, all 19 models, no protection (isolates the engine choice).
   **Finding, now fixed** (`remesh_core.py`'s `_weld_if_fully_disconnected`,

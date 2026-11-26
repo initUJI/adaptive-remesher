@@ -28,6 +28,7 @@ from remesh_core import (
     save_texture_with_mesh,
     seam_protection_limits_reduction,
     seam_vertex_fraction,
+    auto_flow_options,
     should_cut_uv_seams,
     transfer_texture_coords,
     uv_seam_point_mask,
@@ -820,3 +821,14 @@ def test_dense_error_sampling_never_reports_less_than_the_centroid():
     assert dense.shape == centre.shape and points.shape == (coarse.n_cells, 3)
     assert np.all(dense >= centre - 1e-12)
     assert dense.max() > centre.max()  # big faces bulge between centre and corners
+
+
+def test_auto_flow_options_follow_the_model(sphere_mesh, uv_seam_mesh):
+    plain = auto_flow_options(sphere_mesh, has_normal_map=False, has_material=False, xatlas_ok=True)
+    assert plain.engine == ENGINE_QEM and plain.auto_error_protection and plain.lower_reduction_if_needed
+    assert not plain.protect_uv_seams and not plain.cut_seams and not plain.bake_normal_map and not plain.new_atlas
+
+    textured = auto_flow_options(uv_seam_mesh, has_normal_map=True, has_material=True, xatlas_ok=True)
+    assert textured.bake_normal_map and textured.new_atlas and not textured.protect_uv_seams
+    assert not auto_flow_options(uv_seam_mesh, True, True, xatlas_ok=False).new_atlas  # needs xatlas
+    assert not auto_flow_options(uv_seam_mesh, True, has_material=False, xatlas_ok=True).new_atlas
