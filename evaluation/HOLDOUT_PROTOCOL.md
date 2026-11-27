@@ -39,9 +39,10 @@ The result is reported as passed or failed against these thresholds, whichever i
 
 ## Round 1 result and amendment (written after round 1, before round 2 was run)
 
-Round 1 (the 21 `showcase` models) left **1 mesh** after the exclusions fixed above: 6 files could not be
-loaded by the application's reader (`vtkGLTFReader`), 3 have no texture coordinates after loading, 2 have no
-base-colour image, and 9 use more than one textured material. One mesh cannot show that the flow
+Round 1 (the 21 `showcase` models) left **1 mesh** after the exclusions fixed above: 5 files could not be
+loaded by the application's reader (`vtkGLTFReader`), 4 have no texture coordinates after loading, 2 have no
+base-colour image, and 9 use more than one textured material. (A first version of this paragraph said 6 and 3
+for the first two counts; the counts above are the right ones.) One mesh cannot show that the flow
 generalizes, so the criteria are not evaluated on round 1 alone; its result is reported as it is.
 
 Round 2 widens the pool with a rule fixed now, before downloading: **every other model** of the same
@@ -50,3 +51,16 @@ repository with the standard `glTF-Binary` variant between 0.5 MB and 25 MB whos
 `CC-BY-NC-SA-4.0`), without the `showcase` restriction. The same exclusions, the same flow, the same
 success criteria. Round 2 is a deviation from the first plan and is reported as such; the criteria are
 evaluated on rounds 1 and 2 together and the rounds are also reported separately.
+
+## Loader fix after round 1 (written before the runs that follow)
+
+Two of the exclusions were limitations of the application's loader and not of the models. All 5 files that could
+not be loaded list, in `extensionsRequired`, an appearance extension that `vtkGLTFReader` does not implement
+(transmission, specular, sheen, volume, texture transform, WebP), and the reader refuses such files although the
+extension only changes the shading; and 4 files lose their texture coordinates when VTK merges meshes that do not
+all have the same attributes. The application now falls back to its own glTF geometry reader (`gltf_mesh.py`),
+which reads the triangles, node transforms and texture coordinates directly and ignores appearance extensions
+(it refuses Draco, meshopt and GPU instancing). On three files that VTK reads, it gives the same triangles and
+the same (position, texture coordinate) pairs. The automatic flow is **not** changed. Rounds 1 and 2 are run again
+with the fixed loader; the earlier round-1 run (1 mesh kept) is superseded and is mentioned in the paper only as
+the reason for the fix. Models with more than one textured material stay excluded.

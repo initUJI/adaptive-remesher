@@ -841,12 +841,42 @@ class PipelineResult:
     reduction_lowered_to_pct: Optional[float] = None
 
 
+def _read_surface(path: str) -> pv.PolyData:
+    """The triangle surface of a file. For a .gltf/.glb the own reader (`gltf_mesh`) takes over when
+    VTK's cannot read the file (it refuses files that require an extension it does not implement,
+    although those only change the shading) or when VTK's merged mesh has lost the texture
+    coordinates that the file declares (meshes with different attributes)."""
+    is_gltf = path.lower().endswith((".gltf", ".glb"))
+    try:
+        mesh = pv.read(path).extract_surface(algorithm="dataset_surface").triangulate()
+        ensure_active_texture_coords(mesh)
+        if is_gltf and not mesh_has_texture_coords(mesh):
+            from gltf_mesh import read_gltf_mesh
+
+            try:
+                own = read_gltf_mesh(path)
+            except Exception:
+                return mesh
+            if mesh_has_texture_coords(own):
+                return own
+        return mesh
+    except Exception:
+        if not is_gltf:
+            raise
+        from gltf_mesh import read_gltf_mesh
+
+        try:
+            return read_gltf_mesh(path)
+        except Exception as exc:
+            raise ValueError(f"The file could not be read as a glTF mesh: {exc}") from exc
+
+
 def load_and_prepare_mesh(path: str, clean: Optional[CleanSettings]) -> pv.PolyData:
     """Loads a surface mesh from `path`, activates its UV if present but
     unflagged, and optionally cleans it with `clean`. Raises ValueError
     if the file doesn't contain a valid surface mesh or if cleanup
     leaves it empty."""
-    mesh = pv.read(path).extract_surface(algorithm="dataset_surface").triangulate()
+    mesh = _read_surface(path)
     if mesh.n_points == 0 or mesh.n_cells == 0:
         raise ValueError("The file does not contain a valid surface mesh.")
     ensure_active_texture_coords(mesh)
