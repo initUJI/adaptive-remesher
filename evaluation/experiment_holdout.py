@@ -3,7 +3,8 @@
 Runs `experiment_auto_flow.run` (the flow exactly as in the application, 90% request, 1% limit) on
 every .glb of the folder given by ADAPTIVE_REMESHER_HOLDOUT, after the exclusions fixed in the
 protocol: a file that cannot be loaded as a triangle mesh, fewer than 1,000 triangles, no texture
-coordinates or no base-colour image, or more than one textured material. Each exclusion is recorded
+coordinates or no base-colour image (a model with several textured materials is no longer
+excluded: the application bakes all of them, see HOLDOUT_PROTOCOL.md). Each exclusion is recorded
 with its reason. Nothing is tuned.
 
 Run: python -u evaluation/experiment_holdout.py   (or import `main`)
@@ -18,7 +19,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import remesh_core as rc  # noqa: E402
-from materials import load_material_maps  # noqa: E402
+from materials import load_material_set  # noqa: E402
 from evaluation.experiment_auto_flow import run  # noqa: E402
 
 RESULTS_DIR = os.path.join(os.path.dirname(__file__), "results")
@@ -43,12 +44,9 @@ def exclusion_reason(path: str):
         return f"fewer than {MIN_TRIANGLES} triangles ({source.n_cells})"
     if not rc.mesh_has_texture_coords(source):
         return "no texture coordinates"
-    maps = load_material_maps(path)
-    if maps is None or maps.base is None:
+    materials = load_material_set(path)
+    if materials is None or "base" not in materials.available():
         return "no base-colour image"
-    n = textured_materials(path)
-    if n > 1:
-        return f"{n} textured materials"
     return None
 
 

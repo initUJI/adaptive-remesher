@@ -841,12 +841,31 @@ class PipelineResult:
     reduction_lowered_to_pct: Optional[float] = None
 
 
+def _gltf_material_count(path: str) -> int:
+    """Number of materials a .gltf/.glb declares (0 when it cannot be read)."""
+    try:
+        from materials import _read_gltf
+
+        doc, _ = _read_gltf(path)
+        return len((doc or {}).get("materials", []))
+    except Exception:
+        return 0
+
+
 def _read_surface(path: str) -> pv.PolyData:
     """The triangle surface of a file. For a .gltf/.glb the own reader (`gltf_mesh`) takes over when
     VTK's cannot read the file (it refuses files that require an extension it does not implement,
     although those only change the shading) or when VTK's merged mesh has lost the texture
     coordinates that the file declares (meshes with different attributes)."""
     is_gltf = path.lower().endswith((".gltf", ".glb"))
+    if is_gltf and _gltf_material_count(path) > 1:
+        # Only the own reader keeps which material each face has (cell data `material_id`).
+        from gltf_mesh import read_gltf_mesh
+
+        try:
+            return read_gltf_mesh(path)
+        except Exception:
+            pass
     try:
         mesh = pv.read(path).extract_surface(algorithm="dataset_surface").triangulate()
         ensure_active_texture_coords(mesh)
@@ -881,6 +900,7 @@ def load_and_prepare_mesh(path: str, clean: Optional[CleanSettings]) -> pv.PolyD
         raise ValueError("The file does not contain a valid surface mesh.")
     ensure_active_texture_coords(mesh)
     if clean is not None:
+        before = mesh
         mesh = clean_mesh(
             mesh,
             clean.min_component_pct,
@@ -888,6 +908,11 @@ def load_and_prepare_mesh(path: str, clean: Optional[CleanSettings]) -> pv.PolyD
             clean.max_hole_size,
             clean.fix_orientation,
         )
+        if "material_id" in before.cell_data and mesh.n_cells:
+            # Cleaning rebuilds the faces: give each the material of the nearest face of the original.
+            centres = lambda m: np.asarray(m.points)[np.asarray(m.regular_faces)].mean(axis=1)
+            _, near = cKDTree(centres(before)).query(centres(mesh))
+            mesh.cell_data["material_id"] = np.asarray(before.cell_data["material_id"])[near]
         if mesh.n_points == 0 or mesh.n_cells == 0:
             raise ValueError(
                 "Cleanup left the mesh empty (fragment threshold too "

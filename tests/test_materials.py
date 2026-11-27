@@ -346,3 +346,51 @@ def test_new_atlas_gives_the_result_its_own_uv_and_maps():
     assert low.active_texture_coordinates is not None
     assert new_maps.base.shape == (128, 128, 3) and new_maps.normal.shape == (128, 128, 3)
     assert default_bake_size(MaterialMaps(base=np.zeros((4096, 4096, 3), np.uint8))) == 2048
+
+
+def _two_material_plane():
+    """A plane whose left half has a red texture and whose right half a blue one (same UV square)."""
+    plane = pv.Plane(i_resolution=8, j_resolution=8).triangulate()
+    plane.active_texture_coordinates = np.asarray(plane.points)[:, :2] + 0.5
+    centre_x = np.asarray(plane.points)[np.asarray(plane.regular_faces)][:, :, 0].mean(axis=1)
+    plane.cell_data["material_id"] = (centre_x > 0).astype(np.int32)
+    red = np.zeros((16, 16, 3), np.uint8)
+    red[..., 0] = 220
+    blue = np.zeros((16, 16, 3), np.uint8)
+    blue[..., 2] = 220
+    from materials import MaterialMaps, MaterialSet
+
+    return plane, MaterialSet([MaterialMaps(base=red), MaterialMaps(base=blue)])
+
+
+def test_material_set_picks_the_material_of_the_face_and_uses_factors_where_a_map_is_missing():
+    from materials import MaterialMaps, MaterialSet, face_materials
+
+    plane, materials = _two_material_plane()
+    ids = face_materials(plane)
+    sample = materials.sampler("base", ids)
+    uv = np.full((2, 2), 0.5)
+    left, right = np.flatnonzero(ids == 0)[0], np.flatnonzero(ids == 1)[0]
+    values = sample(np.array([left, right]), uv)
+    assert values[0, 0] > 200 and values[0, 2] < 20 and values[1, 2] > 200 and values[1, 0] < 20
+
+    plain = MaterialSet([MaterialMaps(base=materials.materials[0].base), MaterialMaps(factors={"baseColorFactor": [0.0, 1.0, 0.0, 1.0]})])
+    green = plain.sampler("base", ids)(np.array([right]), uv[:1])[0]
+    assert green[1] > 250 and green[0] < 5  # no image: the base-colour factor (in sRGB)
+    assert plain.sampler("normal", ids) is None and plain.textured() == [0]
+
+
+@pytest.mark.skipif(not xatlas_available(), reason="xatlas is not installed")
+def test_new_atlas_bakes_every_material_of_a_set():
+    from materials import map_errors, new_atlas
+
+    plane, materials = _two_material_plane()
+    bare = pv.PolyData(np.asarray(plane.points).copy(), plane.faces.copy())
+    low, baked = new_atlas(plane, decimate_qem(bare, 0.5, True, False, 1.0, False), materials, size=128)
+
+    # Both halves keep their own colour: the baked map has red and blue texels.
+    red = (baked.base[..., 0] > 150) & (baked.base[..., 2] < 60)
+    blue = (baked.base[..., 2] > 150) & (baked.base[..., 0] < 60)
+    assert red.sum() > 100 and blue.sum() > 100
+    # And the appearance error against the source's set is small, not that of one material for all.
+    assert map_errors(plane, low, baked, n=2000, source_maps=materials)["base"]["mean"] < 3.0

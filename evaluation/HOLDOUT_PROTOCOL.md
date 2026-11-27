@@ -64,3 +64,16 @@ which reads the triangles, node transforms and texture coordinates directly and 
 the same (position, texture coordinate) pairs. The automatic flow is **not** changed. Rounds 1 and 2 are run again
 with the fixed loader; the earlier round-1 run (1 mesh kept) is superseded and is mentioned in the paper only as
 the reason for the fix. Models with more than one textured material stay excluded.
+
+## Several materials and WebP textures (written before the runs that follow)
+
+The run with the fixed loader kept 2 meshes of round 1; 9 files were still excluded for using more than one
+textured material, which was a limitation of the application and not of the models. The application now bakes a
+model with several textured materials into one atlas (`MaterialSet`: each face of the source brings its own
+material, a material without a map brings its factor), and reads WebP-only textures (`EXT_texture_webp`). The
+exclusion "more than one textured material" is therefore **dropped**. The other exclusions stay (cannot be loaded,
+fewer than 1,000 triangles, no texture coordinates, no base-colour image in any material). A model with several
+materials is evaluated with the maps of every material on the source side and the baked maps of the new atlas on
+the result side. The automatic flow itself is not changed (it already chose the new atlas for textured models; for
+a model with several materials it is the only way to keep them). Rounds 1 and 2 are run again; the previous
+runs are superseded.

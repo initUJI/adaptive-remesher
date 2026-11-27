@@ -78,7 +78,9 @@ from materials import (
     best_normal_map,
     default_bake_size,
     new_atlas,
+    MaterialSet,
     load_material_maps,
+    load_material_set,
     map_to_texture,
     orm_image,
     reparametrize,
@@ -121,6 +123,11 @@ ICON_PATH = _resource_path("assets", "icon.png")
 BATCH_INPUT_EXTENSIONS = (".obj", ".stl", ".ply", ".vtp", ".glb", ".gltf")
 
 logger = logging.getLogger(__name__)
+
+
+def _several_textured(material_set):
+    """The `MaterialSet` if it has two or more textured materials, else None."""
+    return material_set if material_set is not None and len(material_set.textured()) > 1 else None
 
 
 class AdaptiveRemesherWindow(QMainWindow):
@@ -185,6 +192,9 @@ class AdaptiveRemesherWindow(QMainWindow):
         self.decimated_mesh: pv.PolyData | None = None
         self.texture: pv.Texture | None = None
         self.maps: MaterialMaps | None = None  # every map of the loaded file's material
+        # The materials of a model with several textured ones (None otherwise): only the new atlas can
+        # carry them all, so the viewer shows the first and the export bakes the set.
+        self.material_set: MaterialSet | None = None
         self.baked_normal: np.ndarray | None = None  # normal map baked for the decimated result
         self.result_maps: MaterialMaps | None = None  # full maps of a re-atlased result
         self._tangent_cache: tuple | None = None
@@ -421,6 +431,7 @@ class AdaptiveRemesherWindow(QMainWindow):
         self.original_mesh = mesh
         self.decimated_mesh = None
         self.maps = load_material_maps(path)
+        self.material_set = _several_textured(load_material_set(path))
         self.baked_normal = None
         self.result_maps = None
         if self.maps is not None and self.maps.base is not None:
@@ -876,6 +887,8 @@ class AdaptiveRemesherWindow(QMainWindow):
             return
         has_normal_map = self.maps is not None and self.maps.normal is not None
         has_material = self.maps is not None and self.maps.available() or self.texture is not None
+        if self.material_set is not None:
+            has_normal_map, has_material = False, True  # several materials: the new atlas carries them
         flow = auto_flow_options(mesh, has_normal_map, bool(has_material), xatlas_available())
         self.engine_combo.setCurrentIndex(flow.engine)
         self.auto_error_cb.setChecked(flow.auto_error_protection)
@@ -1567,6 +1580,17 @@ class AdaptiveRemesherWindow(QMainWindow):
             maps.normal = self.baked_normal
         return maps if maps.available() else None
 
+    def _source_material(self):
+        """The loaded model's own material to bake from: the `MaterialSet` of a model with several
+        textured materials, else its maps (the colour texture the viewer reads if the file's maps
+        have none)."""
+        if self.material_set is not None:
+            return self.material_set
+        maps = dataclasses.replace(self.maps) if self.maps is not None else MaterialMaps()
+        if maps.base is None and self.texture is not None:
+            maps.base = np.ascontiguousarray(self.texture.to_array())
+        return maps
+
     def _wants_new_atlas(self, mesh: pv.PolyData, maps: MaterialMaps | None) -> bool:
         """Whether an export should give `mesh` a new atlas: the option is on, xatlas is
         installed, and there is a textured model to bake from."""
@@ -1596,7 +1620,7 @@ class AdaptiveRemesherWindow(QMainWindow):
             maps = self._maps_for_export(mesh)
             if mesh is self.decimated_mesh and self._wants_new_atlas(mesh, maps):
                 with busy_cursor():
-                    mesh, maps = new_atlas(self.original_mesh, mesh, maps)
+                    mesh, maps = new_atlas(self.original_mesh, mesh, self._source_material())
             if path.lower().endswith(".glb"):
                 write_glb(path, mesh, maps)
             else:
@@ -1737,7 +1761,7 @@ class AdaptiveRemesherWindow(QMainWindow):
                 processed = self._process_one_batch_file(src_path)
                 out_name = os.path.splitext(filename)[0] + f".{ext}"
                 out_path = os.path.join(output_dir, out_name)
-                file_maps = load_material_maps(src_path)
+                file_maps = _several_textured(load_material_set(src_path)) or load_material_maps(src_path)
                 auto_flow = self.auto_flow_cb.isChecked()
                 if (
                     (self.new_atlas_cb.isChecked() or (auto_flow and xatlas_available()))
@@ -1746,6 +1770,8 @@ class AdaptiveRemesherWindow(QMainWindow):
                     and mesh_has_texture_coords(processed["mesh"])
                 ):
                     processed["mesh"], file_maps = new_atlas(processed["source"], processed["mesh"], file_maps)
+                elif isinstance(file_maps, MaterialSet):  # no atlas possible: the first textured material only
+                    file_maps = load_material_maps(src_path)
                 elif (self.auto_bake_cb.isChecked() or auto_flow) and file_maps is not None and file_maps.normal is not None:
                     baked, _ = best_normal_map(
                         processed["source"], processed["mesh"], file_maps, self._bake_size(file_maps)

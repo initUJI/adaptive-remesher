@@ -37,6 +37,29 @@ class MaterialMaps:
     def available(self) -> list:
         return [n for n in MAP_NAMES if getattr(self, n) is not None]
 
+    def sampler(self, name: str, face_materials=None):
+        """A function (face, uv) -> (n, 3) values of the map `name` (0-255) at UV, or None if
+        the material has no such map. `face` and `face_materials` are ignored: one material."""
+        image = getattr(self, name)
+        if image is None:
+            return None
+        return lambda face, uv: _sample(image, uv)
+
+    def normal_sampler(self, face_materials=None):
+        """A function (face, uv) -> (n, 3) tangent-space normals in [-1, 1] with the normal scale
+        applied, or None without a normal map."""
+        image = self.normal
+        if image is None:
+            return None
+        scale = self.factors.get("normalScale") or 1.0
+
+        def vectors(face, uv):
+            v = _sample(image, uv) / 255.0 * 2.0 - 1.0
+            v[:, :2] *= scale
+            return v
+
+        return vectors
+
 
 def _decode(data: bytes) -> Optional[np.ndarray]:
     try:
@@ -66,7 +89,10 @@ def _read_gltf(path: str):
 
 
 def _gltf_image(doc: dict, binary: Optional[bytes], path: str, texture_index: int) -> Optional[np.ndarray]:
-    source = doc["textures"][texture_index].get("source")
+    texture = doc["textures"][texture_index]
+    source = texture.get("source")
+    if source is None:  # a WebP-only texture names its image in the extension
+        source = (texture.get("extensions") or {}).get("EXT_texture_webp", {}).get("source")
     if source is None:
         return None
     image = doc["images"][source]
@@ -120,6 +146,127 @@ def load_material_maps(path: str) -> Optional[MaterialMaps]:
     except Exception:
         return None
     return None
+
+
+def _srgb(linear) -> np.ndarray:
+    c = np.clip(np.asarray(linear, dtype=float), 0.0, 1.0)
+    return np.where(c <= 0.0031308, 12.92 * c, 1.055 * np.power(c, 1.0 / 2.4) - 0.055)
+
+
+def _constant(name: str, maps: Optional[MaterialMaps]) -> np.ndarray:
+    """What a material without the map `name` contributes (0-255): its factor, or the neutral value."""
+    f = (maps.factors if maps is not None else {}) or {}
+    if name == "base":
+        return 255.0 * _srgb((f.get("baseColorFactor") or [1.0, 1.0, 1.0, 1.0])[:3])
+    if name == "emissive":
+        return 255.0 * _srgb(f.get("emissiveFactor") or [0.0, 0.0, 0.0])
+    if name == "metal_rough":
+        rough = 1.0 if f.get("roughnessFactor") is None else f["roughnessFactor"]
+        metal = 1.0 if f.get("metallicFactor") is None else f["metallicFactor"]
+        return np.array([255.0, 255.0 * rough, 255.0 * metal])
+    if name == "occlusion":
+        return np.array([255.0, 255.0, 255.0])
+    return np.array([128.0, 128.0, 255.0])  # normal: flat
+
+
+def face_materials(mesh: pv.PolyData) -> np.ndarray:
+    """Material index of every face of `mesh` (cell data `material_id`, zeros without it)."""
+    if "material_id" in mesh.cell_data:
+        return np.asarray(mesh.cell_data["material_id"]).astype(np.int64)
+    return np.zeros(mesh.n_cells, dtype=np.int64)
+
+
+@dataclass
+class MaterialSet:
+    """The materials of a model that has several, indexed like the glTF materials (a face of the
+    mesh names its material in the cell data `material_id`). Each material is a `MaterialMaps`
+    whose images may be missing, in which case its factor is the value. Samplers pick the
+    material of the face they are asked about, so the baking and the error measures treat the set
+    as one material."""
+
+    materials: list
+
+    def textured(self) -> list:
+        return [i for i, m in enumerate(self.materials) if m is not None and m.available()]
+
+    def available(self) -> list:
+        return [n for n in MAP_NAMES if any(m is not None and getattr(m, n) is not None for m in self.materials)]
+
+    def sampler(self, name: str, face_materials):
+        if name not in self.available():
+            return None
+        mats = self.materials
+
+        def values(face, uv):
+            ids = face_materials[np.asarray(face)]
+            out = np.zeros((len(uv), 3))
+            for k in np.unique(ids):
+                sel = ids == k
+                m = mats[k] if 0 <= k < len(mats) else None
+                image = getattr(m, name) if m is not None else None
+                out[sel] = _sample(image, uv[sel]) if image is not None else _constant(name, m)
+            return out
+
+        return values
+
+    def normal_sampler(self, face_materials):
+        if "normal" not in self.available():
+            return None
+        mats = self.materials
+
+        def vectors(face, uv):
+            ids = face_materials[np.asarray(face)]
+            out = np.zeros((len(uv), 3))
+            out[:, 2] = 1.0
+            for k in np.unique(ids):
+                m = mats[k] if 0 <= k < len(mats) else None
+                if m is None or m.normal is None:
+                    continue
+                sel = ids == k
+                v = _sample(m.normal, uv[sel]) / 255.0 * 2.0 - 1.0
+                v[:, :2] *= m.factors.get("normalScale") or 1.0
+                out[sel] = v
+            return out
+
+        return vectors
+
+
+def load_material_set(path: str) -> Optional[MaterialSet]:
+    """Every material of a .gltf/.glb as a `MaterialSet` (images where the material has them,
+    factors always); None for other formats, no textured material, or any error."""
+    if path.lower().rsplit(".", 1)[-1] not in ("gltf", "glb"):
+        return None
+    try:
+        doc, binary = _read_gltf(path)
+        if doc is None:
+            return None
+        materials = []
+        for material in doc.get("materials", []):
+            pbr = material.get("pbrMetallicRoughness", {})
+            slots = {
+                "base": pbr.get("baseColorTexture"),
+                "normal": material.get("normalTexture"),
+                "metal_rough": pbr.get("metallicRoughnessTexture"),
+                "occlusion": material.get("occlusionTexture"),
+                "emissive": material.get("emissiveTexture"),
+            }
+            maps = MaterialMaps()
+            for name, ref in slots.items():
+                if ref is not None:
+                    setattr(maps, name, _gltf_image(doc, binary, path, ref["index"]))
+            maps.factors = {
+                "baseColorFactor": pbr.get("baseColorFactor"),
+                "metallicFactor": pbr.get("metallicFactor"),
+                "roughnessFactor": pbr.get("roughnessFactor"),
+                "emissiveFactor": material.get("emissiveFactor"),
+                "normalScale": (slots["normal"] or {}).get("scale"),
+                "occlusionStrength": (slots["occlusion"] or {}).get("strength"),
+            }
+            materials.append(maps)
+        result = MaterialSet(materials)
+        return result if result.textured() else None
+    except Exception:
+        return None
 
 
 def map_to_texture(image: np.ndarray) -> pv.Texture:
@@ -373,10 +520,10 @@ def _sample(image: np.ndarray, uv: np.ndarray) -> np.ndarray:
 
 
 def _uv_pairs(source: pv.PolyData, result: pv.PolyData, n: int, seed: int):
-    """`n` points drawn on the source surface (area-weighted) and, for each, the
-    UV it has on the source, the UV of the closest point of `result`, and the UV
-    of the source where that closest point projects back (the floor from the
-    geometry alone, which no UV transfer can improve on)."""
+    """`n` points drawn on the source surface (area-weighted) and, for each, the UV it has on the
+    source, the UV of the closest point of `result`, the UV of the source where that closest point
+    projects back onto it (the floor from the geometry alone, which no UV transfer can improve
+    on), and the source faces of the first and of the third (for their materials)."""
     from remesh_core import _closest_point_barycentric
 
     s_tri = np.asarray(source.regular_faces)
@@ -404,7 +551,7 @@ def _uv_pairs(source: pv.PolyData, result: pv.PolyData, n: int, seed: int):
     fa, fb, fc = (s_pts[s_tri[back, i]] for i in range(3))
     fw, _ = _closest_point_barycentric(near, fa, fb, fc)
     uv_back = sum(fw[:, i : i + 1] * s_uv[s_tri[back, i]] for i in range(3))
-    return uv_src, uv_res, uv_back
+    return uv_src, uv_res, uv_back, face, back
 
 
 def _summary(err: np.ndarray, floor: np.ndarray) -> dict:
@@ -441,62 +588,81 @@ def _channel_error(image: np.ndarray, channel: int, uv_a: np.ndarray, uv_b: np.n
 
 
 def map_errors(source: pv.PolyData, result: pv.PolyData, maps: "MaterialMaps", n: int = 20000, seed: int = 0,
-               source_maps: Optional["MaterialMaps"] = None) -> dict:
-    """Appearance error of every map the material has, measured like
-    `texture_error` (same points): `source_maps` (default: `maps`) at the source UV
-    against `maps` at the UV of the closest point of `result`. Pass the source's own
-    maps as `source_maps` when `maps` are different images (baked for a new atlas).
-    The base colour and the emissive map are a colour difference in percent of the
-    RGB range, the normal map the angle in degrees between the stored normals,
-    roughness (G of the metallic-roughness map), metallic (B) and occlusion (R) an
-    absolute difference in percent. Each entry has mean, p95 and the floor from the
-    geometry alone, in the same unit."""
+               source_maps=None) -> dict:
+    """Appearance error of every map the material has, measured like `texture_error` (same
+    points): `source_maps` (default: `maps`; a `MaterialMaps` or a `MaterialSet`) at the source UV
+    against `maps` at the UV of the closest point of `result`. Pass the source's own maps as
+    `source_maps` when `maps` are different images (baked for a new atlas). The base colour and the
+    emissive map are a colour difference in percent of the RGB range, the normal map the angle in
+    degrees between the stored normals, roughness (G of the metallic-roughness map), metallic (B)
+    and occlusion (R) an absolute difference in percent. Each entry has mean, p95 and the floor
+    from the geometry alone, in the same unit."""
     ref = source_maps if source_maps is not None else maps
-    uv_src, uv_res, uv_back = _uv_pairs(source, result, n, seed)
+    uv_src, uv_res, uv_back, face, back = _uv_pairs(source, result, n, seed)
+    materials = face_materials(source)
     out = {}
-    if maps.base is not None and ref.base is not None:
-        out["base"] = _summary(_colour_error(ref.base, uv_src, uv_res, maps.base), _colour_error(ref.base, uv_src, uv_back))
-    if maps.emissive is not None and ref.emissive is not None:
-        out["emissive"] = _summary(_colour_error(ref.emissive, uv_src, uv_res, maps.emissive), _colour_error(ref.emissive, uv_src, uv_back))
-    if maps.normal is not None and ref.normal is not None:
-        out["normal"] = _summary(_normal_angle(ref.normal, uv_src, uv_res, maps.normal), _normal_angle(ref.normal, uv_src, uv_back))
-    if maps.metal_rough is not None and ref.metal_rough is not None:
-        out["roughness"] = _summary(_channel_error(ref.metal_rough, 1, uv_src, uv_res, maps.metal_rough), _channel_error(ref.metal_rough, 1, uv_src, uv_back))
-        out["metallic"] = _summary(_channel_error(ref.metal_rough, 2, uv_src, uv_res, maps.metal_rough), _channel_error(ref.metal_rough, 2, uv_src, uv_back))
-    if maps.occlusion is not None and ref.occlusion is not None:
-        out["occlusion"] = _summary(_channel_error(ref.occlusion, 0, uv_src, uv_res, maps.occlusion), _channel_error(ref.occlusion, 0, uv_src, uv_back))
+
+    def values(name):
+        own, theirs = ref.sampler(name, materials), maps.sampler(name, None)
+        if own is None or theirs is None:
+            return None
+        return own(face, uv_src), theirs(None, uv_res), own(back, uv_back)
+
+    for name, entry in (("base", "base"), ("emissive", "emissive")):
+        v = values(entry)
+        if v is not None:
+            err = lambda a, b: 100.0 * np.linalg.norm(a - b, axis=1) / (255.0 * np.sqrt(3.0))
+            out[name] = _summary(err(v[0], v[1]), err(v[0], v[2]))
+    v = values("normal")
+    if v is not None:
+        def decode(x):
+            d = x / 255.0 * 2.0 - 1.0
+            return d / np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9)
+
+        angle = lambda a, b: np.degrees(np.arccos(np.clip(np.einsum("ij,ij->i", decode(a), decode(b)), -1.0, 1.0)))
+        out["normal"] = _summary(angle(v[0], v[1]), angle(v[0], v[2]))
+    v = values("metal_rough")
+    if v is not None:
+        for name, channel in (("roughness", 1), ("metallic", 2)):
+            err = lambda a, b, c=channel: 100.0 * np.abs(a[:, c] - b[:, c]) / 255.0
+            out[name] = _summary(err(v[0], v[1]), err(v[0], v[2]))
+    v = values("occlusion")
+    if v is not None:
+        err = lambda a, b: 100.0 * np.abs(a[:, 0] - b[:, 0]) / 255.0
+        out["occlusion"] = _summary(err(v[0], v[1]), err(v[0], v[2]))
     return out
 
 
 def _shading_normals(mesh: pv.PolyData, vertex_normals: np.ndarray, face: np.ndarray, bary: np.ndarray,
-                     uv: np.ndarray, image: Optional[np.ndarray]) -> np.ndarray:
-    """World-space shading normals at points given by (face, barycentric weights)
-    of `mesh`: the interpolated vertex normal, tilted by the tangent-space normal
-    that `image` stores at `uv` (none: the vertex normal alone), in the frame of
-    the face's tangent and bitangent."""
+                     uv: np.ndarray, image: Optional[np.ndarray], vectors: Optional[np.ndarray] = None) -> np.ndarray:
+    """World-space shading normals at points given by (face, barycentric weights) of `mesh`: the
+    interpolated vertex normal, tilted by the tangent-space normal that `image` stores at `uv` (or
+    the tangent-space `vectors`; none: the vertex normal alone), in the frame of the face's
+    tangent and bitangent."""
     tri = np.asarray(mesh.regular_faces)
     pts = np.asarray(mesh.points, dtype=float)
     n = _normalized(np.einsum("sk,skd->sd", bary, vertex_normals[tri[face]]))
-    if image is None:
+    if image is None and vectors is None:
         return n
     tangent, bitangent = _triangle_frames(pts, np.asarray(mesh.active_texture_coordinates, dtype=float), tri)
     t, b = _frame(n, tangent[face], bitangent[face])
-    v = _sample(image, uv) / 255.0 * 2.0 - 1.0
+    v = vectors if vectors is not None else _sample(image, uv) / 255.0 * 2.0 - 1.0
     v = v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-9)
     return _normalized(t * v[:, 0:1] + b * v[:, 1:2] + n * v[:, 2:3])
 
 
-def shading_normal_error(source: pv.PolyData, result: pv.PolyData, source_normal_map: np.ndarray,
+def shading_normal_error(source: pv.PolyData, result: pv.PolyData, source_normal_map,
                          result_normal_maps: Dict[str, Optional[np.ndarray]], n: int = 20000, seed: int = 0) -> dict:
-    """Angle in degrees between the shading normal of the source (its vertex
-    normals and its normal map) and that of the result, at `n` area-weighted
-    points of the source and the closest point of the result, for each entry of
-    `result_normal_maps` (the normal map the result would carry: the source's
-    on the transferred UV, a baked one, or None for the vertex normals alone).
-    Unlike `map_errors`, this includes the tangent frame of each surface.
-    Returns {name: {mean, p95}}."""
+    """Angle in degrees between the shading normal of the source (its vertex normals and its normal
+    map: an image, a `MaterialMaps` or a `MaterialSet`) and that of the result, at `n` area-weighted
+    points of the source and the closest point of the result, for each entry of `result_normal_maps`
+    (the normal map the result would carry: the source's on the transferred UV, a baked one, or None
+    for the vertex normals alone). Unlike `map_errors`, this includes the tangent frame of each
+    surface. Returns {name: {mean, p95}}."""
     from remesh_core import _closest_point_barycentric
 
+    if isinstance(source_normal_map, np.ndarray):
+        source_normal_map = MaterialMaps(normal=source_normal_map)
     s_tri = np.asarray(source.regular_faces)
     s_pts = np.asarray(source.points, dtype=float)
     s_uv = np.asarray(source.active_texture_coordinates, dtype=float)
@@ -508,7 +674,9 @@ def shading_normal_error(source: pv.PolyData, result: pv.PolyData, source_normal
     w = np.column_stack([1 - r1, r1 * (1 - r2), r1 * r2])
     pts = w[:, 0:1] * a[face] + w[:, 1:2] * b[face] + w[:, 2:3] * c[face]
     uv_src = np.einsum("sk,skd->sd", w, s_uv[s_tri[face]])
-    ns = _shading_normals(source, welded_vertex_normals(source), face, w, uv_src, source_normal_map)
+    sampler = None if source_normal_map is None else source_normal_map.sampler("normal", face_materials(source))
+    vec = None if sampler is None else sampler(face, uv_src) / 255.0 * 2.0 - 1.0
+    ns = _shading_normals(source, welded_vertex_normals(source), face, w, uv_src, None, vec)
 
     r_tri = np.asarray(result.regular_faces)
     r_pts = np.asarray(result.points, dtype=float)
@@ -525,14 +693,18 @@ def shading_normal_error(source: pv.PolyData, result: pv.PolyData, source_normal
     return out
 
 
-def default_bake_size(maps: Optional["MaterialMaps"], cap: int = 2048) -> int:
+def default_bake_size(maps, cap: int = 2048) -> int:
     """Pixels per side for a baked map: that of the model's own normal map (or, without one,
-    of its colour map), from 512 to `cap` (a 4096-pixel source map baked at 1024 loses its
-    detail), or 1024 without either."""
-    image = None if maps is None else (maps.normal if maps.normal is not None else maps.base)
-    if image is None:
+    of its colour map; for a `MaterialSet`, of the first material that has one), from 512 to
+    `cap` (a 4096-pixel source map baked at 1024 loses its detail), or 1024 without either."""
+    if maps is None:
         return 1024
-    return int(min(cap, max(512, image.shape[0])))
+    for name in ("normal", "base"):
+        for m in (maps.materials if isinstance(maps, MaterialSet) else [maps]):
+            image = None if m is None else getattr(m, name)
+            if image is not None:
+                return int(min(cap, max(512, image.shape[0])))
+    return 1024
 
 
 BAKE_CANDIDATES = (("rays", 3.0), ("nearest", 3.0), ("compatible", 3.0))
@@ -571,7 +743,7 @@ def texture_error(source: pv.PolyData, result: pv.PolyData, image: np.ndarray, n
     of the geometry and the UV transfer (stretched faces near seams). Returns
     mean, p95 and max in percent, the share of points above 10%, and the floor
     from the geometry alone."""
-    uv_src, uv_res, uv_back = _uv_pairs(source, result, n, seed)
+    uv_src, uv_res, uv_back, _face, _back = _uv_pairs(source, result, n, seed)
     return _summary(_colour_error(image, uv_src, uv_res), _colour_error(image, uv_src, uv_back))
 
 
@@ -595,6 +767,22 @@ def _ray_hits(locator, origins: np.ndarray, directions: np.ndarray, length: floa
             cells[i] = int(cell)
             points[i] = x
     return cells, points, cells >= 0
+
+
+def _sampler_of(image: np.ndarray):
+    return lambda face, uv: _sample(image, uv)
+
+
+def _normal_sampler_of(image: Optional[np.ndarray], scale: float):
+    if image is None:
+        return None
+
+    def vectors(face, uv):
+        v = _sample(image, uv) / 255.0 * 2.0 - 1.0
+        v[:, :2] *= scale
+        return v
+
+    return vectors
 
 
 def bake_maps(
@@ -630,7 +818,9 @@ def bake_maps(
     way as `low` there (it does not jump to a part behind or beside it). The
     colour maps always use the nearest point. Empty texels are filled from the
     nearest covered one so bilinear filtering does not bleed across charts."""
-    return _bake([(method, cage_pct)], high, low, sources, size, bake_normal, high_normal_map, high_normal_scale, progress, chunk)[0]
+    samplers = {name: _sampler_of(image) for name, image in (sources or {}).items()}
+    normal = _normal_sampler_of(high_normal_map, high_normal_scale)
+    return _bake([(method, cage_pct)], high, low, samplers, size, bake_normal, normal, progress, chunk)[0]
 
 
 def bake_normal_variants(
@@ -646,10 +836,13 @@ def bake_normal_variants(
     """Normal maps for `low` from `high`, one per entry of `variants` (pairs
     (method, cage_pct), see `bake_maps`), computed together: the texel positions,
     the locators and the frames are shared, which is most of the cost of a bake."""
-    return [out["normal"] for out in _bake(list(variants), high, low, None, size, True, high_normal_map, high_normal_scale, progress, chunk)]
+    normal = _normal_sampler_of(high_normal_map, high_normal_scale)
+    return [out["normal"] for out in _bake(list(variants), high, low, {}, size, True, normal, progress, chunk)]
 
 
-def _bake(variants, high, low, sources, size, bake_normal, high_normal_map, high_normal_scale, progress, chunk) -> list:
+def _bake(variants, high, low, sources, size, bake_normal, normal_sampler, progress, chunk) -> list:
+    """`sources`: name -> function (high face, uv) -> (n, 3) colour values; `normal_sampler`:
+    function (high face, uv) -> (n, 3) tangent-space normals in [-1, 1], or None."""
     import vtk
 
     from remesh_core import _closest_point_barycentric  # same module family; imported lazily
@@ -764,8 +957,8 @@ def _bake(variants, high, low, sources, size, bake_normal, high_normal_map, high
             c_best, c_hb = base
             k0, k1, k2 = h_tri[c_best, 0], h_tri[c_best, 1], h_tri[c_best, 2]
             q_uv = c_hb[:, 0:1] * h_uv[k0] + c_hb[:, 1:2] * h_uv[k1] + c_hb[:, 2:3] * h_uv[k2]
-            for name, image in sources.items():
-                colour = np.clip(_sample(image, q_uv) + 0.5, 0, 255).astype(np.uint8)
+            for name, sample in sources.items():
+                colour = np.clip(sample(c_best, q_uv) + 0.5, 0, 255).astype(np.uint8)
                 for out in outputs:
                     out[name][y, x] = colour
 
@@ -775,10 +968,9 @@ def _bake(variants, high, low, sources, size, bake_normal, high_normal_map, high
                 best, hb, hit = match(method, cage_pct, p, n_low, base)
                 j0, j1, j2 = h_tri[best, 0], h_tri[best, 1], h_tri[best, 2]
                 n_high = _normalized(hb[:, 0:1] * h_n[j0] + hb[:, 1:2] * h_n[j1] + hb[:, 2:3] * h_n[j2])
-                if high_normal_map is not None:
+                if normal_sampler is not None:
                     q_uv = hb[:, 0:1] * h_uv[j0] + hb[:, 1:2] * h_uv[j1] + hb[:, 2:3] * h_uv[j2]
-                    m = _sample(high_normal_map, q_uv) / 255.0 * 2.0 - 1.0
-                    m[:, :2] *= high_normal_scale
+                    m = normal_sampler(best, q_uv)
                     t_h, b_h = _frame(n_high, h_t[best], h_b[best])
                     n_high = _normalized(t_h * m[:, 0:1] + b_h * m[:, 1:2] + n_high * m[:, 2:3])
                 local = _normalized(np.column_stack([
@@ -856,32 +1048,33 @@ def xatlas_available() -> bool:
 def bake_material_maps(
     high: pv.PolyData,
     low: pv.PolyData,
-    maps: MaterialMaps,
+    maps,
     size: int = 1024,
     progress: Optional[Callable[[float], None]] = None,
     method: Optional[str] = None,
 ) -> MaterialMaps:
-    """Moves a material onto `low`'s own UV layout (typically from
-    `reparametrize`): the colour, metallic-roughness, occlusion and emissive
-    maps are resampled from `high`'s, and a new normal map is baked that
-    includes `high`'s own normal map. The normal map is baked with each of
-    `BAKE_CANDIDATES` together and the one whose shading normals are closest to
-    `high`'s is kept (`method` forces a single one: "rays", "nearest" or
-    "compatible"). The factors are kept (the normal scale is already applied,
-    so it is reset)."""
-    sources = {
-        name: getattr(maps, name)
-        for name in ("base", "metal_rough", "occlusion", "emissive")
-        if getattr(maps, name) is not None
-    }
-    scale = maps.factors.get("normalScale") or 1.0
+    """Moves a material onto `low`'s own UV layout (typically from `reparametrize`): the colour,
+    metallic-roughness, occlusion and emissive maps are resampled from `high`'s, and a new normal
+    map is baked that includes `high`'s own normal map. `maps` is a `MaterialMaps` or, for a model
+    with several materials, a `MaterialSet`: each face of `high` (cell data `material_id`) then
+    brings its own material, a material without a map brings its factor, and the result is one
+    material for the whole mesh. The normal map is baked with each of `BAKE_CANDIDATES` together
+    and the one whose shading normals are closest to `high`'s is kept (`method` forces a single
+    one: "rays", "nearest" or "compatible"). The factors are dropped (the values are baked in)."""
+    materials = face_materials(high)
+    samplers = {}
+    for name in ("base", "metal_rough", "occlusion", "emissive"):
+        sample = maps.sampler(name, materials)
+        if sample is not None:
+            samplers[name] = sample
+    normal = maps.normal_sampler(materials)
     variants = list(BAKE_CANDIDATES) if method is None else [(method, 3.0)]
-    outputs = _bake(variants, high, low, sources, size, True, maps.normal, scale, progress, 300_000)
+    outputs = _bake(variants, high, low, samplers, size, True, normal, progress, 300_000)
     best = outputs[0]
     if len(outputs) > 1:
-        errors = shading_normal_error(high, low, maps.normal, {str(i): out["normal"] for i, out in enumerate(outputs)})
+        errors = shading_normal_error(high, low, maps, {str(i): out["normal"] for i, out in enumerate(outputs)})
         best = outputs[min(range(len(outputs)), key=lambda i: errors[str(i)]["mean"])]
-    factors = dict(maps.factors)
+    factors = dict(maps.factors) if isinstance(maps, MaterialMaps) else {}
     factors["normalScale"] = None
     return MaterialMaps(
         base=best.get("base"),

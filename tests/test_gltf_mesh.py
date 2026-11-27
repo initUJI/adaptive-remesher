@@ -92,3 +92,39 @@ def test_loader_falls_back_to_it_when_vtk_cannot_read_the_file(tmp_path):
     path = _write_gltf(tmp_path, [TRIANGLE], extensions_required=["KHR_materials_transmission"])
     mesh = load_and_prepare_mesh(path, clean=None)
     assert mesh.n_cells == 1 and mesh_has_texture_coords(mesh)
+
+
+def test_loader_uses_the_own_reader_for_several_materials_and_keeps_them_through_cleaning(tmp_path):
+    from remesh_core import CleanSettings
+
+    second = {"positions": [[2, 0, 0], [3, 0, 0], [2, 1, 0]], "indices": [0, 1, 2], "uv": [[0, 0], [1, 0], [0, 1]], "material": 1}
+    path = _write_gltf(tmp_path, [{**TRIANGLE, "material": 0}, second], materials=[{}, {}])
+    mesh = load_and_prepare_mesh(path, clean=None)
+    assert sorted(mesh.cell_data["material_id"].tolist()) == [0, 1]
+
+    cleaned = load_and_prepare_mesh(path, clean=CleanSettings(min_component_pct=0.0, close_holes=False, max_hole_size=30, fix_orientation=False))
+    ids = np.asarray(cleaned.cell_data["material_id"])
+    centre_x = np.asarray(cleaned.points)[np.asarray(cleaned.regular_faces)][:, :, 0].mean(axis=1)
+    assert (ids[centre_x < 1.5] == 0).all() and (ids[centre_x > 1.5] == 1).all()
+
+
+def test_a_webp_only_texture_is_read(tmp_path):
+    import io
+
+    from PIL import Image
+
+    from materials import load_material_set
+
+    buffer = io.BytesIO()
+    Image.new("RGB", (4, 4), (200, 30, 30)).save(buffer, format="WEBP", lossless=True)
+    uri = "data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode()
+    doc = {
+        "asset": {"version": "2.0"},
+        "materials": [{"pbrMetallicRoughness": {"baseColorTexture": {"index": 0}}}],
+        "textures": [{"extensions": {"EXT_texture_webp": {"source": 0}}}],
+        "images": [{"uri": uri, "mimeType": "image/webp"}],
+    }
+    path = tmp_path / "webp.gltf"
+    path.write_text(json.dumps(doc))
+    materials = load_material_set(str(path))
+    assert materials is not None and tuple(materials.materials[0].base[0, 0]) == (200, 30, 30)

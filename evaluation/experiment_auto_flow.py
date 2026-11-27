@@ -26,7 +26,7 @@ import numpy as np
 
 import remesh_core as rc
 from materials import (
-    MaterialMaps, best_normal_map, default_bake_size, load_material_maps, map_errors, new_atlas,
+    MaterialMaps, best_normal_map, default_bake_size, load_material_maps, load_material_set, map_errors, new_atlas,
     shading_normal_error, xatlas_available,
 )
 from evaluation.dataset_catalog import CATALOG, MODELS_ROOT
@@ -41,8 +41,16 @@ def run(display, category, path, in_dataset=True):
         texture = rc.load_base_color_texture(path)
         if texture is not None:
             maps = MaterialMaps(base=np.ascontiguousarray(texture.to_array()))
+    several = load_material_set(path)  # a model with several textured materials: all of them are baked
+    several = several if several is not None and len(several.textured()) > 1 else None
+    if several is not None:
+        maps = several
     has_material = bool(maps is not None and maps.available())
-    flow = rc.auto_flow_options(source, maps is not None and maps.normal is not None, has_material, xatlas_available())
+    flow = rc.auto_flow_options(
+        source, maps is not None and "normal" in maps.available() and several is None, has_material, xatlas_available()
+    )
+    if several is not None:
+        flow.new_atlas = bool(xatlas_available())  # only the new atlas can carry several materials
     t0 = time.perf_counter()
     res = rc.run_decimation_pipeline(
         source,
@@ -57,7 +65,7 @@ def run(display, category, path, in_dataset=True):
     textured = bool(rc.mesh_has_texture_coords(source) and has_material)
     if textured and flow.new_atlas:
         final, final_maps = new_atlas(source, res.mesh, maps)
-    elif textured:
+    elif textured and several is None:
         final = rc.transfer_texture_coords(source, res.mesh, cut_seams=flow.cut_seams)
         final_maps = MaterialMaps(**{k: getattr(maps, k) for k in ("base", "normal", "metal_rough", "occlusion", "emissive")}, factors=dict(maps.factors))
         if flow.bake_normal_map:
@@ -80,8 +88,8 @@ def run(display, category, path, in_dataset=True):
             unit = "deg" if name == "normal" else "pct"
             row[f"{name}_error_mean_{unit}"] = round(e["mean"], 4)
             row[f"{name}_error_p95_{unit}"] = round(e["p95"], 4)
-        if maps.normal is not None:
-            s = shading_normal_error(source, final, maps.normal, {"flow": final_maps.normal})["flow"]
+        if "normal" in maps.available() and final_maps.normal is not None:
+            s = shading_normal_error(source, final, maps, {"flow": final_maps.normal})["flow"]
             row["shading_normal_mean_deg"], row["shading_normal_p95_deg"] = round(s["mean"], 4), round(s["p95"], 4)
     return row
 
