@@ -156,6 +156,19 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   median 25.6 s, max 46 s. An optional extra OBJ (`ADAPTIVE_REMESHER_EXTRA_OBJ`, e.g. an
   AI-generated Meshy model of 460,224 tris): 90.0%, 0.24% geometric, 0.34% colour, 53 s.
   Run: `python -u -m evaluation.experiment_auto_flow`.
+- **`experiment_holdout.py`** — the automatic flow on public Khronos glTF sample models
+  (round 1: 21, round 2: 41; protocol and amendments in `HOLDOUT_PROTOCOL.md`), each run in a
+  child process with a 900 s limit. Results: `results/holdout_auto_flow.json`,
+  `results/holdout_auto_flow_round2.json` (pre-fix runs in `results/holdout_before_nearest_fix/`,
+  `results/holdout_after_nearest_fix/`). Final run, 53 models measured, 9 excluded (no UV or
+  base-colour image, <1,000 triangles), 0 failures: all within 1% (max 0.99%); colour median
+  0.73%, 79% of the meshes below 2% (criterion 80%: not met); shading normals median 3.5 deg
+  (35 meshes); reduction median 90.0% (min 5.0%, CommercialRefrigerator). Worst colour:
+  ChronographWatch 4.5% (heavily tiled texture). The bake defect (nearest triangle among 8
+  centroids) was found with these models, so they are development data after the fix, not
+  independent validation. The colour and normal figures of `texture_fidelity`, `normal_shading`
+  and `auto_flow` above were measured before that fix, on models not available on every machine.
+  Run: `python -u -m evaluation.experiment_holdout`.
 - **`experiment_engine_comparison.py`** — vtkDecimatePro vs. QEM, same
   settings, all 19 models, no protection (isolates the engine choice).
   **Finding, now fixed** (`remesh_core.py`'s `_weld_if_fully_disconnected`,
