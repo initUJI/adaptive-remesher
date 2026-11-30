@@ -1081,7 +1081,31 @@ def bake_material_maps(
     )
 
 
-NEW_ATLAS_SIZE = 2048
+NEW_ATLAS_SIZE = 2048  # the smallest atlas; `atlas_size` raises it for models whose textures tile
+
+
+def atlas_size(high: pv.PolyData, maps) -> int:
+    """Pixels per side of the new atlas: the texels `high` actually uses (the UV area of each face times
+    the pixels of its material's map, so a texture that repeats counts every repeat) packed at about
+    80 % occupancy, rounded to the nearest power of two between `NEW_ATLAS_SIZE` and 4096. A fabric
+    that tiles 40 times does not fit a 2048 atlas without losing detail (floor error 3.7 % at 2048,
+    1.9 % at 4096 on a damask chair)."""
+    uv = high.active_texture_coordinates
+    if uv is None or maps is None:
+        return NEW_ATLAS_SIZE
+    uv = np.asarray(uv, dtype=float)
+    q = uv[np.asarray(high.regular_faces)]
+    area = 0.5 * np.abs((q[:, 1, 0] - q[:, 0, 0]) * (q[:, 2, 1] - q[:, 0, 1]) - (q[:, 2, 0] - q[:, 0, 0]) * (q[:, 1, 1] - q[:, 0, 1]))
+    ids = face_materials(high)
+    needed = 0.0
+    for i, m in enumerate(maps.materials if isinstance(maps, MaterialSet) else [maps]):
+        image = m.base if m is not None and m.base is not None else getattr(m, "normal", None)
+        if image is not None:
+            needed += float(area[ids == i].sum()) * image.shape[0] * image.shape[1]
+    if not np.isfinite(needed) or needed <= 0:
+        return NEW_ATLAS_SIZE
+    side = 2 ** round(np.log2(np.sqrt(needed / 0.8)))
+    return int(min(4096, max(NEW_ATLAS_SIZE, side)))
 
 
 def new_atlas(high: pv.PolyData, result: pv.PolyData, maps: MaterialMaps, size: Optional[int] = None,
@@ -1089,10 +1113,10 @@ def new_atlas(high: pv.PolyData, result: pv.PolyData, maps: MaterialMaps, size: 
     """The result of a decimation with a new texture layout and its maps: `result` is
     parameterized again with xatlas (`reparametrize`: a few large charts packed without
     overlap, no face stretched across a seam) and every map of `high`'s material is
-    baked onto it (`bake_material_maps`). At `NEW_ATLAS_SIZE` pixels unless `size` says
-    otherwise: xatlas covers less of the square than most source atlases, so at the size of
+    baked onto it (`bake_material_maps`). At `atlas_size` pixels unless `size` says
+    otherwise (at least `NEW_ATLAS_SIZE`): xatlas covers less of the square than most source atlases, so at the size of
     a 1024-pixel source the new layout has fewer texels per area and the colour error doubles.
     Needs the optional `xatlas` package. Returns (mesh with the new UV, MaterialMaps)."""
-    size = NEW_ATLAS_SIZE if size is None else size
+    size = atlas_size(high, maps) if size is None else size
     low = reparametrize(result, size=size)
     return low, bake_material_maps(high, low, maps, size=size, progress=progress)

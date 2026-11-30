@@ -92,3 +92,16 @@ covers it. **This changes the application after seeing hold-out results**, so th
 fix motivated by them), and the criteria above are no longer a test on unseen data. The pre-fix results of both
 rounds are kept in `evaluation/results/holdout_before_nearest_fix/` and are reported in the paper next to the
 post-fix ones. Independent validation needs a new set of models not used so far.
+
+## Two more changes before the final re-run (written before it)
+
+With the exact nearest triangle the hold-out passed the geometry, median-colour, shading-normal and reduction
+criteria but not the colour share (75 % of the meshes below 2 %, 80 % required) and had one failure
+(`RecursiveSkeletons`). Two causes were found and fixed; these runs are development data as stated above.
+(1) VTK's glTF reader never returns on `RecursiveSkeletons` (84 skins); files with skins are now read with the
+own reader, which loads it in 1 s (6,384 triangles, no texture coordinates: it is excluded by the existing rule,
+not a failure). (2) The new atlas was always 2048 px; a model whose texture repeats many times (a damask chair, 46
+UV areas) loses detail in it (re-baking it without decimating gave 3.7 % colour error at 2048 and 1.9 % at 4096).
+The atlas size now follows the texels the model uses (`atlas_size`: UV area of each face times its map's pixels,
+at 80 % occupancy, nearest power of two between 2048 and 4096). The post-nearest-fix, pre-atlas-size results are
+kept in `evaluation/results/holdout_after_nearest_fix/`. Both rounds are run once more with everything fixed.

@@ -852,14 +852,26 @@ def _gltf_material_count(path: str) -> int:
         return 0
 
 
+def _gltf_has_skins(path: str) -> bool:
+    """Whether a .gltf/.glb declares skins: VTK's reader can hang on those (RecursiveSkeletons, 84 skins,
+    never returned), and the own reader does not need the skeleton for the surface."""
+    try:
+        from materials import _read_gltf
+
+        doc, _ = _read_gltf(path)
+        return bool((doc or {}).get("skins"))
+    except Exception:
+        return False
+
+
 def _read_surface(path: str) -> pv.PolyData:
     """The triangle surface of a file. For a .gltf/.glb the own reader (`gltf_mesh`) takes over when
     VTK's cannot read the file (it refuses files that require an extension it does not implement,
     although those only change the shading) or when VTK's merged mesh has lost the texture
     coordinates that the file declares (meshes with different attributes)."""
     is_gltf = path.lower().endswith((".gltf", ".glb"))
-    if is_gltf and _gltf_material_count(path) > 1:
-        # Only the own reader keeps which material each face has (cell data `material_id`).
+    if is_gltf and (_gltf_material_count(path) > 1 or _gltf_has_skins(path)):
+        # Only the own reader keeps which material each face has (cell data `material_id`), and VTK's can hang on skins.
         from gltf_mesh import read_gltf_mesh
 
         try:
