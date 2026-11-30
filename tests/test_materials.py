@@ -394,3 +394,24 @@ def test_new_atlas_bakes_every_material_of_a_set():
     assert red.sum() > 100 and blue.sum() > 100
     # And the appearance error against the source's set is small, not that of one material for all.
     assert map_errors(plane, low, baked, n=2000, source_maps=materials)["base"]["mean"] < 3.0
+
+
+@pytest.mark.skipif(not xatlas_available(), reason="xatlas is not installed")
+def test_bake_finds_the_true_nearest_face_beside_a_big_triangle():
+    """Re-baking a mesh onto its own surface reproduces its colours even when one big triangle
+    lies beside many tiny ones (a k-nearest search over centroids picked a wrong face there)."""
+    from materials import MaterialMaps, map_errors, new_atlas
+
+    big = pv.Plane(i_resolution=1, j_resolution=1, i_size=10, j_size=10).triangulate()
+    fine = pv.Plane(center=(10, 0, 0), i_resolution=40, j_resolution=40, i_size=10, j_size=10).triangulate()
+    mesh = big.merge(fine, merge_points=False)
+    pts = np.asarray(mesh.points)
+    # the big triangle shows the dark end of the image, the fine part the bright end
+    u = np.where(pts[:, 0] < 5.0 + 1e-6, (pts[:, 0] + 5) / 100.0, 0.9 + (pts[:, 0] - 5) / 100.0)
+    mesh.active_texture_coordinates = np.column_stack([u, (pts[:, 1] + 5) / 10.0])
+    image = np.zeros((64, 64, 3), np.uint8)
+    image[..., 0] = np.linspace(0, 255, 64, dtype=np.uint8)[None, :]
+    maps = MaterialMaps(base=image)
+    low, baked = new_atlas(mesh, mesh.copy(), maps, size=256)
+    e = map_errors(mesh, low, baked, n=4000, source_maps=maps)
+    assert e["base"]["p95"] < 0.3  # the wrong-face pick gave 0.9

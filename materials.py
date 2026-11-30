@@ -508,6 +508,7 @@ def _rasterize(uv: np.ndarray, tri: np.ndarray, size: int, expand: int = 1) -> n
 def _sample(image: np.ndarray, uv: np.ndarray) -> np.ndarray:
     """Bilinear samples (n, C) of a top-first image at VTK UV (wrapping)."""
     h, w = image.shape[:2]
+    uv = np.nan_to_num(uv, nan=0.0, posinf=0.0, neginf=0.0)  # a non-finite UV would index out of bounds
     x = (uv[:, 0] % 1.0) * (w - 1)
     y = ((1.0 - uv[:, 1]) % 1.0) * (h - 1)
     x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
@@ -863,7 +864,7 @@ def _bake(variants, high, low, sources, size, bake_normal, normal_sampler, progr
     h_t, h_b = _triangle_frames(h_pts, h_uv, h_tri)
     a, b, c = h_pts[h_tri[:, 0]], h_pts[h_tri[:, 1]], h_pts[h_tri[:, 2]]
     h_face_n = _normalized(np.cross(b - a, c - a))
-    tree = cKDTree((a + b + c) / 3.0)
+    tree = cKDTree((a + b + c) / 3.0)  # candidates for the "compatible" search only
     locator = None
     if any(m == "rays" for m, _ in variants):
         locator = vtk.vtkStaticCellLocator()
@@ -879,15 +880,9 @@ def _bake(variants, high, low, sources, size, bake_normal, normal_sampler, progr
         if base is not None:
             best = base[0].copy()
         else:
-            _, cand = tree.query(p, k=min(8, len(h_tri)))
-            cand = np.asarray(cand).reshape(len(p), -1)
-            best = cand[:, 0].copy()
-            best_d = np.full(len(p), np.inf)
-            for j in range(cand.shape[1]):
-                ht = cand[:, j]
-                _, d = _closest_point_barycentric(p, a[ht], b[ht], c[ht])
-                better = d < best_d
-                best[better], best_d[better] = ht[better], d[better]
+            # Exact: a k-nearest search over centroids misses the true nearest face where a big
+            # triangle lies beside small ones (its centroid is far).
+            best = np.asarray(high.find_closest_cell(p), dtype=np.int64)
         if n_low is not None:
             bad = np.flatnonzero(np.einsum("ij,ij->i", h_face_n[best], n_low) <= 0.5)
             if bad.size:

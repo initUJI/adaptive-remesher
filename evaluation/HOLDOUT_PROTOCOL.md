@@ -77,3 +77,18 @@ materials is evaluated with the maps of every material on the source side and th
 the result side. The automatic flow itself is not changed (it already chose the new atlas for textured models; for
 a model with several materials it is the only way to keep them). Rounds 1 and 2 are run again; the previous
 runs are superseded.
+
+## Defect found in the baking after the runs above (written before the re-run)
+
+The runs with the multi-material application failed the colour criteria (median 2.46 %, 42 % of the meshes below
+2 %; median shading normal 7.2°). Inspecting the worst meshes showed that the error did not come from the
+decimation: re-baking the source onto a new atlas **without decimating** gave the same error (Lantern 8.25 %,
+AntiqueCamera 11.6 %, MorphStressTest 35.3 %). The cause was a defect in the bake: the nearest source triangle of
+each texel was searched among the 8 triangles whose centroids are nearest, which misses the true nearest triangle
+where one big triangle lies beside many small ones. The nearest triangle is now exact
+(`find_closest_cell`); with it the same no-decimation re-bake gives 0.88 %, 1.32 % and 2.65 %. A regression test
+covers it. **This changes the application after seeing hold-out results**, so these 62 models are from now on
+**development data, not independent validation**: the re-run on them is reported as such (and as the result of a
+fix motivated by them), and the criteria above are no longer a test on unseen data. The pre-fix results of both
+rounds are kept in `evaluation/results/holdout_before_nearest_fix/` and are reported in the paper next to the
+post-fix ones. Independent validation needs a new set of models not used so far.

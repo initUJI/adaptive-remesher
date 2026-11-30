@@ -50,19 +50,51 @@ def exclusion_reason(path: str):
     return None
 
 
+TIME_LIMIT_S = 900  # a model that takes longer, or crashes, is recorded as a failure (not skipped)
+
+
+def _one(path, queue):
+    try:
+        reason = exclusion_reason(path)
+        if reason:
+            queue.put({"excluded": reason})
+        else:
+            queue.put(run(os.path.splitext(os.path.basename(path))[0], "Hold-out", path, in_dataset=False))
+    except Exception as exc:
+        queue.put({"error": f"{type(exc).__name__}: {exc}"[:200]})
+
+
+def run_limited(path):
+    """`run` in a child process: its row, or {"error": ...} on a crash or after TIME_LIMIT_S."""
+    import multiprocessing as mp
+
+    queue = mp.Queue()
+    child = mp.Process(target=_one, args=(path, queue))
+    child.start()
+    child.join(TIME_LIMIT_S)
+    if child.is_alive():
+        child.kill()
+        child.join()
+        return {"error": f"no result after {TIME_LIMIT_S} s"}
+    return queue.get() if not queue.empty() else {"error": "child process died"}
+
+
 def main():
     folder = os.environ.get("ADAPTIVE_REMESHER_HOLDOUT", r"C:\Users\AnniDin00\Downloads\holdout_khronos")
-    rows, excluded = [], []
+    rows, excluded, failed = [], [], []
     for name in sorted(os.listdir(folder)):
         if not name.lower().endswith(".glb"):
             continue
         path = os.path.join(folder, name)
-        reason = exclusion_reason(path)
-        if reason:
-            excluded.append({"model": name, "reason": reason})
-            print(f"EXCLUDED {name}: {reason}", flush=True)
+        row = run_limited(path)  # the load can hang too, so the exclusion check runs in the child
+        if "excluded" in row:
+            excluded.append({"model": name, "reason": row["excluded"]})
+            print(f"EXCLUDED {name}: {row['excluded']}", flush=True)
             continue
-        row = run(os.path.splitext(name)[0], "Hold-out", path, in_dataset=False)
+        if "error" in row:
+            failed.append({"model": name, "reason": row["error"]})
+            print(f"FAILED {name}: {row['error']}", flush=True)
+            continue
         rows.append(row)
         print(
             f"{name[:30]:30} tris {row['input_tris']:>8} red {row['reduction_pct']:5.1f}% geom {row['geometry_error_pct']:.3f}% "
@@ -71,7 +103,7 @@ def main():
         )
     out = os.environ.get("ADAPTIVE_REMESHER_HOLDOUT_OUT", "holdout_auto_flow.json")
     with open(os.path.join(RESULTS_DIR, out), "w", encoding="utf-8") as fh:
-        json.dump({"results": rows, "excluded": excluded}, fh, indent=2, ensure_ascii=False)
+        json.dump({"results": rows, "excluded": excluded, "failed": failed}, fh, indent=2, ensure_ascii=False)
 
 
 if __name__ == "__main__":
