@@ -175,6 +175,14 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   Application / MeshLab: median 0.93 (0.61-1.20); higher on 3 models, lower on 9; MeshLab above 1% where
   the application is below it on 2 (ChronographWatch 1.33 vs 0.81, AnisotropyBarnLamp 1.09 vs 0.99).
   Run: `python -u -m evaluation.experiment_metric_comparison`.
+- **`experiment_exact_preservation.py`** — exact preservation of manually protected regions on real
+  meshes. Definition (in the script and the paper): (1) every protected vertex kept at its coordinates,
+  (2) every face with a protected vertex intact (same coordinates and orientation), (3) no face added
+  with all three vertices protected. 15 Khronos models x 3 manual masks (balls of 5%, 12%, two of 5%)
+  x 2 configurations (mask only, full pipeline) = 90 runs: (1) 90/90, (3) 90/90, (2) 74/90; the 16 runs
+  that fail are on the 3 models whose source has non-manifold edges (0.03-5.3% of protected faces lost:
+  the non-manifold repair removes faces); faces added at the border of the zone in 18 runs (4 models).
+  Run: `python -u -m evaluation.experiment_exact_preservation`.
 - **`experiment_engine_comparison.py`** — vtkDecimatePro vs. QEM, same
   settings, all 19 models, no protection (isolates the engine choice).
   **Finding, now fixed** (`remesh_core.py`'s `_weld_if_fully_disconnected`,
