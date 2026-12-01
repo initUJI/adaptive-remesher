@@ -1,0 +1,118 @@
+{
+ "summary": {
+  "n": 12,
+  "ratio_median": 0.9251757218287953,
+  "ratio_min": 0.6086039327959014,
+  "ratio_max": 1.197293758184199
+ },
+ "results": [
+  {
+   "model": "AnisotropyBarnLamp",
+   "input_tris": 10203,
+   "output_tris": 6418,
+   "app_max_pct": 0.9924,
+   "meshlab_hausdorff_pct": 1.0943,
+   "meshlab_result_to_source_pct": 1.0943,
+   "meshlab_source_to_result_pct": 0.0557
+  },
+  {
+   "model": "ChronographWatch",
+   "input_tris": 100002,
+   "output_tris": 9828,
+   "app_max_pct": 0.8078,
+   "meshlab_hausdorff_pct": 1.3273,
+   "meshlab_result_to_source_pct": 1.3273,
+   "meshlab_source_to_result_pct": 0.5694
+  },
+  {
+   "model": "DamagedHelmet",
+   "input_tris": 15452,
+   "output_tris": 3279,
+   "app_max_pct": 0.7629,
+   "meshlab_hausdorff_pct": 0.8704,
+   "meshlab_result_to_source_pct": 0.8014,
+   "meshlab_source_to_result_pct": 0.8704
+  },
+  {
+   "model": "DiffuseTransmissionPlant",
+   "input_tris": 68409,
+   "output_tris": 24316,
+   "app_max_pct": 0.6146,
+   "meshlab_hausdorff_pct": 0.554,
+   "meshlab_result_to_source_pct": 0.554,
+   "meshlab_source_to_result_pct": 0.2619
+  },
+  {
+   "model": "DiffuseTransmissionTeacup",
+   "input_tris": 28184,
+   "output_tris": 2816,
+   "app_max_pct": 0.2743,
+   "meshlab_hausdorff_pct": 0.2291,
+   "meshlab_result_to_source_pct": 0.2291,
+   "meshlab_source_to_result_pct": 0.2291
+  },
+  {
+   "model": "GlassHurricaneCandleHolder",
+   "input_tris": 4126,
+   "output_tris": 2088,
+   "app_max_pct": 0.9389,
+   "meshlab_hausdorff_pct": 0.9693,
+   "meshlab_result_to_source_pct": 0.409,
+   "meshlab_source_to_result_pct": 0.9693
+  },
+  {
+   "model": "IridescenceLamp",
+   "input_tris": 18866,
+   "output_tris": 1994,
+   "app_max_pct": 0.9486,
+   "meshlab_hausdorff_pct": 0.9007,
+   "meshlab_result_to_source_pct": 0.9007,
+   "meshlab_source_to_result_pct": 0.8022
+  },
+  {
+   "model": "IridescentDishWithOlives",
+   "input_tris": 24448,
+   "output_tris": 2444,
+   "app_max_pct": 0.6726,
+   "meshlab_hausdorff_pct": 0.7129,
+   "meshlab_result_to_source_pct": 0.6066,
+   "meshlab_source_to_result_pct": 0.7129
+  },
+  {
+   "model": "MaterialsVariantsShoe",
+   "input_tris": 22700,
+   "output_tris": 2261,
+   "app_max_pct": 0.6203,
+   "meshlab_hausdorff_pct": 0.7165,
+   "meshlab_result_to_source_pct": 0.6426,
+   "meshlab_source_to_result_pct": 0.7165
+  },
+  {
+   "model": "MosquitoInAmber",
+   "input_tris": 14349,
+   "output_tris": 8159,
+   "app_max_pct": 0.7444,
+   "meshlab_hausdorff_pct": 0.7702,
+   "meshlab_result_to_source_pct": 0.7702,
+   "meshlab_source_to_result_pct": 0.3429
+  },
+  {
+   "model": "PotOfCoals",
+   "input_tris": 18223,
+   "output_tris": 1822,
+   "app_max_pct": 0.8295,
+   "meshlab_hausdorff_pct": 0.9316,
+   "meshlab_result_to_source_pct": 0.9316,
+   "meshlab_source_to_result_pct": 0.6617
+  },
+  {
+   "model": "PotOfCoalsAnimationPointer",
+   "input_tris": 18311,
+   "output_tris": 1831,
+   "app_max_pct": 0.8281,
+   "meshlab_hausdorff_pct": 0.9395,
+   "meshlab_result_to_source_pct": 0.9395,
+   "meshlab_source_to_result_pct": 0.7352
+  }
+ ]
+}

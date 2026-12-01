@@ -169,6 +169,12 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   independent validation. The colour and normal figures of `texture_fidelity`, `normal_shading`
   and `auto_flow` above were measured before that fix, on models not available on every machine.
   Run: `python -u -m evaluation.experiment_holdout`.
+- **`experiment_metric_comparison.py`** — the application's pooled maximum error against MeshLab's
+  symmetric Hausdorff distance (PyMeshLab `get_hausdorff_distance`, both directions, 200,000 samples)
+  on the same results: 12 Khronos models (1,000-150,000 triangles), QEM, 90%, 1% limit, seams free.
+  Application / MeshLab: median 0.93 (0.61-1.20); higher on 3 models, lower on 9; MeshLab above 1% where
+  the application is below it on 2 (ChronographWatch 1.33 vs 0.81, AnisotropyBarnLamp 1.09 vs 0.99).
+  Run: `python -u -m evaluation.experiment_metric_comparison`.
 - **`experiment_engine_comparison.py`** — vtkDecimatePro vs. QEM, same
   settings, all 19 models, no protection (isolates the engine choice).
   **Finding, now fixed** (`remesh_core.py`'s `_weld_if_fully_disconnected`,
