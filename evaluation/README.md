@@ -179,9 +179,13 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   meshes. Definition (in the script and the paper): (1) every protected vertex kept at its coordinates,
   (2) every face with a protected vertex intact (same coordinates and orientation), (3) no face added
   with all three vertices protected. 15 Khronos models x 3 manual masks (balls of 5%, 12%, two of 5%)
-  x 2 configurations (mask only, full pipeline) = 90 runs: (1) 90/90, (3) 90/90, (2) 74/90; the 16 runs
-  that fail are on the 3 models whose source has non-manifold edges (0.03-5.3% of protected faces lost:
-  the non-manifold repair removes faces); faces added at the border of the zone in 18 runs (4 models).
+  x 2 configurations (mask only, full pipeline) = 90 runs: (1), (2) and (3) hold in 90/90 (exact
+  preservation). Before the repair of non-manifold edges was made protection-aware (it removed faces,
+  protected ones too) (2) held in 74/90; that run is kept in `exact_preservation_before_split_fix.json`.
+  The 4 models that failed or have non-manifold source edges were re-run after the fix
+  (`EXACT_PRESERVATION_ONLY`, `EXACT_PRESERVATION_OUT`); the other 11 rows come from the earlier run (the
+  changed repair path only runs on meshes with non-manifold edges). Faces added at the border of the
+  zone (one or two protected vertices): 196 in 6 runs (ChronographWatch, PotOfCoals).
   Run: `python -u -m evaluation.experiment_exact_preservation`.
 - **`experiment_engine_comparison.py`** — vtkDecimatePro vs. QEM, same
   settings, all 19 models, no protection (isolates the engine choice).
