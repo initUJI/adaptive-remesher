@@ -182,10 +182,9 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   x 2 configurations (mask only, full pipeline) = 90 runs: (1), (2) and (3) hold in 90/90 (exact
   preservation). Before the repair of non-manifold edges was made protection-aware (it removed faces,
   protected ones too) (2) held in 74/90; that run is kept in `exact_preservation_before_split_fix.json`.
-  The 4 models that failed or have non-manifold source edges were re-run after the fix
-  (`EXACT_PRESERVATION_ONLY`, `EXACT_PRESERVATION_OUT`); the other 11 rows come from the earlier run (the
-  changed repair path only runs on meshes with non-manifold edges). Faces added at the border of the
-  zone (one or two protected vertices): 196 in 6 runs (ChronographWatch, PotOfCoals).
+  The 90 runs were repeated in one pass with the final QEM boundary-lock weight (1e8; the pass with 1e10 is
+  `exact_preservation_weight1e10.json`, also 90/90). Faces added at the border of the zone (one or two
+  protected vertices): 176 in 6 runs (ChronographWatch, PotOfCoals).
   Run: `python -u -m evaluation.experiment_exact_preservation`.
 - **`experiment_engine_comparison.py`** — vtkDecimatePro vs. QEM, same
   settings, all 19 models, no protection (isolates the engine choice).
