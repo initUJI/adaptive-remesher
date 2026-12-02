@@ -638,6 +638,12 @@ def decimate_pro(
     return pv.wrap(decimate.GetOutput())
 
 
+# Penalty that keeps a locked boundary in place during QEM. 1e10 left one long bridge triangle across
+# a hole of CommercialRefrigerator (2% of the diagonal at any reduction from 10% to 90%, since the
+# quadric is ill-conditioned); 1e8 does not, and still locks the boundary.
+BOUNDARY_LOCK_WEIGHT = 1e8
+
+
 def decimate_qem(
     mesh: pv.PolyData,
     reduction: float,
@@ -702,7 +708,7 @@ def decimate_qem(
         if use_normals_weight:
             decimate.SetNormalsAttribute(True)
             decimate.SetNormalsWeight(normals_weight)
-    decimate.SetBoundaryWeightFactor(1e10 if boundary_locked else 1.0)
+    decimate.SetBoundaryWeightFactor(BOUNDARY_LOCK_WEIGHT if boundary_locked else 1.0)
     # With the attribute error metric, VTK prints "Unable to factor linear
     # system" once per collapse whose attribute quadric is singular (flat or
     # duplicated-UV regions) and falls back to an endpoint placement, so the
