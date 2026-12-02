@@ -163,7 +163,7 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   `results/holdout_after_nearest_fix/`). Final run, 53 models measured, 9 excluded (no UV or
   base-colour image, <1,000 triangles), 0 failures: all within 1% (max 0.99%); colour median
   0.73%, 79% of the meshes below 2% (criterion 80%: not met); shading normals median 3.5 deg
-  (35 meshes); reduction median 90.0% (min 5.0%, CommercialRefrigerator). Worst colour:
+  (35 meshes); reduction median 90.0% (min 5.0%, CommercialRefrigerator; cause found afterwards: a QEM boundary-lock weight of 1e10 left a bridge triangle, with 1e8 it reaches 90.0% at 0.14%; the other models were not re-run). Worst colour:
   ChronographWatch 4.5% (heavily tiled texture). The bake defect (nearest triangle among 8
   centroids) was found with these models, so they are development data after the fix, not
   independent validation. The colour and normal figures of `texture_fidelity`, `normal_shading`
