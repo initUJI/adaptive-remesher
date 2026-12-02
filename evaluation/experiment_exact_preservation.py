@@ -32,7 +32,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import remesh_core as rc  # noqa: E402
 
 MIN_TRIANGLES, MAX_TRIANGLES, MAX_MODELS = 1000, 150_000, 15
-OUT = os.path.join(os.path.dirname(__file__), "results", "exact_preservation.json")
+OUT = os.environ.get("EXACT_PRESERVATION_OUT") or os.path.join(os.path.dirname(__file__), "results", "exact_preservation.json")
+ONLY = set(filter(None, os.environ.get("EXACT_PRESERVATION_ONLY", "").split(",")))  # restrict to named models
 
 
 def _keys(points):
@@ -89,6 +90,8 @@ def main():
     for path in sorted(glob.glob(os.path.join(folder, "*.glb"))):
         if models >= MAX_MODELS:
             break
+        if ONLY and os.path.splitext(os.path.basename(path))[0] not in ONLY:
+            continue
         try:
             src = rc.load_and_prepare_mesh(path, clean=None)
         except Exception:

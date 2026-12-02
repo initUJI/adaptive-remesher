@@ -832,3 +832,26 @@ def test_auto_flow_options_follow_the_model(sphere_mesh, uv_seam_mesh):
     assert textured.bake_normal_map and textured.new_atlas and not textured.protect_uv_seams
     assert not auto_flow_options(uv_seam_mesh, True, True, xatlas_ok=False).new_atlas  # needs xatlas
     assert not auto_flow_options(uv_seam_mesh, True, has_material=False, xatlas_ok=True).new_atlas
+
+
+def test_decimate_with_mask_keeps_protected_faces_at_a_non_manifold_source_edge():
+    """A source with an edge shared by three faces inside the protected region: the repair of
+    non-manifold edges must split the vertices and not delete faces, so every protected face
+    survives with its coordinates."""
+    sphere = pv.Sphere(theta_resolution=30, phi_resolution=30).triangulate()
+    pts = np.asarray(sphere.points)
+    faces = sphere.regular_faces
+    a, b = faces[0][0], faces[0][1]  # an edge of the sphere, to which a third face is added
+    apex = pts[a] + (pts[b] - pts[a]) * 0.5 + np.array([0.0, 0.0, 0.3])
+    pts = np.vstack([pts, apex])
+    tri = np.vstack([faces, [a, b, len(pts) - 1]])
+    mesh = pv.PolyData(pts, np.hstack([np.full((len(tri), 1), 3), tri]).astype(np.int64))
+    mask = np.zeros(len(pts), dtype=bool)
+    mask[np.unique(tri[[0, -1]])] = True
+    mask |= np.linalg.norm(pts - pts[a], axis=1) < 0.5
+    result = decimate_with_mask(mesh, mask, DecimationSettings(engine=ENGINE_QEM, reduction_pct=90.0))
+    key = lambda p: p.astype(np.float64).tobytes()
+    got = {frozenset(key(np.asarray(result.points)[i]) for i in f) for f in result.regular_faces}
+    protected = tri[mask[tri].any(axis=1)]
+    expected = {frozenset(key(pts[i]) for i in f) for f in protected}
+    assert expected <= got

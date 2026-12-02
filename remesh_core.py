@@ -1054,7 +1054,7 @@ def decimate_with_mask(
         zone_stats["unprotected_tris_after"] = decimated_part.n_cells
     merged = protected_group.merge(decimated_part, merge_points=True)
     stitched = _stitch_residual_boundary_gaps(
-        _repair_non_manifold_edges_if_any(_weld_seam_gaps(merged, src_boundary=src_boundary)),
+        _repair_non_manifold_edges_if_any(_weld_seam_gaps(merged, src_boundary=src_boundary), protected_group),
         src_boundary=src_boundary,
     )
     # `_stitch_residual_boundary_gaps`'s own fan triangulation at a bowtie
@@ -1071,7 +1071,7 @@ def decimate_with_mask(
     # useful downstream than a non-manifold one, and boundary edges are
     # already a common, well-tolerated mesh state elsewhere in this
     # pipeline, unlike non-manifold topology.
-    return _repair_non_manifold_edges_if_any(stitched)
+    return _repair_non_manifold_edges_if_any(stitched, protected_group)
 
 
 def _source_open_boundary(source: pv.PolyData):
@@ -1158,7 +1158,7 @@ def _weld_seam_gaps(mesh: pv.PolyData, max_hole_size: int = 100, src_boundary=No
         return mesh
 
 
-def _repair_non_manifold_edges(mesh: pv.PolyData) -> pv.PolyData:
+def _repair_non_manifold_edges(mesh: pv.PolyData, protected: pv.PolyData = None) -> pv.PolyData:
     """Splits any edge shared by 3+ faces (genuinely non-manifold, not
     the T-junction gaps `_weld_seam_gaps` handles) by duplicating the
     offending vertices, detaching the extra fan(s). Two distinct,
@@ -1182,20 +1182,77 @@ def _repair_non_manifold_edges(mesh: pv.PolyData) -> pv.PolyData:
     paths. Verified on the real-model dataset: non-manifold edges -> 0 on
     every model that had any, with only a handful of triangles lost and
     (on the masked path, in the ordering above) no new open boundary left
-    behind either."""
+    behind either.
+
+    `protected` (the protected faces, any vertex numbering): the removal that
+    backs up the splitting never deletes one of them."""
     if mesh.n_cells == 0:
         return mesh
+    # 'Split Vertices' keeps every face (the vertices of the offending edge are duplicated at the
+    # same coordinates); PyMeshLab's default, 'Remove Faces', deletes faces wherever they are,
+    # protected ones included, which broke the exact preservation of the protected region.
     ms = pymeshlab.MeshSet()
     ms.add_mesh(pymeshlab.Mesh(vertex_matrix=mesh.points, face_matrix=mesh.regular_faces))
-    ms.meshing_repair_non_manifold_edges()
+    ms.meshing_repair_non_manifold_edges(method="Split Vertices")
     repaired = ms.current_mesh()
-    verts = repaired.vertex_matrix()
     faces = repaired.face_matrix()
-    poly_faces = np.hstack([np.full((faces.shape[0], 1), 3), faces]).astype(np.int64)
-    return pv.PolyData(verts, poly_faces)
+    out = pv.PolyData(
+        repaired.vertex_matrix(), np.hstack([np.full((faces.shape[0], 1), 3), faces]).astype(np.int64)
+    )
+    if out.n_cells == 0 or _non_manifold_edge_count(out) == 0:
+        return out
+    # One splitting pass can leave edges (e.g. faces duplicated in place); remove faces for those.
+    if protected is None:
+        ms = pymeshlab.MeshSet()
+        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=out.points, face_matrix=out.regular_faces))
+        ms.meshing_repair_non_manifold_edges(method="Remove Faces")
+        repaired = ms.current_mesh()
+        faces = repaired.face_matrix()
+        return pv.PolyData(
+            repaired.vertex_matrix(), np.hstack([np.full((faces.shape[0], 1), 3), faces]).astype(np.int64)
+        )
+    return _drop_unprotected_faces_on_non_manifold_edges(out, protected)
 
 
-def _repair_non_manifold_edges_if_any(mesh: pv.PolyData) -> pv.PolyData:
+def _non_manifold_edge_count(mesh: pv.PolyData) -> int:
+    return mesh.extract_feature_edges(
+        boundary_edges=False, non_manifold_edges=True, feature_edges=False, manifold_edges=False
+    ).n_cells
+
+
+def _drop_unprotected_faces_on_non_manifold_edges(mesh: pv.PolyData, protected: pv.PolyData) -> pv.PolyData:
+    """Brings every edge down to two faces by dropping only faces that are not in `protected`
+    (matched by vertex coordinates); an edge with three or more protected faces stays as it is."""
+    pts = np.vstack([mesh.points, protected.points])
+    _, ids = np.unique(pts, axis=0, return_inverse=True)
+    ids = ids.ravel()
+    faces = np.asarray(mesh.regular_faces)
+    keep_set = {tuple(r) for r in np.sort(ids[mesh.n_points:][protected.regular_faces], axis=1)}
+    is_protected = np.array([tuple(r) in keep_set for r in np.sort(ids[: mesh.n_points][faces], axis=1)])
+    alive = np.ones(len(faces), dtype=bool)
+    for _ in range(10):
+        idx = np.flatnonzero(alive)
+        f = faces[idx]
+        e = np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), axis=1)
+        owner = np.tile(idx, 3)
+        _, inv, cnt = np.unique(e, axis=0, return_inverse=True, return_counts=True)
+        inv = inv.ravel()
+        dropped = False
+        for k in np.flatnonzero(cnt > 2):
+            on = owner[inv == k]
+            on = on[alive[on]]
+            free = on[~is_protected[on]]
+            surplus = len(on) - 2
+            if surplus > 0 and len(free):
+                alive[free[: min(surplus, len(free))]] = False
+                dropped = True
+        if not dropped:
+            break
+    kept = faces[alive]
+    return pv.PolyData(mesh.points, np.hstack([np.full((len(kept), 1), 3), kept]).astype(np.int64))
+
+
+def _repair_non_manifold_edges_if_any(mesh: pv.PolyData, protected: pv.PolyData = None) -> pv.PolyData:
     """Cheap non-manifold-edge check (`extract_feature_edges`, no
     PyMeshLab round-trip) before paying for `_repair_non_manifold_edges`
     itself: `vtkDecimatePro` alone (with no masking/merging involved at
@@ -1212,7 +1269,7 @@ def _repair_non_manifold_edges_if_any(mesh: pv.PolyData) -> pv.PolyData:
     )
     if non_manifold.n_cells == 0:
         return mesh
-    return _repair_non_manifold_edges(mesh)
+    return _repair_non_manifold_edges(mesh, protected)
 
 
 def _pair_seam_branch_neighbors(vertex: int, neighbors: list, points: np.ndarray):
