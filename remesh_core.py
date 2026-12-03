@@ -1197,14 +1197,20 @@ def _repair_non_manifold_edges(mesh: pv.PolyData, protected: pv.PolyData = None)
     # 'Split Vertices' keeps every face (the vertices of the offending edge are duplicated at the
     # same coordinates); PyMeshLab's default, 'Remove Faces', deletes faces wherever they are,
     # protected ones included, which broke the exact preservation of the protected region.
-    ms = pymeshlab.MeshSet()
-    ms.add_mesh(pymeshlab.Mesh(vertex_matrix=mesh.points, face_matrix=mesh.regular_faces))
-    ms.meshing_repair_non_manifold_edges(method="Split Vertices")
-    repaired = ms.current_mesh()
-    faces = repaired.face_matrix()
-    out = pv.PolyData(
-        repaired.vertex_matrix(), np.hstack([np.full((faces.shape[0], 1), 3), faces]).astype(np.int64)
-    )
+    out = mesh
+    try:
+        ms = pymeshlab.MeshSet()
+        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=mesh.points, face_matrix=mesh.regular_faces))
+        ms.meshing_repair_non_manifold_edges(method="Split Vertices")
+        repaired = ms.current_mesh()
+        faces = repaired.face_matrix()
+        out = pv.PolyData(
+            repaired.vertex_matrix(), np.hstack([np.full((faces.shape[0], 1), 3), faces]).astype(np.int64)
+        )
+    except pymeshlab.PyMeshLabException:
+        # The splitting runs out of memory on very large meshes (405,680 triangles, 'bad allocation');
+        # the removal below still repairs the mesh, without touching protected faces when it can tell.
+        pass
     if out.n_cells == 0 or _non_manifold_edge_count(out) == 0:
         return out
     # One splitting pass can leave edges (e.g. faces duplicated in place); remove faces for those.
