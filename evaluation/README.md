@@ -160,10 +160,15 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   (round 1: 21, round 2: 41; protocol and amendments in `HOLDOUT_PROTOCOL.md`), each run in a
   child process with a 900 s limit. Results: `results/holdout_auto_flow.json`,
   `results/holdout_auto_flow_round2.json` (pre-fix runs in `results/holdout_before_nearest_fix/`,
-  `results/holdout_after_nearest_fix/`). Final run, 53 models measured, 9 excluded (no UV or
+  `results/holdout_after_nearest_fix/`). Final run after the protection-aware non-manifold repair and the
+  QEM boundary-lock weight 1e8: `results/holdout_local_weight1e8.json` (round 1) and
+  `results/holdout_round2_weight1e8.json` (round 2). 53 models measured, 9 excluded (no UV or
   base-colour image, <1,000 triangles), 0 failures: all within 1% (max 0.99%); colour median
-  0.73%, 79% of the meshes below 2% (criterion 80%: not met); shading normals median 3.5 deg
-  (35 meshes); reduction median 90.0% (min 5.0%, CommercialRefrigerator; cause found afterwards: a QEM boundary-lock weight of 1e10 left a bridge triangle, with 1e8 it reaches 90.0% at 0.14%; the other models were not re-run). Worst colour:
+  0.72% (round 1 0.87%, round 2 0.69%), 81% of the meshes below 2% (43 of 53, the minimum for the 80%
+  criterion: met); shading normals median 3.9 deg (35 meshes); reduction median 90.0% (min 36.9%,
+  AnisotropyBarnLamp). The run before these two changes (`holdout_auto_flow*.json`) gave 0.73%, 79%
+  (criterion not met), 3.5 deg and a minimum of 5.0% (CommercialRefrigerator: a QEM boundary-lock weight of
+  1e10 left a bridge triangle; with 1e8 it reaches 90.0% at 0.14%). Worst colour:
   ChronographWatch 4.5% (heavily tiled texture). The bake defect (nearest triangle among 8
   centroids) was found with these models, so they are development data after the fix, not
   independent validation. The colour and normal figures of `texture_fidelity`, `normal_shading`
