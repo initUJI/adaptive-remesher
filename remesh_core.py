@@ -1239,23 +1239,24 @@ def _repair_non_manifold_edges(mesh: pv.PolyData, protected: pv.PolyData = None)
     backs up the splitting never deletes one of them."""
     if mesh.n_cells == 0:
         return mesh
-    # Splitting keeps every face; PyMeshLab's default, 'Remove Faces', deletes faces wherever they
-    # are, protected ones included, which broke the exact preservation of the protected region.
-    # (PyMeshLab's own 'Split Vertices' duplicated every vertex of the mesh, 24,389 -> 195,084 points
-    # for 7 bad edges, and ran out of memory or hung on large meshes, so the split is done here.)
-    out = _split_non_manifold_edges(mesh)
-    if out.n_cells == 0 or _non_manifold_edge_count(out) == 0:
-        return out
-    # One splitting pass can leave edges (e.g. faces duplicated in place); remove faces for those.
     if protected is None:
+        # Nothing to protect: PyMeshLab's removal of the faces on the bad edges, which leaves no
+        # duplicated vertex and no new opening.
         ms = pymeshlab.MeshSet()
-        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=out.points, face_matrix=out.regular_faces))
+        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=mesh.points, face_matrix=mesh.regular_faces))
         ms.meshing_repair_non_manifold_edges(method="Remove Faces")
         repaired = ms.current_mesh()
         faces = repaired.face_matrix()
         return pv.PolyData(
             repaired.vertex_matrix(), np.hstack([np.full((faces.shape[0], 1), 3), faces]).astype(np.int64)
         )
+    # With protected faces, no face is deleted by the splitting: the bad edges are split locally, and
+    # only what is left (e.g. duplicated faces) is removed, never a protected face. (PyMeshLab's own
+    # 'Split Vertices' duplicated every vertex of the mesh, 24,389 -> 195,084 points for 7 bad edges,
+    # and ran out of memory or hung on large meshes.)
+    out = _split_non_manifold_edges(mesh)
+    if out.n_cells == 0 or _non_manifold_edge_count(out) == 0:
+        return out
     return _drop_unprotected_faces_on_non_manifold_edges(out, protected)
 
 
