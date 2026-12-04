@@ -9,7 +9,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 3.252
+    "runtime_s": 2.697
   },
   {
     "model": "1993.165 Statuette of a Woman: \"The Stargazer\"",
@@ -21,19 +21,19 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 2,
     "auto_added_vertices": 55,
-    "runtime_s": 2.272
+    "runtime_s": 1.618
   },
   {
     "model": "Statuette of a Woman in Hunting Clothes",
     "category": "Characters",
     "input_tris": 130504,
-    "output_tris": 20508,
+    "output_tris": 20504,
     "reduction_pct": 84.29,
     "error_max_pct_of_diagonal": 0.9145,
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 7.275
+    "runtime_s": 5.269
   },
   {
     "model": "Barrel 03",
@@ -45,7 +45,7 @@
     "reduction_lowered_to_pct": 31.25,
     "refine_iterations": 0,
     "auto_added_vertices": 0,
-    "runtime_s": 0.612
+    "runtime_s": 0.38
   },
   {
     "model": "Carrot Cake",
@@ -57,7 +57,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 2,
     "auto_added_vertices": 21,
-    "runtime_s": 6.997
+    "runtime_s": 4.912
   },
   {
     "model": "Carved Wooden Elephant",
@@ -69,19 +69,19 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 2,
     "auto_added_vertices": 3,
-    "runtime_s": 0.82
+    "runtime_s": 0.525
   },
   {
     "model": "Bolt Cutters 01",
     "category": "Mechanical",
     "input_tris": 3410,
-    "output_tris": 2318,
-    "reduction_pct": 32.02,
+    "output_tris": 2306,
+    "reduction_pct": 32.38,
     "error_max_pct_of_diagonal": 0.9057,
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 0.439
+    "runtime_s": 0.249
   },
   {
     "model": "Drill 01",
@@ -93,43 +93,43 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 0.277
+    "runtime_s": 0.174
   },
   {
     "model": "Trilobite: Agnostid",
     "category": "Organic",
     "input_tris": 211874,
-    "output_tris": 16632,
-    "reduction_pct": 92.15,
+    "output_tris": 16614,
+    "reduction_pct": 92.16,
     "error_max_pct_of_diagonal": 0.5981,
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 2.58
+    "runtime_s": 1.847
   },
   {
     "model": "Blastoid: Pentremites godani (PRI 70771)",
     "category": "Organic",
     "input_tris": 446670,
-    "output_tris": 29066,
-    "reduction_pct": 93.49,
+    "output_tris": 29044,
+    "reduction_pct": 93.5,
     "error_max_pct_of_diagonal": 0.6007,
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 5.142
+    "runtime_s": 3.852
   },
   {
     "model": "Vertebrate: T. rex tooth (PRI 55205)",
     "category": "Organic",
     "input_tris": 108958,
-    "output_tris": 12938,
-    "reduction_pct": 88.13,
+    "output_tris": 12922,
+    "reduction_pct": 88.14,
     "error_max_pct_of_diagonal": 0.8988,
     "reduction_lowered_to_pct": 88.125,
     "refine_iterations": 0,
     "auto_added_vertices": 0,
-    "runtime_s": 14.553
+    "runtime_s": 8.426
   },
   {
     "model": "Weisshai Great White Shark",
@@ -141,7 +141,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 0.473
+    "runtime_s": 0.36
   },
   {
     "model": "Vegetable Garden",
@@ -153,19 +153,19 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 1.587
+    "runtime_s": 1.42
   },
   {
     "model": "Curled Rat netsuke, test scan",
     "category": "Scanned",
     "input_tris": 63998,
-    "output_tris": 20462,
+    "output_tris": 20458,
     "reduction_pct": 68.03,
     "error_max_pct_of_diagonal": 0.8676,
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 3.632
+    "runtime_s": 3.242
   },
   {
     "model": "Stanford Bunny (reconstruction)",
@@ -177,31 +177,31 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 2,
     "auto_added_vertices": 10,
-    "runtime_s": 3.6
+    "runtime_s": 3.224
   },
   {
     "model": "Stanford Armadillo (reconstruction)",
     "category": "Scanned",
     "input_tris": 345944,
-    "output_tris": 48774,
-    "reduction_pct": 85.9,
+    "output_tris": 48760,
+    "reduction_pct": 85.91,
     "error_max_pct_of_diagonal": 0.5175,
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 20.897
+    "runtime_s": 17.891
   },
   {
     "model": "Electrocardiograph Machine (AI-generated)",
     "category": "Generated",
     "input_tris": 1869988,
-    "output_tris": 93498,
+    "output_tris": 93488,
     "reduction_pct": 95.0,
     "error_max_pct_of_diagonal": 0.0976,
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 46.222
+    "runtime_s": 44.131
   },
   {
     "model": "Realistic Heart (AI-generated)",
@@ -213,6 +213,6 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 3,
     "auto_added_vertices": 260,
-    "runtime_s": 10.635
+    "runtime_s": 10.499
   }
 ]

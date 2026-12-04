@@ -30,8 +30,8 @@ Vegetable Garden,Scanned,"After (default pipeline, 90%)",13858,6929,0,0,0,0,7
 Stanford Bunny (reconstruction),Scanned,Before (raw load),69451,35947,0,223,0,0,1
 Stanford Bunny (reconstruction),Scanned,"After (default pipeline, 90%)",7775,3997,4,227,0,0,1
 Stanford Armadillo (reconstruction),Scanned,Before (raw load),345944,172974,0,0,0,0,1
-Stanford Armadillo (reconstruction),Scanned,"After (default pipeline, 90%)",48774,24403,28,40,0,0,3
+Stanford Armadillo (reconstruction),Scanned,"After (default pipeline, 90%)",48760,24389,0,0,0,0,1
 Electrocardiograph Machine (AI-generated),Generated,Before (raw load),1869988,5609964,5609964,5609964,0,0,1869988
-Electrocardiograph Machine (AI-generated),Generated,"After (default pipeline, 90%)",186998,93491,8,16,0,0,2
+Electrocardiograph Machine (AI-generated),Generated,"After (default pipeline, 90%)",186994,93487,0,0,0,0,2
 Realistic Heart (AI-generated),Generated,Before (raw load),31400,94200,94200,94200,0,0,31400
 Realistic Heart (AI-generated),Generated,"After (default pipeline, 90%)",21380,10652,0,0,0,0,1

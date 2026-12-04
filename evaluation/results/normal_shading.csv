@@ -1,8 +1,8 @@
 model,category,output_tris,bake_size,carried_mean_deg,carried_p95_deg,baked_mean_deg,baked_p95_deg,none_mean_deg,none_p95_deg,application_keeps,choice_mean_deg,choice_p95_deg,choice_method,new_atlas_mean_deg,new_atlas_p95_deg
-"1993.165 Statuette of a Woman: ""The Stargazer""",Characters,1883,1024,18.683,127.814,6.435,16.002,22.42,130.69,baked,2.331,6.931,nearest point,1.543,5.35
+"1993.165 Statuette of a Woman: ""The Stargazer""",Characters,1882,1024,18.68,127.814,6.431,15.937,22.417,130.69,baked,2.327,6.938,nearest point,1.548,5.324
 Statuette of a Woman in Hunting Clothes,Characters,17000,1024,20.575,150.994,7.883,53.27,21.089,151.637,baked,3.601,10.513,nearest point,1.034,3.177
 Barrel 03,Objects,505,2048,9.477,48.42,6.875,35.973,9.52,46.154,baked,6.875,35.973,rays 3% cage,2.79,10.719
-Carrot Cake,Objects,1808,2048,10.922,41.808,6.225,17.49,22.195,53.676,baked,6.18,17.09,nearest point,6.144,16.806
+Carrot Cake,Objects,2924,2048,7.326,33.482,5.707,15.781,21.597,52.391,baked,5.519,14.979,nearest point,5.706,15.324
 Carved Wooden Elephant,Objects,602,2048,11.963,34.084,5.998,32.245,14.754,36.98,baked,5.469,32.007,nearest point,1.287,4.658
-Bolt Cutters 01,Mechanical,340,2048,24.019,77.829,19.165,84.32,27.655,76.346,baked,11.666,57.207,nearest point,8.927,42.123
+Bolt Cutters 01,Mechanical,444,2048,20.657,63.328,17.785,72.917,24.939,61.554,baked,9.658,47.716,nearest point,6.097,22.993
 Drill 01,Mechanical,675,2048,13.649,48.738,14.805,76.733,19.104,61.672,baked,7.651,44.609,nearest facing point,3.569,13.033

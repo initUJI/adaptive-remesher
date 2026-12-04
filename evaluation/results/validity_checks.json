@@ -375,13 +375,13 @@
     "model": "Stanford Armadillo (reconstruction)",
     "category": "Scanned",
     "config": "After (default pipeline, 90%)",
-    "faces": 48774,
-    "vertices": 24403,
-    "duplicate_vertices": 28,
-    "boundary_edges": 40,
+    "faces": 48760,
+    "vertices": 24389,
+    "duplicate_vertices": 0,
+    "boundary_edges": 0,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 3
+    "connected_components": 1
   },
   {
     "model": "Electrocardiograph Machine (AI-generated)",
@@ -399,10 +399,10 @@
     "model": "Electrocardiograph Machine (AI-generated)",
     "category": "Generated",
     "config": "After (default pipeline, 90%)",
-    "faces": 186998,
-    "vertices": 93491,
-    "duplicate_vertices": 8,
-    "boundary_edges": 16,
+    "faces": 186994,
+    "vertices": 93487,
+    "duplicate_vertices": 0,
+    "boundary_edges": 0,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
     "connected_components": 2

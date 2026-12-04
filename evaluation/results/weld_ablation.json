@@ -93,7 +93,7 @@
     "config": "No refinement",
     "weld": "off",
     "input_tris": 13790,
-    "output_tris": 1379,
+    "output_tris": 1378,
     "error_max_pct_of_diagonal": 5.4938,
     "iterations": 0,
     "auto_added_vertices": 0
@@ -115,7 +115,7 @@
     "config": "No refinement",
     "weld": "off",
     "input_tris": 2752,
-    "output_tris": 275,
+    "output_tris": 273,
     "error_max_pct_of_diagonal": 13.4124,
     "iterations": 0,
     "auto_added_vertices": 0
@@ -181,7 +181,7 @@
     "config": "No refinement",
     "weld": "off",
     "input_tris": 211874,
-    "output_tris": 21187,
+    "output_tris": 21171,
     "error_max_pct_of_diagonal": 2.3634,
     "iterations": 0,
     "auto_added_vertices": 0
@@ -192,10 +192,10 @@
     "config": "Bidirectional refinement",
     "weld": "off",
     "input_tris": 211874,
-    "output_tris": 41110,
-    "error_max_pct_of_diagonal": 2.206,
+    "output_tris": 41330,
+    "error_max_pct_of_diagonal": 2.2161,
     "iterations": 3,
-    "auto_added_vertices": 3156
+    "auto_added_vertices": 3224
   },
   {
     "model": "Blastoid: Pentremites godani (PRI 70771)",
@@ -203,7 +203,7 @@
     "config": "No refinement",
     "weld": "off",
     "input_tris": 446670,
-    "output_tris": 44667,
+    "output_tris": 44641,
     "error_max_pct_of_diagonal": 1.7867,
     "iterations": 0,
     "auto_added_vertices": 0
@@ -214,7 +214,7 @@
     "config": "Bidirectional refinement",
     "weld": "off",
     "input_tris": 446670,
-    "output_tris": 44667,
+    "output_tris": 44641,
     "error_max_pct_of_diagonal": 1.7867,
     "iterations": 3,
     "auto_added_vertices": 0
@@ -225,7 +225,7 @@
     "config": "No refinement",
     "weld": "off",
     "input_tris": 108958,
-    "output_tris": 10895,
+    "output_tris": 10891,
     "error_max_pct_of_diagonal": 1.277,
     "iterations": 0,
     "auto_added_vertices": 0
@@ -291,7 +291,7 @@
     "config": "No refinement",
     "weld": "off",
     "input_tris": 63998,
-    "output_tris": 6398,
+    "output_tris": 6378,
     "error_max_pct_of_diagonal": 1.1271,
     "iterations": 0,
     "auto_added_vertices": 0

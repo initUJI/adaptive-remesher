@@ -14,7 +14,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 0.533
+    "runtime_s": 0.525
   },
   {
     "model": "Sculpture of man and woman (Egyptian excavation)",
@@ -31,41 +31,41 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 1,
-    "runtime_s": 0.268
+    "runtime_s": 0.26
   },
   {
     "model": "1993.165 Statuette of a Woman: \"The Stargazer\"",
     "category": "Characters",
     "config": "No refinement",
     "input_tris": 15000,
-    "output_tris": 1499,
+    "output_tris": 1498,
     "error_max_fwd": 0.06567,
-    "error_mean_fwd": 0.020684,
-    "error_p95_fwd": 0.037993,
+    "error_mean_fwd": 0.020673,
+    "error_p95_fwd": 0.037996,
     "error_max_rev": 0.08986,
-    "error_mean_rev": 0.008729,
-    "error_p95_rev": 0.023084,
+    "error_mean_rev": 0.008741,
+    "error_p95_rev": 0.023141,
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 0.111
+    "runtime_s": 0.112
   },
   {
     "model": "1993.165 Statuette of a Woman: \"The Stargazer\"",
     "category": "Characters",
     "config": "Bidirectional refinement",
     "input_tris": 15000,
-    "output_tris": 1499,
+    "output_tris": 1498,
     "error_max_fwd": 0.06567,
-    "error_mean_fwd": 0.020684,
-    "error_p95_fwd": 0.037993,
+    "error_mean_fwd": 0.020673,
+    "error_p95_fwd": 0.037996,
     "error_max_rev": 0.08986,
-    "error_mean_rev": 0.008729,
-    "error_p95_rev": 0.023084,
+    "error_mean_rev": 0.008741,
+    "error_p95_rev": 0.023141,
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 1,
-    "runtime_s": 0.067
+    "runtime_s": 0.065
   },
   {
     "model": "Statuette of a Woman in Hunting Clothes",
@@ -82,7 +82,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 1.528
+    "runtime_s": 1.186
   },
   {
     "model": "Statuette of a Woman in Hunting Clothes",
@@ -99,24 +99,24 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 1,
-    "runtime_s": 0.816
+    "runtime_s": 0.552
   },
   {
     "model": "Barrel 03",
     "category": "Objects",
     "config": "No refinement",
     "input_tris": 1473,
-    "output_tris": 146,
+    "output_tris": 145,
     "error_max_fwd": 0.028749,
-    "error_mean_fwd": 0.009148,
+    "error_mean_fwd": 0.009196,
     "error_p95_fwd": 0.014143,
     "error_max_rev": 0.02404,
-    "error_mean_rev": 0.007416,
+    "error_mean_rev": 0.007428,
     "error_p95_rev": 0.016324,
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 0.018
+    "runtime_s": 0.011
   },
   {
     "model": "Barrel 03",
@@ -133,41 +133,41 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 482,
     "iterations": 3,
-    "runtime_s": 0.197
+    "runtime_s": 0.119
   },
   {
     "model": "Carrot Cake",
     "category": "Objects",
     "config": "No refinement",
     "input_tris": 13790,
-    "output_tris": 1378,
+    "output_tris": 1372,
     "error_max_fwd": 0.002365,
-    "error_mean_fwd": 0.000611,
-    "error_p95_fwd": 0.001293,
-    "error_max_rev": 0.003658,
-    "error_mean_rev": 0.00043,
-    "error_p95_rev": 0.001407,
+    "error_mean_fwd": 0.000607,
+    "error_p95_fwd": 0.001277,
+    "error_max_rev": 0.003953,
+    "error_mean_rev": 0.00044,
+    "error_p95_rev": 0.00146,
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 0.167
+    "runtime_s": 0.108
   },
   {
     "model": "Carrot Cake",
     "category": "Objects",
     "config": "Bidirectional refinement",
     "input_tris": 13790,
-    "output_tris": 1378,
+    "output_tris": 1372,
     "error_max_fwd": 0.002365,
-    "error_mean_fwd": 0.000611,
-    "error_p95_fwd": 0.001293,
-    "error_max_rev": 0.003658,
-    "error_mean_rev": 0.00043,
-    "error_p95_rev": 0.001407,
+    "error_mean_fwd": 0.000607,
+    "error_p95_fwd": 0.001277,
+    "error_max_rev": 0.003953,
+    "error_mean_rev": 0.00044,
+    "error_p95_rev": 0.00146,
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 3,
-    "runtime_s": 0.89
+    "runtime_s": 0.566
   },
   {
     "model": "Carved Wooden Elephant",
@@ -184,7 +184,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 0.021
+    "runtime_s": 0.02
   },
   {
     "model": "Carved Wooden Elephant",
@@ -201,41 +201,41 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 1047,
     "iterations": 3,
-    "runtime_s": 0.228
+    "runtime_s": 0.181
   },
   {
     "model": "Bolt Cutters 01",
     "category": "Mechanical",
     "config": "No refinement",
     "input_tris": 3410,
-    "output_tris": 340,
+    "output_tris": 338,
     "error_max_fwd": 0.005267,
-    "error_mean_fwd": 0.001596,
-    "error_p95_fwd": 0.003043,
-    "error_max_rev": 0.006809,
-    "error_mean_rev": 0.001233,
-    "error_p95_rev": 0.004032,
+    "error_mean_fwd": 0.001592,
+    "error_p95_fwd": 0.003047,
+    "error_max_rev": 0.012334,
+    "error_mean_rev": 0.001303,
+    "error_p95_rev": 0.004131,
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 0.046
+    "runtime_s": 0.026
   },
   {
     "model": "Bolt Cutters 01",
     "category": "Mechanical",
     "config": "Bidirectional refinement",
     "input_tris": 3410,
-    "output_tris": 340,
+    "output_tris": 338,
     "error_max_fwd": 0.005267,
-    "error_mean_fwd": 0.001596,
-    "error_p95_fwd": 0.003043,
-    "error_max_rev": 0.006809,
-    "error_mean_rev": 0.001233,
-    "error_p95_rev": 0.004032,
+    "error_mean_fwd": 0.001592,
+    "error_p95_fwd": 0.003047,
+    "error_max_rev": 0.012334,
+    "error_mean_rev": 0.001303,
+    "error_p95_rev": 0.004131,
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
-    "iterations": 1,
-    "runtime_s": 0.03
+    "iterations": 3,
+    "runtime_s": 0.192
   },
   {
     "model": "Drill 01",
@@ -252,7 +252,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 0.033
+    "runtime_s": 0.021
   },
   {
     "model": "Drill 01",
@@ -269,82 +269,82 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 3,
-    "runtime_s": 0.323
+    "runtime_s": 0.201
   },
   {
     "model": "Trilobite: Agnostid",
     "category": "Organic",
     "config": "No refinement",
     "input_tris": 211874,
-    "output_tris": 21186,
+    "output_tris": 21175,
     "error_max_fwd": 0.003465,
     "error_mean_fwd": 0.000288,
     "error_p95_fwd": 0.000588,
     "error_max_rev": 0.018336,
     "error_mean_rev": 0.000113,
-    "error_p95_rev": 0.0003,
+    "error_p95_rev": 0.000301,
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 3.155
+    "runtime_s": 2.233
   },
   {
     "model": "Trilobite: Agnostid",
     "category": "Organic",
     "config": "Bidirectional refinement",
     "input_tris": 211874,
-    "output_tris": 21186,
+    "output_tris": 21175,
     "error_max_fwd": 0.003465,
     "error_mean_fwd": 0.000288,
     "error_p95_fwd": 0.000588,
     "error_max_rev": 0.018336,
     "error_mean_rev": 0.000113,
-    "error_p95_rev": 0.0003,
+    "error_p95_rev": 0.000301,
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 1,
-    "runtime_s": 1.793
+    "runtime_s": 1.134
   },
   {
     "model": "Blastoid: Pentremites godani (PRI 70771)",
     "category": "Organic",
     "config": "No refinement",
     "input_tris": 446670,
-    "output_tris": 44666,
+    "output_tris": 44659,
     "error_max_fwd": 0.001128,
     "error_mean_fwd": 0.000244,
-    "error_p95_fwd": 0.00046,
+    "error_p95_fwd": 0.000459,
     "error_max_rev": 0.006443,
     "error_mean_rev": 9.2e-05,
     "error_p95_rev": 0.000244,
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 6.939
+    "runtime_s": 4.616
   },
   {
     "model": "Blastoid: Pentremites godani (PRI 70771)",
     "category": "Organic",
     "config": "Bidirectional refinement",
     "input_tris": 446670,
-    "output_tris": 44666,
+    "output_tris": 44659,
     "error_max_fwd": 0.001128,
     "error_mean_fwd": 0.000244,
-    "error_p95_fwd": 0.00046,
+    "error_p95_fwd": 0.000459,
     "error_max_rev": 0.006443,
     "error_mean_rev": 9.2e-05,
     "error_p95_rev": 0.000244,
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 1,
-    "runtime_s": 2.376
+    "runtime_s": 2.018
   },
   {
     "model": "Vertebrate: T. rex tooth (PRI 55205)",
     "category": "Organic",
     "config": "No refinement",
     "input_tris": 108958,
-    "output_tris": 10895,
+    "output_tris": 10892,
     "error_max_fwd": 0.002434,
     "error_mean_fwd": 0.000302,
     "error_p95_fwd": 0.000671,
@@ -354,7 +354,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 1.273
+    "runtime_s": 1.131
   },
   {
     "model": "Vertebrate: T. rex tooth (PRI 55205)",
@@ -371,7 +371,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 100,
     "iterations": 2,
-    "runtime_s": 2.507
+    "runtime_s": 1.972
   },
   {
     "model": "Weisshai Great White Shark",
@@ -388,7 +388,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 0.074
+    "runtime_s": 0.046
   },
   {
     "model": "Weisshai Great White Shark",
@@ -405,7 +405,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 1,
-    "runtime_s": 0.052
+    "runtime_s": 0.034
   },
   {
     "model": "Vegetable Garden",
@@ -422,7 +422,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 0.217
+    "runtime_s": 0.136
   },
   {
     "model": "Vegetable Garden",
@@ -439,14 +439,14 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 3,
-    "runtime_s": 1.794
+    "runtime_s": 1.144
   },
   {
     "model": "Curled Rat netsuke, test scan",
     "category": "Scanned",
     "config": "No refinement",
     "input_tris": 63998,
-    "output_tris": 6398,
+    "output_tris": 6397,
     "error_max_fwd": 0.001397,
     "error_mean_fwd": 0.000324,
     "error_p95_fwd": 0.000654,
@@ -456,7 +456,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 0.832
+    "runtime_s": 0.513
   },
   {
     "model": "Curled Rat netsuke, test scan",
@@ -473,7 +473,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 76,
     "iterations": 2,
-    "runtime_s": 1.414
+    "runtime_s": 0.883
   },
   {
     "model": "Stanford Bunny (reconstruction)",
@@ -490,7 +490,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 0.879
+    "runtime_s": 0.573
   },
   {
     "model": "Stanford Bunny (reconstruction)",
@@ -507,7 +507,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 1,
-    "runtime_s": 0.427
+    "runtime_s": 0.27
   },
   {
     "model": "Stanford Armadillo (reconstruction)",
@@ -524,7 +524,7 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 6.166
+    "runtime_s": 4.467
   },
   {
     "model": "Stanford Armadillo (reconstruction)",
@@ -541,14 +541,14 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 1,
-    "runtime_s": 3.0
+    "runtime_s": 2.234
   },
   {
     "model": "Electrocardiograph Machine (AI-generated)",
     "category": "Generated",
     "config": "No refinement",
     "input_tris": 1869988,
-    "output_tris": 186997,
+    "output_tris": 186995,
     "error_max_fwd": 0.000437,
     "error_mean_fwd": 3.4e-05,
     "error_p95_fwd": 9.5e-05,
@@ -558,14 +558,14 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 39.255
+    "runtime_s": 36.06
   },
   {
     "model": "Electrocardiograph Machine (AI-generated)",
     "category": "Generated",
     "config": "Bidirectional refinement",
     "input_tris": 1869988,
-    "output_tris": 186997,
+    "output_tris": 186995,
     "error_max_fwd": 0.000437,
     "error_mean_fwd": 3.4e-05,
     "error_p95_fwd": 9.5e-05,
@@ -575,40 +575,40 @@
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 1,
-    "runtime_s": 22.777
+    "runtime_s": 22.849
   },
   {
     "model": "Realistic Heart (AI-generated)",
     "category": "Generated",
     "config": "No refinement",
     "input_tris": 31400,
-    "output_tris": 3140,
+    "output_tris": 3128,
     "error_max_fwd": 0.018794,
-    "error_mean_fwd": 0.003991,
-    "error_p95_fwd": 0.008084,
+    "error_mean_fwd": 0.003987,
+    "error_p95_fwd": 0.008092,
     "error_max_rev": 0.02029,
-    "error_mean_rev": 0.001938,
-    "error_p95_rev": 0.005254,
+    "error_mean_rev": 0.001958,
+    "error_p95_rev": 0.005341,
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 0,
-    "runtime_s": 0.353
+    "runtime_s": 0.355
   },
   {
     "model": "Realistic Heart (AI-generated)",
     "category": "Generated",
     "config": "Bidirectional refinement",
     "input_tris": 31400,
-    "output_tris": 3140,
+    "output_tris": 3128,
     "error_max_fwd": 0.018794,
-    "error_mean_fwd": 0.003991,
-    "error_p95_fwd": 0.008084,
+    "error_mean_fwd": 0.003987,
+    "error_p95_fwd": 0.008092,
     "error_max_rev": 0.02029,
-    "error_mean_rev": 0.001938,
-    "error_p95_rev": 0.005254,
+    "error_mean_rev": 0.001958,
+    "error_p95_rev": 0.005341,
     "manually_protected_vertices": 0,
     "auto_added_vertices": 0,
     "iterations": 1,
-    "runtime_s": 0.233
+    "runtime_s": 0.23
   }
 ]

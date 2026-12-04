@@ -1,37 +1,37 @@
 model,category,config,input_tris,output_tris,error_max_fwd,error_mean_fwd,error_p95_fwd,error_max_rev,error_mean_rev,error_p95_rev,manually_protected_vertices,auto_added_vertices,iterations,runtime_s
-Sculpture of man and woman (Egyptian excavation),Characters,No refinement,59996,5998,1.012639,0.2137,0.426106,0.854661,0.083725,0.236209,0,0,0,0.533
-Sculpture of man and woman (Egyptian excavation),Characters,Bidirectional refinement,59996,5998,1.012639,0.2137,0.426106,0.854661,0.083725,0.236209,0,0,1,0.268
-"1993.165 Statuette of a Woman: ""The Stargazer""",Characters,No refinement,15000,1499,0.06567,0.020684,0.037993,0.08986,0.008729,0.023084,0,0,0,0.111
-"1993.165 Statuette of a Woman: ""The Stargazer""",Characters,Bidirectional refinement,15000,1499,0.06567,0.020684,0.037993,0.08986,0.008729,0.023084,0,0,1,0.067
-Statuette of a Woman in Hunting Clothes,Characters,No refinement,130504,13050,0.240816,0.061475,0.116481,0.194707,0.023453,0.062891,0,0,0,1.528
-Statuette of a Woman in Hunting Clothes,Characters,Bidirectional refinement,130504,13050,0.240816,0.061475,0.116481,0.194707,0.023453,0.062891,0,0,1,0.816
-Barrel 03,Objects,No refinement,1473,146,0.028749,0.009148,0.014143,0.02404,0.007416,0.016324,0,0,0,0.018
-Barrel 03,Objects,Bidirectional refinement,1473,1449,0.013496,0.000501,0.004695,0.008586,0.000209,0.001545,0,482,3,0.197
-Carrot Cake,Objects,No refinement,13790,1378,0.002365,0.000611,0.001293,0.003658,0.00043,0.001407,0,0,0,0.167
-Carrot Cake,Objects,Bidirectional refinement,13790,1378,0.002365,0.000611,0.001293,0.003658,0.00043,0.001407,0,0,3,0.89
-Carved Wooden Elephant,Objects,No refinement,2752,274,0.002632,0.001059,0.002076,0.003343,0.000438,0.001112,0,0,0,0.021
-Carved Wooden Elephant,Objects,Bidirectional refinement,2752,2762,0.003303,4.3e-05,0.000223,0.00088,1.3e-05,1.9e-05,0,1047,3,0.228
-Bolt Cutters 01,Mechanical,No refinement,3410,340,0.005267,0.001596,0.003043,0.006809,0.001233,0.004032,0,0,0,0.046
-Bolt Cutters 01,Mechanical,Bidirectional refinement,3410,340,0.005267,0.001596,0.003043,0.006809,0.001233,0.004032,0,0,1,0.03
-Drill 01,Mechanical,No refinement,2926,291,0.005339,0.001428,0.003232,0.009414,0.001154,0.003393,0,0,0,0.033
-Drill 01,Mechanical,Bidirectional refinement,2926,291,0.005339,0.001428,0.003232,0.009414,0.001154,0.003393,0,0,3,0.323
-Trilobite: Agnostid,Organic,No refinement,211874,21186,0.003465,0.000288,0.000588,0.018336,0.000113,0.0003,0,0,0,3.155
-Trilobite: Agnostid,Organic,Bidirectional refinement,211874,21186,0.003465,0.000288,0.000588,0.018336,0.000113,0.0003,0,0,1,1.793
-Blastoid: Pentremites godani (PRI 70771),Organic,No refinement,446670,44666,0.001128,0.000244,0.00046,0.006443,9.2e-05,0.000244,0,0,0,6.939
-Blastoid: Pentremites godani (PRI 70771),Organic,Bidirectional refinement,446670,44666,0.001128,0.000244,0.00046,0.006443,9.2e-05,0.000244,0,0,1,2.376
-Vertebrate: T. rex tooth (PRI 55205),Organic,No refinement,108958,10895,0.002434,0.000302,0.000671,0.037251,0.000144,0.000321,0,0,0,1.273
-Vertebrate: T. rex tooth (PRI 55205),Organic,Bidirectional refinement,108958,10976,0.004892,0.000427,0.001435,0.011879,0.000324,0.000963,0,100,2,2.507
-Weisshai Great White Shark,Scanned,No refinement,5912,590,0.001212,0.000376,0.00071,0.001356,0.000172,0.000468,0,0,0,0.074
-Weisshai Great White Shark,Scanned,Bidirectional refinement,5912,590,0.001212,0.000376,0.00071,0.001356,0.000172,0.000468,0,0,1,0.052
-Vegetable Garden,Scanned,No refinement,16694,1668,0.003638,0.000502,0.00107,0.002802,0.000232,0.000689,0,0,0,0.217
-Vegetable Garden,Scanned,Bidirectional refinement,16694,1668,0.003638,0.000502,0.00107,0.002802,0.000232,0.000689,0,0,3,1.794
-"Curled Rat netsuke, test scan",Scanned,No refinement,63998,6398,0.001397,0.000324,0.000654,0.005036,0.000144,0.000381,0,0,0,0.832
-"Curled Rat netsuke, test scan",Scanned,Bidirectional refinement,63998,6449,0.001943,0.000359,0.000901,0.003161,0.000198,0.00057,0,76,2,1.414
-Stanford Bunny (reconstruction),Scanned,No refinement,69451,6944,0.000571,0.000115,0.000222,0.000374,4.6e-05,0.000122,0,0,0,0.879
-Stanford Bunny (reconstruction),Scanned,Bidirectional refinement,69451,6944,0.000571,0.000115,0.000222,0.000374,4.6e-05,0.000122,0,0,1,0.427
-Stanford Armadillo (reconstruction),Scanned,No refinement,345944,34594,0.236168,0.047372,0.088048,0.165635,0.018964,0.04939,0,0,0,6.166
-Stanford Armadillo (reconstruction),Scanned,Bidirectional refinement,345944,34594,0.236168,0.047372,0.088048,0.165635,0.018964,0.04939,0,0,1,3.0
-Electrocardiograph Machine (AI-generated),Generated,No refinement,1869988,186997,0.000437,3.4e-05,9.5e-05,0.00098,7e-06,2.5e-05,0,0,0,39.255
-Electrocardiograph Machine (AI-generated),Generated,Bidirectional refinement,1869988,186997,0.000437,3.4e-05,9.5e-05,0.00098,7e-06,2.5e-05,0,0,1,22.777
-Realistic Heart (AI-generated),Generated,No refinement,31400,3140,0.018794,0.003991,0.008084,0.02029,0.001938,0.005254,0,0,0,0.353
-Realistic Heart (AI-generated),Generated,Bidirectional refinement,31400,3140,0.018794,0.003991,0.008084,0.02029,0.001938,0.005254,0,0,1,0.233
+Sculpture of man and woman (Egyptian excavation),Characters,No refinement,59996,5998,1.012639,0.2137,0.426106,0.854661,0.083725,0.236209,0,0,0,0.525
+Sculpture of man and woman (Egyptian excavation),Characters,Bidirectional refinement,59996,5998,1.012639,0.2137,0.426106,0.854661,0.083725,0.236209,0,0,1,0.26
+"1993.165 Statuette of a Woman: ""The Stargazer""",Characters,No refinement,15000,1498,0.06567,0.020673,0.037996,0.08986,0.008741,0.023141,0,0,0,0.112
+"1993.165 Statuette of a Woman: ""The Stargazer""",Characters,Bidirectional refinement,15000,1498,0.06567,0.020673,0.037996,0.08986,0.008741,0.023141,0,0,1,0.065
+Statuette of a Woman in Hunting Clothes,Characters,No refinement,130504,13050,0.240816,0.061475,0.116481,0.194707,0.023453,0.062891,0,0,0,1.186
+Statuette of a Woman in Hunting Clothes,Characters,Bidirectional refinement,130504,13050,0.240816,0.061475,0.116481,0.194707,0.023453,0.062891,0,0,1,0.552
+Barrel 03,Objects,No refinement,1473,145,0.028749,0.009196,0.014143,0.02404,0.007428,0.016324,0,0,0,0.011
+Barrel 03,Objects,Bidirectional refinement,1473,1449,0.013496,0.000501,0.004695,0.008586,0.000209,0.001545,0,482,3,0.119
+Carrot Cake,Objects,No refinement,13790,1372,0.002365,0.000607,0.001277,0.003953,0.00044,0.00146,0,0,0,0.108
+Carrot Cake,Objects,Bidirectional refinement,13790,1372,0.002365,0.000607,0.001277,0.003953,0.00044,0.00146,0,0,3,0.566
+Carved Wooden Elephant,Objects,No refinement,2752,274,0.002632,0.001059,0.002076,0.003343,0.000438,0.001112,0,0,0,0.02
+Carved Wooden Elephant,Objects,Bidirectional refinement,2752,2762,0.003303,4.3e-05,0.000223,0.00088,1.3e-05,1.9e-05,0,1047,3,0.181
+Bolt Cutters 01,Mechanical,No refinement,3410,338,0.005267,0.001592,0.003047,0.012334,0.001303,0.004131,0,0,0,0.026
+Bolt Cutters 01,Mechanical,Bidirectional refinement,3410,338,0.005267,0.001592,0.003047,0.012334,0.001303,0.004131,0,0,3,0.192
+Drill 01,Mechanical,No refinement,2926,291,0.005339,0.001428,0.003232,0.009414,0.001154,0.003393,0,0,0,0.021
+Drill 01,Mechanical,Bidirectional refinement,2926,291,0.005339,0.001428,0.003232,0.009414,0.001154,0.003393,0,0,3,0.201
+Trilobite: Agnostid,Organic,No refinement,211874,21175,0.003465,0.000288,0.000588,0.018336,0.000113,0.000301,0,0,0,2.233
+Trilobite: Agnostid,Organic,Bidirectional refinement,211874,21175,0.003465,0.000288,0.000588,0.018336,0.000113,0.000301,0,0,1,1.134
+Blastoid: Pentremites godani (PRI 70771),Organic,No refinement,446670,44659,0.001128,0.000244,0.000459,0.006443,9.2e-05,0.000244,0,0,0,4.616
+Blastoid: Pentremites godani (PRI 70771),Organic,Bidirectional refinement,446670,44659,0.001128,0.000244,0.000459,0.006443,9.2e-05,0.000244,0,0,1,2.018
+Vertebrate: T. rex tooth (PRI 55205),Organic,No refinement,108958,10892,0.002434,0.000302,0.000671,0.037251,0.000144,0.000321,0,0,0,1.131
+Vertebrate: T. rex tooth (PRI 55205),Organic,Bidirectional refinement,108958,10976,0.004892,0.000427,0.001435,0.011879,0.000324,0.000963,0,100,2,1.972
+Weisshai Great White Shark,Scanned,No refinement,5912,590,0.001212,0.000376,0.00071,0.001356,0.000172,0.000468,0,0,0,0.046
+Weisshai Great White Shark,Scanned,Bidirectional refinement,5912,590,0.001212,0.000376,0.00071,0.001356,0.000172,0.000468,0,0,1,0.034
+Vegetable Garden,Scanned,No refinement,16694,1668,0.003638,0.000502,0.00107,0.002802,0.000232,0.000689,0,0,0,0.136
+Vegetable Garden,Scanned,Bidirectional refinement,16694,1668,0.003638,0.000502,0.00107,0.002802,0.000232,0.000689,0,0,3,1.144
+"Curled Rat netsuke, test scan",Scanned,No refinement,63998,6397,0.001397,0.000324,0.000654,0.005036,0.000144,0.000381,0,0,0,0.513
+"Curled Rat netsuke, test scan",Scanned,Bidirectional refinement,63998,6449,0.001943,0.000359,0.000901,0.003161,0.000198,0.00057,0,76,2,0.883
+Stanford Bunny (reconstruction),Scanned,No refinement,69451,6944,0.000571,0.000115,0.000222,0.000374,4.6e-05,0.000122,0,0,0,0.573
+Stanford Bunny (reconstruction),Scanned,Bidirectional refinement,69451,6944,0.000571,0.000115,0.000222,0.000374,4.6e-05,0.000122,0,0,1,0.27
+Stanford Armadillo (reconstruction),Scanned,No refinement,345944,34594,0.236168,0.047372,0.088048,0.165635,0.018964,0.04939,0,0,0,4.467
+Stanford Armadillo (reconstruction),Scanned,Bidirectional refinement,345944,34594,0.236168,0.047372,0.088048,0.165635,0.018964,0.04939,0,0,1,2.234
+Electrocardiograph Machine (AI-generated),Generated,No refinement,1869988,186995,0.000437,3.4e-05,9.5e-05,0.00098,7e-06,2.5e-05,0,0,0,36.06
+Electrocardiograph Machine (AI-generated),Generated,Bidirectional refinement,1869988,186995,0.000437,3.4e-05,9.5e-05,0.00098,7e-06,2.5e-05,0,0,1,22.849
+Realistic Heart (AI-generated),Generated,No refinement,31400,3128,0.018794,0.003987,0.008092,0.02029,0.001958,0.005341,0,0,0,0.355
+Realistic Heart (AI-generated),Generated,Bidirectional refinement,31400,3128,0.018794,0.003987,0.008092,0.02029,0.001958,0.005341,0,0,1,0.23
