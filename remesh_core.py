@@ -1164,6 +1164,51 @@ def _weld_seam_gaps(mesh: pv.PolyData, max_hole_size: int = 100, src_boundary=No
         return mesh
 
 
+def _split_non_manifold_edges(mesh: pv.PolyData, max_passes: int = 5) -> pv.PolyData:
+    """Resolve edges shared by more than two faces without deleting a face: the faces on such an
+    edge are paired in the order they appear, the first pair keeps the edge's two vertices and
+    every further pair gets its own copy of them (same coordinates). Only those vertices are
+    duplicated. A face with two bad edges changes one per pass; what is left (e.g. duplicated
+    faces) is for the caller to remove."""
+    base = np.asarray(mesh.points)
+    faces = mesh.regular_faces.copy()
+    extra = []
+
+    def coords(v):
+        return base[v] if v < len(base) else extra[v - len(base)]
+
+    for _ in range(max_passes):
+        edges = np.sort(np.stack([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]], axis=1), axis=2)
+        unique, inverse, counts = np.unique(edges.reshape(-1, 2), axis=0, return_inverse=True, return_counts=True)
+        bad = np.flatnonzero(counts > 2)
+        if bad.size == 0:
+            break
+        order = np.argsort(inverse.ravel(), kind="stable")
+        sorted_ids = inverse.ravel()[order]
+        starts = np.searchsorted(sorted_ids, bad)
+        ends = np.searchsorted(sorted_ids, bad, side="right")
+        touched = set()
+        for edge, lo, hi in zip(bad, starts, ends):
+            on_edge = order[lo:hi] // 3
+            a, b = (int(v) for v in unique[edge])
+            for first in range(2, len(on_edge), 2):
+                pair = [int(f) for f in on_edge[first:first + 2]]
+                if touched.intersection(pair):
+                    continue
+                new_a, new_b = len(base) + len(extra), len(base) + len(extra) + 1
+                extra.extend([coords(a).copy(), coords(b).copy()])
+                for f in pair:
+                    faces[f][faces[f] == a] = new_a
+                    faces[f][faces[f] == b] = new_b
+                touched.update(pair)
+    if not extra:
+        return mesh
+    return pv.PolyData(
+        np.vstack([base] + [np.atleast_2d(e) for e in extra]),
+        np.hstack([np.full((faces.shape[0], 1), 3), faces]).astype(np.int64),
+    )
+
+
 def _repair_non_manifold_edges(mesh: pv.PolyData, protected: pv.PolyData = None) -> pv.PolyData:
     """Splits any edge shared by 3+ faces (genuinely non-manifold, not
     the T-junction gaps `_weld_seam_gaps` handles) by duplicating the
@@ -1194,23 +1239,11 @@ def _repair_non_manifold_edges(mesh: pv.PolyData, protected: pv.PolyData = None)
     backs up the splitting never deletes one of them."""
     if mesh.n_cells == 0:
         return mesh
-    # 'Split Vertices' keeps every face (the vertices of the offending edge are duplicated at the
-    # same coordinates); PyMeshLab's default, 'Remove Faces', deletes faces wherever they are,
-    # protected ones included, which broke the exact preservation of the protected region.
-    out = mesh
-    try:
-        ms = pymeshlab.MeshSet()
-        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=mesh.points, face_matrix=mesh.regular_faces))
-        ms.meshing_repair_non_manifold_edges(method="Split Vertices")
-        repaired = ms.current_mesh()
-        faces = repaired.face_matrix()
-        out = pv.PolyData(
-            repaired.vertex_matrix(), np.hstack([np.full((faces.shape[0], 1), 3), faces]).astype(np.int64)
-        )
-    except pymeshlab.PyMeshLabException:
-        # The splitting runs out of memory on very large meshes (405,680 triangles, 'bad allocation');
-        # the removal below still repairs the mesh, without touching protected faces when it can tell.
-        pass
+    # Splitting keeps every face; PyMeshLab's default, 'Remove Faces', deletes faces wherever they
+    # are, protected ones included, which broke the exact preservation of the protected region.
+    # (PyMeshLab's own 'Split Vertices' duplicated every vertex of the mesh, 24,389 -> 195,084 points
+    # for 7 bad edges, and ran out of memory or hung on large meshes, so the split is done here.)
+    out = _split_non_manifold_edges(mesh)
     if out.n_cells == 0 or _non_manifold_edge_count(out) == 0:
         return out
     # One splitting pass can leave edges (e.g. faces duplicated in place); remove faces for those.

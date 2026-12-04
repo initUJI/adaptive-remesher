@@ -855,3 +855,16 @@ def test_decimate_with_mask_keeps_protected_faces_at_a_non_manifold_source_edge(
     protected = tri[mask[tri].any(axis=1)]
     expected = {frozenset(key(pts[i]) for i in f) for f in protected}
     assert expected <= got
+
+
+def test_split_non_manifold_edges_keeps_every_face_and_duplicates_only_the_edge_vertices():
+    import remesh_core as rc
+
+    # five triangles on the edge (0, 1): a "book" with five pages
+    points = np.array([[0, 0, 0], [1, 0, 0]] + [[0.5, np.cos(a), np.sin(a)] for a in np.linspace(0, 3, 5)], float)
+    faces = np.array([[0, 1, k] for k in range(2, 7)])
+    mesh = pv.PolyData(points, np.hstack([np.full((5, 1), 3), faces]))
+    assert rc._non_manifold_edge_count(mesh) == 1
+    out = rc._split_non_manifold_edges(mesh)
+    assert out.n_cells == 5 and rc._non_manifold_edge_count(out) == 0
+    assert out.n_points == mesh.n_points + 4  # two further pairs of pages, two vertices each
