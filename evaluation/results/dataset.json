@@ -154,20 +154,6 @@
     "notes": "Objaverse (PRI fossil scan)"
   },
   {
-    "model": "Loewe (lion)",
-    "file": "Organic/lion_scan_schoenbrunn.glb",
-    "category": "Organic",
-    "source_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-086/cb90310b9d354315b65a7640f9161339.glb",
-    "license": "CC0 1.0",
-    "triangles": 405680,
-    "vertices": 280931,
-    "components": 7804,
-    "has_uv": true,
-    "has_normals": false,
-    "bbox_diagonal": 4.8654,
-    "notes": "Objaverse (Schoenbrunn Zoo Vienna scan)"
-  },
-  {
     "model": "Weisshai Great White Shark",
     "file": "Scanned/google_scanned_shark.obj",
     "category": "Scanned",

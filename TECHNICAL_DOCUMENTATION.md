@@ -723,8 +723,8 @@ faces whose three vertices lie on it and `_stitch_residual_boundary_gaps`
 ignores edges whose endpoints both lie on it. `refine_by_error` also keeps
 the best pass (strictly lower pooled maximum error than the current result;
 the first result is the baseline). After both changes refinement raised the
-error on none of the 19 meshes, but on three of them (trilobite, blastoid,
-lion) it returns the first result unchanged, and the evaluation did not
+error on none of the 18 meshes, but on two of them (trilobite and
+blastoid) it returns the first result unchanged, and the evaluation did not
 separate how much is due to each change. (Superseded by the next paragraph:
 the dominant cause of those errors turned out to be unwelded input.) Tests:
 [`test_decimate_with_mask_leaves_source_opening_open`](tests/test_remesh_core.py)

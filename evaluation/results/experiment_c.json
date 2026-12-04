@@ -28,12 +28,12 @@
     "unmasked_important_region_error_mean": 0.001476,
     "unmasked_rest_error_max": 0.004506,
     "unmasked_rest_error_mean": 0.001321,
-    "masked_global_reduction_pct": 79.91,
+    "masked_global_reduction_pct": 79.68,
     "masked_unprotected_zone_reduction_pct": 90.0,
     "masked_important_region_error_max": 0.0,
     "masked_important_region_error_mean": 0.0,
     "masked_rest_error_max": 0.004945,
-    "masked_rest_error_mean": 0.001455
+    "masked_rest_error_mean": 0.001439
   },
   {
     "case": "case3_surface_relief",
@@ -46,12 +46,12 @@
     "unmasked_important_region_error_mean": 0.00135,
     "unmasked_rest_error_max": 0.004506,
     "unmasked_rest_error_mean": 0.001213,
-    "masked_global_reduction_pct": 89.45,
+    "masked_global_reduction_pct": 89.37,
     "masked_unprotected_zone_reduction_pct": 90.01,
     "masked_important_region_error_max": 0.0,
     "masked_important_region_error_mean": 0.0,
     "masked_rest_error_max": 0.003601,
-    "masked_rest_error_mean": 0.001171
+    "masked_rest_error_mean": 0.001168
   },
   {
     "case": "case4_multi_region",
@@ -64,11 +64,11 @@
     "unmasked_important_region_error_mean": 0.001183,
     "unmasked_rest_error_max": 0.003445,
     "unmasked_rest_error_mean": 0.001018,
-    "masked_global_reduction_pct": 80.34,
+    "masked_global_reduction_pct": 80.19,
     "masked_unprotected_zone_reduction_pct": 90.0,
     "masked_important_region_error_max": 0.0,
     "masked_important_region_error_mean": 0.0,
     "masked_rest_error_max": 0.003885,
-    "masked_rest_error_mean": 0.001052
+    "masked_rest_error_mean": 0.00105
   }
 ]

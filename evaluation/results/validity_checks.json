@@ -63,13 +63,13 @@
     "model": "Statuette of a Woman in Hunting Clothes",
     "category": "Characters",
     "config": "After (default pipeline, 90%)",
-    "faces": 35946,
-    "vertices": 17966,
-    "duplicate_vertices": 0,
+    "faces": 35948,
+    "vertices": 35931,
+    "duplicate_vertices": 35930,
     "boundary_edges": 0,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 1
+    "connected_components": 2
   },
   {
     "model": "Barrel 03",
@@ -160,12 +160,12 @@
     "category": "Mechanical",
     "config": "After (default pipeline, 90%)",
     "faces": 2928,
-    "vertices": 1621,
-    "duplicate_vertices": 0,
-    "boundary_edges": 264,
+    "vertices": 30624,
+    "duplicate_vertices": 30607,
+    "boundary_edges": 312,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 28
+    "connected_components": 30
   },
   {
     "model": "Drill 01",
@@ -207,13 +207,13 @@
     "model": "Trilobite: Agnostid",
     "category": "Organic",
     "config": "After (default pipeline, 90%)",
-    "faces": 32048,
-    "vertices": 15995,
-    "duplicate_vertices": 0,
+    "faces": 32058,
+    "vertices": 239508,
+    "duplicate_vertices": 239507,
     "boundary_edges": 0,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 8
+    "connected_components": 15
   },
   {
     "model": "Blastoid: Pentremites godani (PRI 70771)",
@@ -231,13 +231,13 @@
     "model": "Blastoid: Pentremites godani (PRI 70771)",
     "category": "Organic",
     "config": "After (default pipeline, 90%)",
-    "faces": 56610,
-    "vertices": 28298,
-    "duplicate_vertices": 0,
+    "faces": 56624,
+    "vertices": 452544,
+    "duplicate_vertices": 452543,
     "boundary_edges": 0,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 5
+    "connected_components": 16
   },
   {
     "model": "Vertebrate: T. rex tooth (PRI 55205)",
@@ -255,37 +255,13 @@
     "model": "Vertebrate: T. rex tooth (PRI 55205)",
     "category": "Organic",
     "config": "After (default pipeline, 90%)",
-    "faces": 21144,
-    "vertices": 10575,
-    "duplicate_vertices": 0,
+    "faces": 21158,
+    "vertices": 137233,
+    "duplicate_vertices": 137232,
     "boundary_edges": 0,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 8
-  },
-  {
-    "model": "Loewe (lion)",
-    "category": "Organic",
-    "config": "Before (raw load)",
-    "faces": 405680,
-    "vertices": 280931,
-    "duplicate_vertices": 144027,
-    "boundary_edges": 145108,
-    "non_manifold_edges": 0,
-    "degenerate_faces": 0,
-    "connected_components": 7804
-  },
-  {
-    "model": "Loewe (lion)",
-    "category": "Organic",
-    "config": "After (default pipeline, 90%)",
-    "faces": 226560,
-    "vertices": 113276,
-    "duplicate_vertices": 0,
-    "boundary_edges": 0,
-    "non_manifold_edges": 0,
-    "degenerate_faces": 0,
-    "connected_components": 1
+    "connected_components": 15
   },
   {
     "model": "Weisshai Great White Shark",
@@ -351,13 +327,13 @@
     "model": "Curled Rat netsuke, test scan",
     "category": "Scanned",
     "config": "After (default pipeline, 90%)",
-    "faces": 23148,
-    "vertices": 11618,
-    "duplicate_vertices": 0,
+    "faces": 23152,
+    "vertices": 276041,
+    "duplicate_vertices": 276040,
     "boundary_edges": 0,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 22
+    "connected_components": 24
   },
   {
     "model": "Stanford Bunny (reconstruction)",
@@ -375,13 +351,13 @@
     "model": "Stanford Bunny (reconstruction)",
     "category": "Scanned",
     "config": "After (default pipeline, 90%)",
-    "faces": 7769,
-    "vertices": 3994,
-    "duplicate_vertices": 0,
+    "faces": 7771,
+    "vertices": 7987,
+    "duplicate_vertices": 7986,
     "boundary_edges": 223,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 1
+    "connected_components": 2
   },
   {
     "model": "Stanford Armadillo (reconstruction)",
@@ -399,13 +375,13 @@
     "model": "Stanford Armadillo (reconstruction)",
     "category": "Scanned",
     "config": "After (default pipeline, 90%)",
-    "faces": 48760,
-    "vertices": 24389,
-    "duplicate_vertices": 0,
+    "faces": 48774,
+    "vertices": 195084,
+    "duplicate_vertices": 195083,
     "boundary_edges": 0,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 1
+    "connected_components": 8
   },
   {
     "model": "Electrocardiograph Machine (AI-generated)",
@@ -423,13 +399,13 @@
     "model": "Electrocardiograph Machine (AI-generated)",
     "category": "Generated",
     "config": "After (default pipeline, 90%)",
-    "faces": 186994,
-    "vertices": 93487,
-    "duplicate_vertices": 0,
+    "faces": 186998,
+    "vertices": 326402,
+    "duplicate_vertices": 326401,
     "boundary_edges": 0,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 2
+    "connected_components": 4
   },
   {
     "model": "Realistic Heart (AI-generated)",
