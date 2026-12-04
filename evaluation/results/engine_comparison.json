@@ -14,7 +14,7 @@
     "error_max_rev": 3.540269,
     "error_mean_rev": 0.201589,
     "error_p95_rev": 0.621056,
-    "runtime_s": 0.518,
+    "runtime_s": 0.644,
     "protected_vertices": 0,
     "boundary_edges_after": 0
   },
@@ -33,7 +33,7 @@
     "error_max_rev": 0.854661,
     "error_mean_rev": 0.083725,
     "error_p95_rev": 0.236209,
-    "runtime_s": 0.485,
+    "runtime_s": 0.637,
     "protected_vertices": 0,
     "boundary_edges_after": 0
   },
@@ -52,7 +52,7 @@
     "error_max_rev": 0.254858,
     "error_mean_rev": 0.018199,
     "error_p95_rev": 0.077028,
-    "runtime_s": 0.153,
+    "runtime_s": 0.155,
     "protected_vertices": 0,
     "boundary_edges_after": 0
   },
@@ -71,9 +71,9 @@
     "error_max_rev": 0.08986,
     "error_mean_rev": 0.008729,
     "error_p95_rev": 0.023084,
-    "runtime_s": 0.104,
+    "runtime_s": 0.11,
     "protected_vertices": 0,
-    "boundary_edges_after": 3
+    "boundary_edges_after": 7
   },
   {
     "model": "Statuette of a Woman in Hunting Clothes",
@@ -90,9 +90,9 @@
     "error_max_rev": 1.410653,
     "error_mean_rev": 0.073174,
     "error_p95_rev": 0.226335,
-    "runtime_s": 1.073,
+    "runtime_s": 1.379,
     "protected_vertices": 0,
-    "boundary_edges_after": 0
+    "boundary_edges_after": 16
   },
   {
     "model": "Statuette of a Woman in Hunting Clothes",
@@ -109,7 +109,7 @@
     "error_max_rev": 0.194707,
     "error_mean_rev": 0.023453,
     "error_p95_rev": 0.062891,
-    "runtime_s": 1.126,
+    "runtime_s": 1.855,
     "protected_vertices": 0,
     "boundary_edges_after": 0
   },
@@ -128,7 +128,7 @@
     "error_max_rev": 0.017645,
     "error_mean_rev": 0.001528,
     "error_p95_rev": 0.005882,
-    "runtime_s": 0.022,
+    "runtime_s": 0.035,
     "protected_vertices": 0,
     "boundary_edges_after": 21
   },
@@ -147,7 +147,7 @@
     "error_max_rev": 0.02404,
     "error_mean_rev": 0.007416,
     "error_p95_rev": 0.016324,
-    "runtime_s": 0.011,
+    "runtime_s": 0.017,
     "protected_vertices": 0,
     "boundary_edges_after": 6
   },
@@ -166,7 +166,7 @@
     "error_max_rev": 0.0042,
     "error_mean_rev": 0.000134,
     "error_p95_rev": 0.000718,
-    "runtime_s": 0.28,
+    "runtime_s": 0.442,
     "protected_vertices": 0,
     "boundary_edges_after": 0
   },
@@ -185,9 +185,9 @@
     "error_max_rev": 0.003658,
     "error_mean_rev": 0.00043,
     "error_p95_rev": 0.001407,
-    "runtime_s": 0.099,
+    "runtime_s": 0.168,
     "protected_vertices": 0,
-    "boundary_edges_after": 12
+    "boundary_edges_after": 36
   },
   {
     "model": "Carved Wooden Elephant",
@@ -204,7 +204,7 @@
     "error_max_rev": 0.001714,
     "error_mean_rev": 0.000171,
     "error_p95_rev": 0.000657,
-    "runtime_s": 0.034,
+    "runtime_s": 0.055,
     "protected_vertices": 0,
     "boundary_edges_after": 0
   },
@@ -223,7 +223,7 @@
     "error_max_rev": 0.003343,
     "error_mean_rev": 0.000438,
     "error_p95_rev": 0.001112,
-    "runtime_s": 0.019,
+    "runtime_s": 0.035,
     "protected_vertices": 0,
     "boundary_edges_after": 0
   },
@@ -242,9 +242,9 @@
     "error_max_rev": 0.003074,
     "error_mean_rev": 0.000119,
     "error_p95_rev": 0.000702,
-    "runtime_s": 0.054,
+    "runtime_s": 0.085,
     "protected_vertices": 0,
-    "boundary_edges_after": 300
+    "boundary_edges_after": 294
   },
   {
     "model": "Bolt Cutters 01",
@@ -261,9 +261,9 @@
     "error_max_rev": 0.006809,
     "error_mean_rev": 0.001233,
     "error_p95_rev": 0.004032,
-    "runtime_s": 0.026,
+    "runtime_s": 0.043,
     "protected_vertices": 0,
-    "boundary_edges_after": 88
+    "boundary_edges_after": 96
   },
   {
     "model": "Drill 01",
@@ -280,7 +280,7 @@
     "error_max_rev": 0.002395,
     "error_mean_rev": 0.000188,
     "error_p95_rev": 0.000848,
-    "runtime_s": 0.036,
+    "runtime_s": 0.057,
     "protected_vertices": 0,
     "boundary_edges_after": 362
   },
@@ -299,7 +299,7 @@
     "error_max_rev": 0.009414,
     "error_mean_rev": 0.001154,
     "error_p95_rev": 0.003393,
-    "runtime_s": 0.02,
+    "runtime_s": 0.033,
     "protected_vertices": 0,
     "boundary_edges_after": 173
   },
@@ -308,7 +308,7 @@
     "category": "Organic",
     "engine": "DecimatePro",
     "input_tris": 211874,
-    "output_tris": 21184,
+    "output_tris": 21186,
     "reduction_pct": 90.0,
     "error_max_pooled": 0.009838,
     "error_mean_pooled": 0.000714,
@@ -318,16 +318,16 @@
     "error_max_rev": 0.009838,
     "error_mean_rev": 0.000724,
     "error_p95_rev": 0.002313,
-    "runtime_s": 2.107,
+    "runtime_s": 3.268,
     "protected_vertices": 0,
-    "boundary_edges_after": 4
+    "boundary_edges_after": 40
   },
   {
     "model": "Trilobite: Agnostid",
     "category": "Organic",
     "engine": "QEM",
     "input_tris": 211874,
-    "output_tris": 21178,
+    "output_tris": 21186,
     "reduction_pct": 90.0,
     "error_max_pooled": 0.018336,
     "error_mean_pooled": 0.000129,
@@ -336,17 +336,17 @@
     "error_p95_fwd": 0.000588,
     "error_max_rev": 0.018336,
     "error_mean_rev": 0.000113,
-    "error_p95_rev": 0.000301,
-    "runtime_s": 2.537,
+    "error_p95_rev": 0.0003,
+    "runtime_s": 3.487,
     "protected_vertices": 0,
-    "boundary_edges_after": 28
+    "boundary_edges_after": 60
   },
   {
     "model": "Blastoid: Pentremites godani (PRI 70771)",
     "category": "Organic",
     "engine": "DecimatePro",
     "input_tris": 446670,
-    "output_tris": 44664,
+    "output_tris": 44666,
     "reduction_pct": 90.0,
     "error_max_pooled": 0.007616,
     "error_mean_pooled": 0.000432,
@@ -356,28 +356,28 @@
     "error_max_rev": 0.007363,
     "error_mean_rev": 0.000428,
     "error_p95_rev": 0.001326,
-    "runtime_s": 3.978,
+    "runtime_s": 4.442,
     "protected_vertices": 0,
-    "boundary_edges_after": 4
+    "boundary_edges_after": 72
   },
   {
     "model": "Blastoid: Pentremites godani (PRI 70771)",
     "category": "Organic",
     "engine": "QEM",
     "input_tris": 446670,
-    "output_tris": 44662,
+    "output_tris": 44666,
     "reduction_pct": 90.0,
     "error_max_pooled": 0.006443,
     "error_mean_pooled": 0.000106,
     "error_max_fwd": 0.001128,
     "error_mean_fwd": 0.000244,
-    "error_p95_fwd": 0.000459,
+    "error_p95_fwd": 0.00046,
     "error_max_rev": 0.006443,
     "error_mean_rev": 9.2e-05,
     "error_p95_rev": 0.000244,
-    "runtime_s": 4.983,
+    "runtime_s": 6.391,
     "protected_vertices": 0,
-    "boundary_edges_after": 14
+    "boundary_edges_after": 38
   },
   {
     "model": "Vertebrate: T. rex tooth (PRI 55205)",
@@ -394,16 +394,16 @@
     "error_max_rev": 0.021117,
     "error_mean_rev": 0.001977,
     "error_p95_rev": 0.007743,
-    "runtime_s": 1.117,
+    "runtime_s": 1.501,
     "protected_vertices": 0,
-    "boundary_edges_after": 0
+    "boundary_edges_after": 46
   },
   {
     "model": "Vertebrate: T. rex tooth (PRI 55205)",
     "category": "Organic",
     "engine": "QEM",
     "input_tris": 108958,
-    "output_tris": 10893,
+    "output_tris": 10895,
     "reduction_pct": 90.0,
     "error_max_pooled": 0.037251,
     "error_mean_pooled": 0.000159,
@@ -413,9 +413,9 @@
     "error_max_rev": 0.037251,
     "error_mean_rev": 0.000144,
     "error_p95_rev": 0.000321,
-    "runtime_s": 1.141,
+    "runtime_s": 1.753,
     "protected_vertices": 0,
-    "boundary_edges_after": 7
+    "boundary_edges_after": 11
   },
   {
     "model": "Weisshai Great White Shark",
@@ -432,7 +432,7 @@
     "error_max_rev": 0.001828,
     "error_mean_rev": 0.000191,
     "error_p95_rev": 0.000698,
-    "runtime_s": 0.073,
+    "runtime_s": 0.115,
     "protected_vertices": 0,
     "boundary_edges_after": 0
   },
@@ -451,7 +451,7 @@
     "error_max_rev": 0.001356,
     "error_mean_rev": 0.000172,
     "error_p95_rev": 0.000468,
-    "runtime_s": 0.045,
+    "runtime_s": 0.08,
     "protected_vertices": 0,
     "boundary_edges_after": 0
   },
@@ -470,7 +470,7 @@
     "error_max_rev": 0.001977,
     "error_mean_rev": 6e-05,
     "error_p95_rev": 0.000235,
-    "runtime_s": 0.29,
+    "runtime_s": 0.469,
     "protected_vertices": 0,
     "boundary_edges_after": 0
   },
@@ -489,7 +489,7 @@
     "error_max_rev": 0.002802,
     "error_mean_rev": 0.000232,
     "error_p95_rev": 0.000689,
-    "runtime_s": 0.143,
+    "runtime_s": 0.228,
     "protected_vertices": 0,
     "boundary_edges_after": 0
   },
@@ -508,9 +508,9 @@
     "error_max_rev": 0.00396,
     "error_mean_rev": 0.000288,
     "error_p95_rev": 0.00119,
-    "runtime_s": 0.715,
+    "runtime_s": 1.116,
     "protected_vertices": 0,
-    "boundary_edges_after": 0
+    "boundary_edges_after": 16
   },
   {
     "model": "Curled Rat netsuke, test scan",
@@ -527,9 +527,9 @@
     "error_max_rev": 0.005036,
     "error_mean_rev": 0.000144,
     "error_p95_rev": 0.000381,
-    "runtime_s": 0.549,
+    "runtime_s": 0.852,
     "protected_vertices": 0,
-    "boundary_edges_after": 26
+    "boundary_edges_after": 30
   },
   {
     "model": "Stanford Bunny (reconstruction)",
@@ -546,9 +546,9 @@
     "error_max_rev": 0.002596,
     "error_mean_rev": 0.000235,
     "error_p95_rev": 0.000805,
-    "runtime_s": 0.469,
+    "runtime_s": 0.796,
     "protected_vertices": 0,
-    "boundary_edges_after": 223
+    "boundary_edges_after": 231
   },
   {
     "model": "Stanford Bunny (reconstruction)",
@@ -565,7 +565,7 @@
     "error_max_rev": 0.000374,
     "error_mean_rev": 4.6e-05,
     "error_p95_rev": 0.000122,
-    "runtime_s": 0.566,
+    "runtime_s": 0.921,
     "protected_vertices": 0,
     "boundary_edges_after": 188
   },
@@ -584,9 +584,9 @@
     "error_max_rev": 1.082819,
     "error_mean_rev": 0.066469,
     "error_p95_rev": 0.22062,
-    "runtime_s": 4.04,
+    "runtime_s": 6.249,
     "protected_vertices": 0,
-    "boundary_edges_after": 0
+    "boundary_edges_after": 40
   },
   {
     "model": "Stanford Armadillo (reconstruction)",
@@ -603,7 +603,7 @@
     "error_max_rev": 0.165635,
     "error_mean_rev": 0.018964,
     "error_p95_rev": 0.04939,
-    "runtime_s": 4.588,
+    "runtime_s": 6.757,
     "protected_vertices": 0,
     "boundary_edges_after": 0
   },
@@ -622,9 +622,9 @@
     "error_max_rev": 0.001372,
     "error_mean_rev": 3.1e-05,
     "error_p95_rev": 0.000113,
-    "runtime_s": 34.872,
+    "runtime_s": 46.894,
     "protected_vertices": 0,
-    "boundary_edges_after": 0
+    "boundary_edges_after": 16
   },
   {
     "model": "Electrocardiograph Machine (AI-generated)",
@@ -641,9 +641,9 @@
     "error_max_rev": 0.00098,
     "error_mean_rev": 7e-06,
     "error_p95_rev": 2.5e-05,
-    "runtime_s": 36.759,
+    "runtime_s": 45.366,
     "protected_vertices": 0,
-    "boundary_edges_after": 3
+    "boundary_edges_after": 9
   },
   {
     "model": "Realistic Heart (AI-generated)",
@@ -660,7 +660,7 @@
     "error_max_rev": 0.030331,
     "error_mean_rev": 0.002075,
     "error_p95_rev": 0.009385,
-    "runtime_s": 0.63,
+    "runtime_s": 0.642,
     "protected_vertices": 0,
     "boundary_edges_after": 0
   },
@@ -669,18 +669,18 @@
     "category": "Generated",
     "engine": "QEM",
     "input_tris": 31400,
-    "output_tris": 3138,
-    "reduction_pct": 90.01,
+    "output_tris": 3140,
+    "reduction_pct": 90.0,
     "error_max_pooled": 0.02029,
-    "error_mean_pooled": 0.002126,
+    "error_mean_pooled": 0.002125,
     "error_max_fwd": 0.018794,
     "error_mean_fwd": 0.003991,
-    "error_p95_fwd": 0.008085,
+    "error_p95_fwd": 0.008084,
     "error_max_rev": 0.02029,
-    "error_mean_rev": 0.001939,
-    "error_p95_rev": 0.005255,
-    "runtime_s": 0.348,
+    "error_mean_rev": 0.001938,
+    "error_p95_rev": 0.005254,
+    "runtime_s": 0.356,
     "protected_vertices": 0,
-    "boundary_edges_after": 18
+    "boundary_edges_after": 52
   }
 ]

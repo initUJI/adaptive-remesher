@@ -63,13 +63,13 @@
     "model": "Statuette of a Woman in Hunting Clothes",
     "category": "Characters",
     "config": "After (default pipeline, 90%)",
-    "faces": 35948,
-    "vertices": 35931,
-    "duplicate_vertices": 35930,
-    "boundary_edges": 0,
+    "faces": 35952,
+    "vertices": 17969,
+    "duplicate_vertices": 4,
+    "boundary_edges": 4,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 2
+    "connected_components": 1
   },
   {
     "model": "Barrel 03",
@@ -159,13 +159,13 @@
     "model": "Bolt Cutters 01",
     "category": "Mechanical",
     "config": "After (default pipeline, 90%)",
-    "faces": 2928,
-    "vertices": 30624,
-    "duplicate_vertices": 30607,
-    "boundary_edges": 312,
+    "faces": 2919,
+    "vertices": 1645,
+    "duplicate_vertices": 36,
+    "boundary_edges": 297,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 30
+    "connected_components": 29
   },
   {
     "model": "Drill 01",
@@ -207,13 +207,13 @@
     "model": "Trilobite: Agnostid",
     "category": "Organic",
     "config": "After (default pipeline, 90%)",
-    "faces": 32058,
-    "vertices": 239508,
-    "duplicate_vertices": 239507,
-    "boundary_edges": 0,
+    "faces": 32066,
+    "vertices": 16008,
+    "duplicate_vertices": 22,
+    "boundary_edges": 24,
     "non_manifold_edges": 0,
-    "degenerate_faces": 0,
-    "connected_components": 15
+    "degenerate_faces": 1,
+    "connected_components": 9
   },
   {
     "model": "Blastoid: Pentremites godani (PRI 70771)",
@@ -231,13 +231,13 @@
     "model": "Blastoid: Pentremites godani (PRI 70771)",
     "category": "Organic",
     "config": "After (default pipeline, 90%)",
-    "faces": 56624,
-    "vertices": 452544,
-    "duplicate_vertices": 452543,
-    "boundary_edges": 0,
+    "faces": 56648,
+    "vertices": 28326,
+    "duplicate_vertices": 42,
+    "boundary_edges": 60,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 16
+    "connected_components": 5
   },
   {
     "model": "Vertebrate: T. rex tooth (PRI 55205)",
@@ -255,13 +255,13 @@
     "model": "Vertebrate: T. rex tooth (PRI 55205)",
     "category": "Organic",
     "config": "After (default pipeline, 90%)",
-    "faces": 21158,
-    "vertices": 137233,
-    "duplicate_vertices": 137232,
-    "boundary_edges": 0,
+    "faces": 21176,
+    "vertices": 10591,
+    "duplicate_vertices": 22,
+    "boundary_edges": 26,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 15
+    "connected_components": 8
   },
   {
     "model": "Weisshai Great White Shark",
@@ -327,13 +327,13 @@
     "model": "Curled Rat netsuke, test scan",
     "category": "Scanned",
     "config": "After (default pipeline, 90%)",
-    "faces": 23152,
-    "vertices": 276041,
-    "duplicate_vertices": 276040,
-    "boundary_edges": 0,
+    "faces": 23160,
+    "vertices": 11624,
+    "duplicate_vertices": 8,
+    "boundary_edges": 8,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 24
+    "connected_components": 22
   },
   {
     "model": "Stanford Bunny (reconstruction)",
@@ -351,13 +351,13 @@
     "model": "Stanford Bunny (reconstruction)",
     "category": "Scanned",
     "config": "After (default pipeline, 90%)",
-    "faces": 7771,
-    "vertices": 7987,
-    "duplicate_vertices": 7986,
-    "boundary_edges": 223,
+    "faces": 7775,
+    "vertices": 3997,
+    "duplicate_vertices": 4,
+    "boundary_edges": 227,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 2
+    "connected_components": 1
   },
   {
     "model": "Stanford Armadillo (reconstruction)",
@@ -376,12 +376,12 @@
     "category": "Scanned",
     "config": "After (default pipeline, 90%)",
     "faces": 48774,
-    "vertices": 195084,
-    "duplicate_vertices": 195083,
-    "boundary_edges": 0,
+    "vertices": 24403,
+    "duplicate_vertices": 28,
+    "boundary_edges": 40,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 8
+    "connected_components": 3
   },
   {
     "model": "Electrocardiograph Machine (AI-generated)",
@@ -400,12 +400,12 @@
     "category": "Generated",
     "config": "After (default pipeline, 90%)",
     "faces": 186998,
-    "vertices": 326402,
-    "duplicate_vertices": 326401,
-    "boundary_edges": 0,
+    "vertices": 93491,
+    "duplicate_vertices": 8,
+    "boundary_edges": 16,
     "non_manifold_edges": 0,
     "degenerate_faces": 0,
-    "connected_components": 4
+    "connected_components": 2
   },
   {
     "model": "Realistic Heart (AI-generated)",

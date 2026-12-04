@@ -64,7 +64,7 @@
     "unmasked_important_region_error_mean": 0.001183,
     "unmasked_rest_error_max": 0.003445,
     "unmasked_rest_error_mean": 0.001018,
-    "masked_global_reduction_pct": 80.19,
+    "masked_global_reduction_pct": 80.17,
     "masked_unprotected_zone_reduction_pct": 90.0,
     "masked_important_region_error_max": 0.0,
     "masked_important_region_error_mean": 0.0,

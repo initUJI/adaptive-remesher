@@ -93,7 +93,7 @@
     "config": "No refinement",
     "weld": "off",
     "input_tris": 13790,
-    "output_tris": 1378,
+    "output_tris": 1379,
     "error_max_pct_of_diagonal": 5.4938,
     "iterations": 0,
     "auto_added_vertices": 0
@@ -104,10 +104,10 @@
     "config": "Bidirectional refinement",
     "weld": "off",
     "input_tris": 13790,
-    "output_tris": 4055,
-    "error_max_pct_of_diagonal": 3.654,
+    "output_tris": 4686,
+    "error_max_pct_of_diagonal": 3.2832,
     "iterations": 3,
-    "auto_added_vertices": 509
+    "auto_added_vertices": 694
   },
   {
     "model": "Carved Wooden Elephant",
@@ -115,7 +115,7 @@
     "config": "No refinement",
     "weld": "off",
     "input_tris": 2752,
-    "output_tris": 273,
+    "output_tris": 275,
     "error_max_pct_of_diagonal": 13.4124,
     "iterations": 0,
     "auto_added_vertices": 0
@@ -148,7 +148,7 @@
     "config": "Bidirectional refinement",
     "weld": "off",
     "input_tris": 3410,
-    "output_tris": 1154,
+    "output_tris": 1156,
     "error_max_pct_of_diagonal": 4.0954,
     "iterations": 3,
     "auto_added_vertices": 165
@@ -170,7 +170,7 @@
     "config": "Bidirectional refinement",
     "weld": "off",
     "input_tris": 2926,
-    "output_tris": 2188,
+    "output_tris": 2190,
     "error_max_pct_of_diagonal": 4.0823,
     "iterations": 3,
     "auto_added_vertices": 731
@@ -181,7 +181,7 @@
     "config": "No refinement",
     "weld": "off",
     "input_tris": 211874,
-    "output_tris": 21171,
+    "output_tris": 21187,
     "error_max_pct_of_diagonal": 2.3634,
     "iterations": 0,
     "auto_added_vertices": 0
@@ -192,10 +192,10 @@
     "config": "Bidirectional refinement",
     "weld": "off",
     "input_tris": 211874,
-    "output_tris": 40229,
-    "error_max_pct_of_diagonal": 2.2161,
+    "output_tris": 41110,
+    "error_max_pct_of_diagonal": 2.206,
     "iterations": 3,
-    "auto_added_vertices": 3224
+    "auto_added_vertices": 3156
   },
   {
     "model": "Blastoid: Pentremites godani (PRI 70771)",
@@ -203,7 +203,7 @@
     "config": "No refinement",
     "weld": "off",
     "input_tris": 446670,
-    "output_tris": 44641,
+    "output_tris": 44667,
     "error_max_pct_of_diagonal": 1.7867,
     "iterations": 0,
     "auto_added_vertices": 0
@@ -214,7 +214,7 @@
     "config": "Bidirectional refinement",
     "weld": "off",
     "input_tris": 446670,
-    "output_tris": 44641,
+    "output_tris": 44667,
     "error_max_pct_of_diagonal": 1.7867,
     "iterations": 3,
     "auto_added_vertices": 0
@@ -225,7 +225,7 @@
     "config": "No refinement",
     "weld": "off",
     "input_tris": 108958,
-    "output_tris": 10891,
+    "output_tris": 10895,
     "error_max_pct_of_diagonal": 1.277,
     "iterations": 0,
     "auto_added_vertices": 0
@@ -236,7 +236,7 @@
     "config": "Bidirectional refinement",
     "weld": "off",
     "input_tris": 108958,
-    "output_tris": 10950,
+    "output_tris": 10954,
     "error_max_pct_of_diagonal": 0.2419,
     "iterations": 2,
     "auto_added_vertices": 18
@@ -258,7 +258,7 @@
     "config": "Bidirectional refinement",
     "weld": "off",
     "input_tris": 5912,
-    "output_tris": 5078,
+    "output_tris": 5192,
     "error_max_pct_of_diagonal": 6.035,
     "iterations": 3,
     "auto_added_vertices": 10335
@@ -280,7 +280,7 @@
     "config": "Bidirectional refinement",
     "weld": "off",
     "input_tris": 16694,
-    "output_tris": 11831,
+    "output_tris": 11926,
     "error_max_pct_of_diagonal": 2.1623,
     "iterations": 3,
     "auto_added_vertices": 24222
@@ -291,7 +291,7 @@
     "config": "No refinement",
     "weld": "off",
     "input_tris": 63998,
-    "output_tris": 6378,
+    "output_tris": 6398,
     "error_max_pct_of_diagonal": 1.1271,
     "iterations": 0,
     "auto_added_vertices": 0
@@ -302,7 +302,7 @@
     "config": "Bidirectional refinement",
     "weld": "off",
     "input_tris": 63998,
-    "output_tris": 6598,
+    "output_tris": 6660,
     "error_max_pct_of_diagonal": 0.9529,
     "iterations": 2,
     "auto_added_vertices": 9
