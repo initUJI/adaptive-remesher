@@ -180,7 +180,7 @@ tag), and [CHANGELOG.md](CHANGELOG.md) for the change history.
 The experiments for the accompanying paper are in
 [evaluation/](evaluation/README.md); their raw results are checked in under
 `evaluation/results/` and summarized in `evaluation/evaluation_tracker.xlsx`.
-The 19 real models are third-party files and are not in the repository:
+The 18 real models are third-party files and are not in the repository:
 `evaluation/dataset_catalog.py` lists each one with its source and license.
 Download them into `models/<category>/<file>` (or point
 `ADAPTIVE_REMESHER_MODELS` to another folder), then run, for example:

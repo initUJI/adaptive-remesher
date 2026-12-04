@@ -764,7 +764,7 @@ a worst-error-first budget, reverted) and full protection keeps the mesh.
 bisection) with the pre-refinement mask and returns the first result within the
 threshold. `run_decimation_pipeline` runs it when refinement fails the threshold
 or keeps less than `reduction - step`, and keeps the candidate if refinement
-failed or the candidate reduces more. Evaluation: all 19 meshes within 1%
+failed or the candidate reduces more. Evaluation: all 18 meshes within 1%
 (barrel 63.9%, carrot cake 78.8%, elephant 78.1%, drill 77.5%, bolt cutters 87.0%, others 90%; after the coarse scan, 3 bisection steps recover part of the 5-point step).
 
 **Cutting faces at UV seams (`split_faces_at_seams`).** The texture error of a
@@ -812,7 +812,7 @@ when exporting (checkbox `new_atlas_cb`, also in batch) and not at every Apply. 
 bakes the normal map with all candidates together (`_bake`, shared work) and keeps the best.
 
 **Automatic flow (`auto_flow_options`, `_apply_auto_flow`).** The decisions are in `remesh_core.auto_flow_options`
-(used by the app and by `experiment_auto_flow.py`, which evaluates the whole chain: all 19 meshes within 1%,
+(used by the app and by `experiment_auto_flow.py`, which evaluates the whole chain: all 18 meshes within 1%,
 colour 0.39% and shading normals 2.5 deg median); `new_atlas` bakes at 2048 px (`NEW_ATLAS_SIZE`). One checkbox that applies, per loaded model, the choices the
 evaluation supports: QEM (reaches the requested reduction; DecimatePro stops at a median 68%),
 error validation + `lower_reduction_if_needed`, `should_cut_uv_seams` (cut at <15% seam vertices,
@@ -894,7 +894,7 @@ sweeps used elsewhere in this document — running the default pipeline over a
 suite hadn't hit.
 
 **Symptom 1 — silent no-op:** `vtkDecimatePro` achieved exactly 0% reduction
-on 4 of the 19 real models, with no error or warning.
+on 4 of the 18 real models, with no error or warning.
 
 **Root cause:** those 4 models are exported with duplicated per-face vertices
 — no two triangles share a vertex index at all (confirmed: their "connected
