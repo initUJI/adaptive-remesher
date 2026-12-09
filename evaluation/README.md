@@ -179,8 +179,9 @@ exceeds it, and on 1 (vegetable garden) the reverse.
 - **`experiment_metric_comparison.py`** — the application's pooled maximum error against MeshLab's
   symmetric Hausdorff distance (PyMeshLab `get_hausdorff_distance`, both directions, 200,000 samples)
   on the same results: 12 Khronos models (1,000-150,000 triangles), QEM, 90%, 1% limit, seams free.
-  Application / MeshLab: median 0.93 (0.61-1.20); higher on 3 models, lower on 9; MeshLab above 1% where
-  the application is below it on 2 (ChronographWatch 1.33 vs 0.81, AnisotropyBarnLamp 1.09 vs 0.99).
+  Application / MeshLab: median 0.94 (0.61-1.07); higher on 4 models, lower on 8; MeshLab above 1% where
+  the application is below it on 3 (ChronographWatch 1.33 vs 0.81, GlassHurricaneCandleHolder 1.09 vs
+  0.95, AnisotropyBarnLamp 1.00 vs 0.94).
   Run: `python -u -m evaluation.experiment_metric_comparison`.
 - **`experiment_exact_preservation.py`** — exact preservation of manually protected regions on real
   meshes. Definition (in the script and the paper): (1) every protected vertex kept at its coordinates,

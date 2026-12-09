@@ -24,6 +24,15 @@ ENGINE_DECIMATE_PRO = 0
 ENGINE_QEM = 1
 
 
+def _meshlab_mesh(mesh: pv.PolyData) -> "pymeshlab.Mesh":
+    """PyMeshLab mesh from a triangle PolyData, always as float64 / int32 arrays (a float32 point
+    array reached PyMeshLab as is and corrupted its memory in a later call)."""
+    return pymeshlab.Mesh(
+        vertex_matrix=np.ascontiguousarray(mesh.points, dtype=np.float64),
+        face_matrix=np.ascontiguousarray(mesh.regular_faces, dtype=np.int32),
+    )
+
+
 def mesh_has_texture_coords(mesh: pv.PolyData) -> bool:
     """Whether the mesh has active texture coordinates (UV)."""
     return mesh.active_texture_coordinates is not None
@@ -535,7 +544,7 @@ def clean_mesh(
     an AI generator leaves mixed face normals (some pointing inward,
     some outward) within the same surface."""
     ms = pymeshlab.MeshSet()
-    ms.add_mesh(pymeshlab.Mesh(vertex_matrix=mesh.points, face_matrix=mesh.regular_faces))
+    ms.add_mesh(_meshlab_mesh(mesh))
     ms.meshing_remove_duplicate_vertices()
     ms.meshing_remove_unreferenced_vertices()
     ms.meshing_repair_non_manifold_edges()
@@ -549,7 +558,7 @@ def clean_mesh(
     if close_holes:
         ms.meshing_close_holes(maxholesize=max_hole_size)
     cleaned = ms.current_mesh()
-    verts = cleaned.vertex_matrix()
+    verts = np.array(cleaned.vertex_matrix())
     faces = cleaned.face_matrix()
     poly_faces = np.hstack([np.full((faces.shape[0], 1), 3), faces]).astype(np.int64)
     result = pv.PolyData(verts, poly_faces)
@@ -1157,12 +1166,16 @@ def _weld_seam_gaps(mesh: pv.PolyData, max_hole_size: int = 100, src_boundary=No
     a failed repair attempt."""
     if mesh.n_cells == 0:
         return mesh
+    if _non_manifold_edge_count(mesh):
+        # The filter rejects such a mesh, and the exception it raises leaves PyMeshLab's native state
+        # corrupted (a later, unrelated load crashed the process): do not call it at all.
+        return mesh
     try:
         ms = pymeshlab.MeshSet()
-        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=mesh.points, face_matrix=mesh.regular_faces))
+        ms.add_mesh(_meshlab_mesh(mesh))
         ms.meshing_close_holes(maxholesize=max_hole_size)
         repaired = ms.current_mesh()
-        verts = repaired.vertex_matrix()
+        verts = np.array(repaired.vertex_matrix())
         faces = repaired.face_matrix()
         n_original = mesh.n_cells
         if src_boundary is not None and faces.shape[0] > n_original:
@@ -1259,12 +1272,12 @@ def _repair_non_manifold_edges(mesh: pv.PolyData, protected: pv.PolyData = None)
         # Nothing to protect: PyMeshLab's removal of the faces on the bad edges, which leaves no
         # duplicated vertex and no new opening.
         ms = pymeshlab.MeshSet()
-        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=mesh.points, face_matrix=mesh.regular_faces))
+        ms.add_mesh(_meshlab_mesh(mesh))
         ms.meshing_repair_non_manifold_edges(method="Remove Faces")
         repaired = ms.current_mesh()
         faces = repaired.face_matrix()
         return pv.PolyData(
-            repaired.vertex_matrix(), np.hstack([np.full((faces.shape[0], 1), 3), faces]).astype(np.int64)
+            np.array(repaired.vertex_matrix()), np.hstack([np.full((faces.shape[0], 1), 3), faces]).astype(np.int64)
         )
     # With protected faces, no face is deleted by the splitting: the bad edges are split locally, and
     # only what is left (e.g. duplicated faces) is removed, never a protected face. (PyMeshLab's own

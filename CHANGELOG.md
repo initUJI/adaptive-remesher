@@ -11,6 +11,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   tooth reaches 96.0% (was 2.2% error at 99%) and the rat netsuke 94.3% (was 28.4%); the carrot cake
   falls from 78.8% to 76.3% at 90%. Against the Hausdorff-bounded baselines the flow is at or within
   0.5 points of the best on 15 of 18 meshes (median 95.6% vs 92.0% and 86.3%). Experiments re-run.
+- `meshing_close_holes` is no longer called on a mesh with non-manifold edges: the filter rejects it and
+  the exception it raises left PyMeshLab's native state corrupted (a later load crashed the process with
+  an access violation on the damaged helmet). PyMeshLab meshes are built from float64/int32 copies and
+  its arrays are copied before the filter's mesh is released.
 - `experiment_hausdorff_bounded.py` reads `error_bounded_qem_99.json` (it read the 90% run).
 
 ### Evaluated (automatic flow) / Changed (new atlas size)
