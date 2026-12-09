@@ -6,10 +6,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Evaluated (automatic flow) / Changed (new atlas size)
 - `remesh_core.auto_flow_options` holds the flow's decisions (the app and the evaluation use the
-  same function); `experiment_auto_flow.py` runs the whole chain with it on the 19 meshes (and
+  same function); `experiment_auto_flow.py` runs the whole chain with it on the 18 meshes (and
   an optional extra OBJ through `ADAPTIVE_REMESHER_EXTRA_OBJ`): all within 1% (max 0.98%), median
-  reduction 90.0% (min 63.9%), colour 0.39% median on the 14 textured meshes, shading-normal angle
-  2.5 deg median (95th pct 11.1, worst 10.9), median 25.6 s per mesh (max 46 s); the extra AI
+  reduction 90.0% (min 65.7%), colour 0.40% median on the 13 textured meshes, shading-normal angle
+  2.8 deg median (95th pct 9.5, worst 6.1), median 24.1 s per mesh (max 100 s); the extra AI
   model (460,224 tris): 90.0%, 0.24% geometric, 0.34% colour, 53 s.
 - `new_atlas` always bakes at `NEW_ATLAS_SIZE` = 2048 px: baking at the size of a 1024 px source
   gave twice the colour error (0.72% vs 0.40% median) because xatlas covers less of the square than
@@ -60,7 +60,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Evaluated (other engine and request)
 - `experiment_error_bounded.py [qem|pro] [reduction]`: with the reduction lowered when needed
-  all 19 meshes end within 1% for QEM at 95% (8 lowered, netsuke 28.1%) and DecimatePro at
+  all 18 meshes end within 1% for QEM at 95% (8 lowered, netsuke 28.1%) and DecimatePro at
   90% and 95% (median reduction 68%, the engine's own limit).
 
 ### Added (automatic normal map)
@@ -83,10 +83,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The faces of the result are sampled at 7 points each (`DENSE_SAMPLES`: centroid,
   edge midpoints, points near the corners; the face takes the worst) in
   `measure_error`/`measure_bidirectional_error`; the source faces keep their
-  centroid. It raises the error of 7 of 19 meshes by 18-37% (the vegetable garden
-  goes from 0.93% to 1.20%), so all experiments were re-run: 8/19 meshes above 1%
-  at the first pass, 6/19 with refinement, all 19 within 1% (max 0.98%) with the
-  lowered reduction (6 meshes at 63.9-87.0%).
+  centroid. It raises the error of 6 of 18 meshes by 18-37% (the vegetable garden
+  goes from 0.93% to 1.20%), so all experiments were re-run: 8/18 meshes above 1%
+  at the first pass, 6/18 with refinement, all 18 within 1% (max 0.98%) with the
+  lowered reduction (6 meshes at 65.7-87.0%).
 - `materials.map_errors`: appearance error of every map (colour, emissive,
   normal as an angle, roughness, metallic, occlusion) with a geometry floor.
   Median normal error 5.0 deg (floor 0.9), roughness 2.0%, metallic 0.8%.
@@ -100,7 +100,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `lower_reduction_to_meet_error` bisects 3 times between the first valid step and
   the failing one above it. The five lowered meshes now keep 63.9% (barrel),
   78.8% (carrot cake), 78.1% (elephant), 87.0% (bolt cutters), 77.5% (drill) instead
-  of 60.1%, 75.0%, 75.0%, 85.1%, 75.0%; all 19 stay within 1% (max 0.97%).
+  of 60.1%, 75.0%, 75.0%, 85.1%, 75.0%; all 18 stay within 1% (max 0.97%).
 
 ### Added (cut faces at UV seams)
 - `split_faces_at_seams` and `transfer_texture_coords(..., cut_seams=True)`; checkbox
@@ -124,9 +124,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   when protecting violating zones cannot bring the error under the threshold,
   or reaches it by keeping most of the mesh, the pipeline also tries requested
   reductions lowered in steps of 5 points and keeps the result with the higher
-  reduction that meets the threshold. On the 19 evaluation meshes (QEM, 90%,
-  1%) all now meet the threshold: 14 keep 90%, the others get 60-85%, where
-  refinement alone left 5 above the threshold at -0.3% to 90%.
+  reduction that meets the threshold. On the 18 evaluation meshes (QEM, 90%,
+  1%) all now meet the threshold: 12 keep 90%, the others get 66-87%, where
+  refinement alone left 6 above the threshold.
   `reduction_lowered_to_pct` is in `PipelineResult` and the JSON report.
 - Evaluation: `experiment_error_bounded.py`, `experiment_weld_ablation.py`.
 
@@ -230,7 +230,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added (evaluation)
 - `evaluation/experiment_baselines.py`: scores PyMeshLab's quadric edge
   collapse (default and boundary-preserving) and fast-simplification with
-  the same bidirectional error on the 19-model dataset, at a fixed 90%
+  the same bidirectional error on the 18-model dataset, at a fixed 90%
   reduction and at the reduction the refined run reached
   (`results/baselines.{csv,json}`, `Baselines` sheet of the tracker).
   meshoptimizer is not included (no wheel for Python 3.14).
@@ -274,7 +274,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `test_refine_by_error_never_returns_worse_than_initial_result`.
 - `vtkDecimatePro` silently achieved 0% reduction on meshes exported with
   duplicated per-face vertices (no two triangles sharing a vertex -
-  common in some OBJ/GLTF exporters; 4 of 19 models in the evaluation
+  common in some OBJ/GLTF exporters; 4 of 18 models in the evaluation
   dataset had this): it collapses edges via triangle adjacency, so a
   mesh with no shared edges anywhere gives it nothing to collapse.
   `decimate_pro` now detects this cheaply (every edge is a boundary
@@ -300,7 +300,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   triangulation could itself introduce a non-manifold edge in ~14% of
   that sweep. Fixed with one more repair pass at the very end of
   `decimate_with_mask`'s masked branch (still a no-op everywhere else -
-  0/19 real models trigger it), at the cost of a handful of new boundary
+  0/18 real models trigger it), at the cost of a handful of new boundary
   edges (4-12) where it does fire - judged a better trade than leaving
   genuinely non-manifold topology in the result.
 - The curvature-map checkbox stayed checked but silently had no visible

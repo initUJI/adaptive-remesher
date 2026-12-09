@@ -782,7 +782,7 @@ triangles and was not kept.
 `DENSE_SAMPLES` (centroid, edge midpoints, points near the corners) and keeps the
 worst per face, because a large decimated face can lie far from the source at its
 edges while its centroid is close. The source faces keep their centroid, as they
-are small. On the 18 evaluation meshes the maximum error rises by 18-37% on 7
+are small. On the 18 evaluation meshes the maximum error rises by 18-37% on 6
 (vegetable garden 0.93% to 1.20%) and is unchanged on the others; the cost is one
 distance evaluation per sample point of the result, a fraction of the pass over the
 source faces.
