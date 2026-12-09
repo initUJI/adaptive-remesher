@@ -714,7 +714,7 @@ and
 
 **Openings that belong to the source are left open.** Both repair steps used
 to treat every boundary loop left after merging as a seam gap. On a source
-that itself has open boundaries (4 of the 19 evaluation meshes), this capped
+that itself has open boundaries (4 of the 18 evaluation meshes), this capped
 them with fan triangles away from the surface and raised the maximum error
 (up to 11.8% of the bounding-box diagonal on the blastoid). `_source_open_boundary`
 now extracts the welded source's boundary edges once (a `cKDTree` of their
@@ -735,11 +735,11 @@ and
 cause of the large errors).** Exports often store each face, or each texture
 seam, with its own copies of the vertices. The decimators treat the copies as
 unrelated points, so QEM collapses across them and the surface tears. At a 90%
-request on the 19 evaluation meshes, welding first lowered the median maximum
-error from 1.96% to 0.80% of the diagonal, the worst case from 612% to 3.55%,
-and the meshes above the 1% threshold from 12 to 7; refinement now acts
-(loop ran more than one iteration) on 7 meshes instead of 12, with a median
-reduction of 89.9% for those. `_weld_coincident(source, mask, keep_uv)`
+request on the 18 evaluation meshes, welding first lowered the median maximum
+error from 2.08% to 0.81% of the diagonal, the worst case from 1,469% to 3.55%,
+and the meshes above the 1% threshold from 12 to 8; refinement now acts
+(loop ran more than one iteration) on 8 meshes instead of 12, with a median
+reduction of 90.0% for those (66% without the weld). `_weld_coincident(source, mask, keep_uv)`
 ([remesh_core.py](remesh_core.py)) merges points within 1e-9 of the diagonal,
 drops degenerate faces, carries the mask (a merged point is protected if any
 copy was) and, only when a mask is active (`keep_uv=mask.any()`), keeps the
@@ -782,7 +782,7 @@ triangles and was not kept.
 `DENSE_SAMPLES` (centroid, edge midpoints, points near the corners) and keeps the
 worst per face, because a large decimated face can lie far from the source at its
 edges while its centroid is close. The source faces keep their centroid, as they
-are small. On the 19 evaluation meshes the maximum error rises by 18-37% on 7
+are small. On the 18 evaluation meshes the maximum error rises by 18-37% on 7
 (vegetable garden 0.93% to 1.20%) and is unchanged on the others; the cost is one
 distance evaluation per sample point of the result, a fraction of the pass over the
 source faces.
@@ -889,7 +889,7 @@ the most common way a cross-platform packaged build silently fails.
 Found via the evaluation harness built for the paper's Evaluation section
 (`evaluation/`, independent of the shipped app), not the synthetic sphere
 sweeps used elsewhere in this document — running the default pipeline over a
-19-model real dataset (`evaluation/experiment_validity_checks.py`,
+18-model real dataset (`evaluation/experiment_validity_checks.py`,
 `experiment_engine_comparison.py`) surfaced two problems the synthetic test
 suite hadn't hit.
 
@@ -958,7 +958,7 @@ recreates the same non-manifold pattern), and repairing *after*
 necessarily opens (splitting an edge shared by 3+ faces can only ever produce
 more boundary, never fewer) unclosed for good.
 
-**Verified** across all 19 real models at the pipeline's default settings:
+**Verified** across all 18 real models at the pipeline's default settings:
 non-manifold edges → 0 in every case that had any (a handful of triangles
 lost in the process, no new open boundary left behind in this ordering), and
 spot-checked at 99% requested reduction on the three previously-affected
@@ -981,7 +981,7 @@ as an acceptable side effect — the earlier repair pass can't have caught this
 since it runs *before* the stitch step exists to introduce it. Fixed with one
 more `_repair_non_manifold_edges_if_any` call, now at the very end of
 `decimate_with_mask`'s masked branch (still a no-op everywhere else, confirmed
-0/19 real models trigger it even at 99%). Verified: all 16 previously-failing
+0/18 real models trigger it even at 99%). Verified: all 16 previously-failing
 sweep combos now show 0 non-manifold edges, at the cost of a handful of new
 boundary edges where it fires (4-12, tiny relative to mesh size, and far
 fewer than the "dozens" 5.1 measured before `_weld_seam_gaps`/

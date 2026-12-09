@@ -589,7 +589,7 @@ def uv_seam_point_mask(mesh: pv.PolyData) -> np.ndarray:
 def _weld_if_fully_disconnected(mesh: pv.PolyData) -> pv.PolyData:
     """vtkDecimatePro collapses edges via triangle adjacency; a mesh
     where no two triangles share a vertex (every face exported with its
-    own private 3 vertices - seen on 4 of 19 models in the evaluation
+    own private 3 vertices - seen on 4 of 18 models in the evaluation
     dataset, all OBJ/GLTF exports) has no shared edges anywhere, so it
     silently achieves exactly 0% reduction (confirmed empirically:
     `vtkQuadricDecimation` isn't affected, since it clusters by spatial

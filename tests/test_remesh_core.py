@@ -199,7 +199,7 @@ def _fully_disconnected_grid(rows: int = 4, cols: int = 4) -> pv.PolyData:
     """A flat grid where every triangle has its own private 3 vertices -
     no two triangles share a vertex index at all, even though many of
     them are at the same 3D position. Reproduces the real-world export
-    pattern (found on 4 of 19 models in the evaluation dataset) that used
+    pattern (found on 4 of 18 models in the evaluation dataset) that used
     to make `vtkDecimatePro` a silent no-op: it collapses edges via
     triangle adjacency, and this mesh has none."""
     points = []
@@ -326,7 +326,7 @@ def test_decimate_with_mask_stitch_bowtie_does_not_leave_non_manifold_edge():
     acceptable) - the earlier repair pass can't have caught this since it
     runs before the stitch step exists to introduce it. A second repair
     pass at the very end of `decimate_with_mask` (guarded by the same
-    cheap check, so a no-op everywhere else - confirmed 0/19 real models
+    cheap check, so a no-op everywhere else - confirmed 0/18 real models
     needed it) fixes every one of the 16 failing combos, at the cost of a
     handful of new boundary edges where it fires (4-12, vs. dozens+
     before `_weld_seam_gaps`/`_stitch_residual_boundary_gaps` existed at

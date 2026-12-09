@@ -20,7 +20,7 @@ than 1,000 triangles; it has no texture coordinates or no base-colour image; it 
 textured material (the evaluation measures one set of maps per mesh, so UV of several materials
 would not be comparable). Every exclusion is reported with its reason.
 
-None of these models is in the 19-mesh dataset used to design the flow.
+None of these models is in the 18-mesh dataset used to design the flow.
 
 ## What is run
 

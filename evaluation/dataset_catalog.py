@@ -1,5 +1,5 @@
 """Catalog of the real-model dataset used by the dataset stats script and
-by experiment_b_refinement.py. Single source of truth for which 19 files
+by experiment_b_refinement.py. Single source of truth for which 18 files
 live under MODELS_ROOT, their category, and their license/source - kept
 here once so the two scripts that need the model list can't drift apart.
 
