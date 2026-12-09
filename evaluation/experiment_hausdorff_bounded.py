@@ -6,7 +6,7 @@ measure as everywhere else, % of the bounding-box diagonal) is as large as
 possible without exceeding TOLERANCE_PCT. The result is the highest
 reduction that engine reaches inside the same bound the application's
 error-bounded flow enforces, compared with the reduction of that flow
-(results/error_bounded.json, QEM at 90% with refinement and lowering).
+(results/error_bounded_qem_99.json, QEM at a 99% request with refinement and lowering).
 
 Run: python -u -m evaluation.experiment_hausdorff_bounded
 Writes evaluation/results/hausdorff_bounded.{csv,json}
@@ -41,7 +41,7 @@ def bisect_reduction(source, fn):
 
 
 def main():
-    ours = {r["model"]: r for r in json.load(open(os.path.join(RESULTS_DIR, "error_bounded.json"), encoding="utf-8"))}
+    ours = {r["model"]: r for r in json.load(open(os.path.join(RESULTS_DIR, "error_bounded_qem_99.json"), encoding="utf-8"))}
     methods = dict(METHODS)
     rows = []
     for cat, fname, display, *_ in CATALOG:

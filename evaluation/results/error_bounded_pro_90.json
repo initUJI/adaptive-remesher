@@ -9,7 +9,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 2.719
+    "runtime_s": 2.718
   },
   {
     "model": "1993.165 Statuette of a Woman: \"The Stargazer\"",
@@ -21,7 +21,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 2,
     "auto_added_vertices": 55,
-    "runtime_s": 1.491
+    "runtime_s": 2.587
   },
   {
     "model": "Statuette of a Woman in Hunting Clothes",
@@ -33,19 +33,19 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 5.368
+    "runtime_s": 5.582
   },
   {
     "model": "Barrel 03",
     "category": "Objects",
     "input_tris": 1473,
-    "output_tris": 1011,
-    "reduction_pct": 31.36,
+    "output_tris": 1035,
+    "reduction_pct": 29.74,
     "error_max_pct_of_diagonal": 0.6816,
-    "reduction_lowered_to_pct": 31.25,
-    "refine_iterations": 0,
-    "auto_added_vertices": 0,
-    "runtime_s": 0.371
+    "reduction_lowered_to_pct": null,
+    "refine_iterations": 2,
+    "auto_added_vertices": 15,
+    "runtime_s": 0.746
   },
   {
     "model": "Carrot Cake",
@@ -57,7 +57,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 2,
     "auto_added_vertices": 21,
-    "runtime_s": 4.649
+    "runtime_s": 8.594
   },
   {
     "model": "Carved Wooden Elephant",
@@ -69,7 +69,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 2,
     "auto_added_vertices": 3,
-    "runtime_s": 0.499
+    "runtime_s": 0.969
   },
   {
     "model": "Bolt Cutters 01",
@@ -81,7 +81,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 0.252
+    "runtime_s": 0.788
   },
   {
     "model": "Drill 01",
@@ -93,7 +93,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 0.18
+    "runtime_s": 0.45
   },
   {
     "model": "Trilobite: Agnostid",
@@ -105,7 +105,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 2.133
+    "runtime_s": 1.973
   },
   {
     "model": "Blastoid: Pentremites godani (PRI 70771)",
@@ -117,7 +117,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 4.414
+    "runtime_s": 4.06
   },
   {
     "model": "Vertebrate: T. rex tooth (PRI 55205)",
@@ -129,7 +129,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 3,
     "auto_added_vertices": 422,
-    "runtime_s": 3.623
+    "runtime_s": 3.294
   },
   {
     "model": "Weisshai Great White Shark",
@@ -141,7 +141,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 0.36
+    "runtime_s": 0.713
   },
   {
     "model": "Vegetable Garden",
@@ -153,7 +153,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 1.439
+    "runtime_s": 4.608
   },
   {
     "model": "Curled Rat netsuke, test scan",
@@ -165,7 +165,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 3.351
+    "runtime_s": 5.413
   },
   {
     "model": "Stanford Bunny (reconstruction)",
@@ -177,7 +177,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 2,
     "auto_added_vertices": 10,
-    "runtime_s": 1.024
+    "runtime_s": 0.955
   },
   {
     "model": "Stanford Armadillo (reconstruction)",
@@ -189,7 +189,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 4.302
+    "runtime_s": 3.758
   },
   {
     "model": "Electrocardiograph Machine (AI-generated)",
@@ -201,7 +201,7 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 1,
     "auto_added_vertices": 0,
-    "runtime_s": 38.595
+    "runtime_s": 36.269
   },
   {
     "model": "Realistic Heart (AI-generated)",
@@ -213,6 +213,6 @@
     "reduction_lowered_to_pct": null,
     "refine_iterations": 3,
     "auto_added_vertices": 260,
-    "runtime_s": 10.039
+    "runtime_s": 28.405
   }
 ]

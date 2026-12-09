@@ -103,20 +103,20 @@ exceeds it, and on 1 (vegetable garden) the reverse.
 - **`experiment_error_bounded.py`** — Experiment B's configuration through
   `run_decimation_pipeline` with `lower_reduction_if_needed` on. All 18 meshes
   end within the 1% threshold (max 0.98%): 12 keep 90%; barrel 65.7%, carrot
-  cake 78.8%, elephant 78.1%, drill 76.9%, bolt cutters 87.0%, vegetable garden
+  cake 76.3%, elephant 78.1%, drill 76.9%, bolt cutters 87.0%, vegetable garden
   85.6% (refinement alone: 6 meshes above the threshold, and 1.6% and -0.4%
   reduction on two). MeshLab/fast-simplification on welded input at the same
   reduction deviate more than the result on all six (0.87-1.71% / 0.79-2.21%). Run:
   `python -u -m evaluation.experiment_error_bounded`. With arguments (`pro`/`qem` and a
   request) it writes `error_bounded_<engine>_<request>.json`: all 18 meshes stay within 1%
-  with QEM at 95% (max 0.99%; 8 lowered, the rat netsuke down to 28.1% because the error
-  is not monotonic) and with DecimatePro at 90% and 95% (max 1.00%; 1-2 lowered, median
+  with QEM at 95% (max 0.99%; 8 lowered, the rat netsuke to 94.1%: each lowering step is
+  followed by refinement) and with DecimatePro at 90% and 95% (max 1.00%; 1-2 lowered, median
   reduction 67%: the engine stops before the threshold does).
 - **`experiment_texture_fidelity.py`** — appearance error of textured results
   (12 dataset meshes with UV and a base-colour image; 20,000 area-weighted
   points; colour difference as % of the RGB range, with the source image on the
   result's transferred UV). Median mean error: 1.14% with seams free (90%
-  reduction), 0.43% with seams protected (78% reduction), 0.75% under the
+  reduction), 0.32% with seams protected (78% reduction), 0.75% under the
   automatic policy (cut at seams when <15% seam vertices, 87%), 1.11% for MeshLab on the welded input with the same
   transfer (90%). The geometry-only floor is 0.09%, so almost all of it comes
   from the UV transfer. With the faces cut at the seams (`cut_seams=True`): 0.75% at 86.8% (0.35% at 88.7% on the 7 meshes with <15% seam vertices, vs 0.33% at 83.0% protected; on the 5 fragmented atlases no gain, 66.7% reduction vs 78.1%). Other maps (policy config, medians over the meshes that have them): normal 5.0 deg mean (95th pct 24 deg, floor 1.0) on 7 meshes, roughness 2.1%, metallic 0.8%, occlusion 0.8% (1 mesh), emissive 0.3% (2 meshes). A new atlas (`reparametrize` + bake, 2048 px) gives
@@ -134,9 +134,9 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   normal of the source and of the result (7 meshes with a normal map, default
   pipeline, 20,000 points). Median mean: 21.1 deg with no normal map, 13.6 with
   the source map carried over, 6.9 with a map baked at the source map's size (up
-  to 2048 px) with rays from a 3% cage, 5.5 with the application's choice
+  to 2048 px) with rays from a 3% cage, 6.7 with the application's choice
   (`best_normal_map`: best of rays 3%, nearest point and nearest facing point, or the
-  carried map; nearest point on 5 meshes, facing point on 1, rays on 1; 95th pct 32.0 deg,
+  carried map; nearest point on 4 meshes, facing point on 1, rays on 2; 95th pct 32.0 deg,
   worst mesh the bolt cutters at 9.7) and 2.8 deg (95th pct 10.7, worst 6.1) with the
   new-atlas export option (`new_atlas`, every map baked onto an xatlas layout). Run: `python -u -m evaluation.experiment_normal_shading`.
 - **`experiment_error_sampling.py`** — the unrefined 90% result measured again
@@ -276,10 +276,9 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   error stays within 1% of the diagonal; the application's flow is run with a 99% request
   (`error_bounded_qem_99.json`: refinement, then the reduction lowered in steps of 5 points until
   the 1% holds). Median reduction within the bound: application 95.6%, MeshLab 92.0%,
-  fast-simplification 86.3%. The application reaches the best baseline (within 0.5 points) on
-  14/18 meshes; it is clearly below it on four: barrel (65.3% vs 70.5%), carrot cake (78.4% vs
-  87.4%), rat netsuke (28.4% vs 73.5%) and Stanford Bunny (95.9% vs 96.7%); the T. rex tooth ends
-  at 2.21% error at 99% (above the bound, which the 90% request met). MeshLab returns 0% on the
+  fast-simplification 86.3%. All 18 meshes end within the bound (max 0.996%). The application reaches the best baseline (within 0.5 points) on
+  15/18 meshes; it is clearly below it on three: barrel (65.3% vs 70.5%), carrot cake (76.5% vs
+  87.4%) and Stanford Bunny (95.9% vs 96.7%). MeshLab returns 0% on the
   T. rex tooth and 20.1% on the netsuke (bisection assumes the error grows with the reduction; it may not there). The
   baselines do not protect anything and have no refinement step, so this measures reduction at
   equal error, not the preservation the application also guarantees. Run:

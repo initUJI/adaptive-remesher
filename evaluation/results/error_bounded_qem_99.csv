@@ -1,19 +1,19 @@
 model,category,input_tris,output_tris,reduction_pct,error_max_pct_of_diagonal,reduction_lowered_to_pct,refine_iterations,auto_added_vertices,runtime_s
-Sculpture of man and woman (Egyptian excavation),Characters,59996,626,98.96,0.8711,,3,3,1.861
-"1993.165 Statuette of a Woman: ""The Stargazer""",Characters,15000,336,97.76,0.8171,97.75,0,0,1.536
-Statuette of a Woman in Hunting Clothes,Characters,130504,1382,98.94,0.9713,,2,22,2.379
-Barrel 03,Objects,1473,511,65.31,0.9414,65.25,0,0,0.162
-Carrot Cake,Objects,13790,2976,78.42,0.7657,78.375,0,0,2.306
-Carved Wooden Elephant,Objects,2752,594,78.42,0.95,78.375,0,0,0.283
-Bolt Cutters 01,Mechanical,3410,434,87.27,0.6444,87.125,0,0,0.307
-Drill 01,Mechanical,2926,669,77.14,0.8372,77.125,0,0,0.317
-Trilobite: Agnostid,Organic,211874,2108,99.01,0.947,,1,0,1.88
-Blastoid: Pentremites godani (PRI 70771),Organic,446670,4464,99.0,0.3959,,1,0,4.415
-Vertebrate: T. rex tooth (PRI 55205),Organic,108958,1082,99.01,2.2131,,3,0,41.863
-Weisshai Great White Shark,Scanned,5912,278,95.3,0.9609,95.25,0,0,0.618
-Vegetable Garden,Scanned,16694,2462,85.25,0.9751,85.25,0,0,2.379
-"Curled Rat netsuke, test scan",Scanned,63998,45837,28.38,0.3449,28.375,0,0,19.09
-Stanford Bunny (reconstruction),Scanned,69451,2864,95.88,0.3772,95.875,0,0,4.301
-Stanford Armadillo (reconstruction),Scanned,345944,3458,99.0,0.6681,,1,0,3.97
-Electrocardiograph Machine (AI-generated),Generated,1869988,18688,99.0,0.1352,,1,0,28.019
-Realistic Heart (AI-generated),Generated,31400,1676,94.66,0.9934,94.625,0,0,5.545
+Sculpture of man and woman (Egyptian excavation),Characters,59996,626,98.96,0.8711,,3,3,1.771
+"1993.165 Statuette of a Woman: ""The Stargazer""",Characters,15000,336,97.76,0.8171,97.75,1,0,2.202
+Statuette of a Woman in Hunting Clothes,Characters,130504,1382,98.94,0.9713,,2,22,2.219
+Barrel 03,Objects,1473,511,65.31,0.9414,65.25,1,0,0.926
+Carrot Cake,Objects,13790,3235,76.54,0.9486,81.5,3,259,5.959
+Carved Wooden Elephant,Objects,2752,594,78.42,0.95,78.375,1,0,0.925
+Bolt Cutters 01,Mechanical,3410,434,87.27,0.6444,87.125,1,0,0.79
+Drill 01,Mechanical,2926,669,77.14,0.8372,77.125,1,0,1.223
+Trilobite: Agnostid,Organic,211874,2108,99.01,0.947,,1,0,1.765
+Blastoid: Pentremites godani (PRI 70771),Organic,446670,4464,99.0,0.3959,,1,0,4.176
+Vertebrate: T. rex tooth (PRI 55205),Organic,108958,4309,96.05,0.9421,96.5,3,254,22.811
+Weisshai Great White Shark,Scanned,5912,278,95.3,0.9609,95.25,1,0,1.379
+Vegetable Garden,Scanned,16694,2462,85.25,0.9751,85.25,1,0,6.691
+"Curled Rat netsuke, test scan",Scanned,63998,3647,94.3,0.996,94.625,3,136,14.019
+Stanford Bunny (reconstruction),Scanned,69451,2864,95.88,0.3772,95.875,1,0,5.626
+Stanford Armadillo (reconstruction),Scanned,345944,3458,99.0,0.6681,,1,0,3.681
+Electrocardiograph Machine (AI-generated),Generated,1869988,18688,99.0,0.1352,,1,0,27.442
+Realistic Heart (AI-generated),Generated,31400,1676,94.66,0.9934,94.625,1,0,12.35

@@ -4,6 +4,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed (lowering with refinement)
+- `lower_reduction_to_meet_error` runs `refine_by_error` at each lowering step and rejects a step whose
+  reduction falls more than one step below the target (refinement kept most of the mesh). At a 99%
+  request all 18 meshes end within 1% (max 0.996%, before 2.21% on the T. rex tooth); the T. rex
+  tooth reaches 96.0% (was 2.2% error at 99%) and the rat netsuke 94.3% (was 28.4%); the carrot cake
+  falls from 78.8% to 76.3% at 90%. Against the Hausdorff-bounded baselines the flow is at or within
+  0.5 points of the best on 15 of 18 meshes (median 95.6% vs 92.0% and 86.3%). Experiments re-run.
+- `experiment_hausdorff_bounded.py` reads `error_bounded_qem_99.json` (it read the 90% run).
+
 ### Evaluated (automatic flow) / Changed (new atlas size)
 - `remesh_core.auto_flow_options` holds the flow's decisions (the app and the evaluation use the
   same function); `experiment_auto_flow.py` runs the whole chain with it on the 18 meshes (and

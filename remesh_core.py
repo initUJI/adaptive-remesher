@@ -1668,9 +1668,11 @@ def lower_reduction_to_meet_error(
     error_threshold_pct: float,
     step_pct: float = 5.0,
     fine_steps: int = 3,
+    refine_iterations: int = 0,
 ):
     """Decimates less, in steps of `step_pct` below `settings.reduction_pct`,
-    until the pooled maximum error is within the threshold, then bisects
+    until the pooled maximum error is within the threshold (each step with up to
+    `refine_iterations` passes of `refine_by_error`, as the first attempt had), then bisects
     `fine_steps` times between that step and the failing one above it to
     recover the reduction the coarse step gave up. Protecting violating zones
     cannot always reach the threshold (a small mesh simplified by 90%
@@ -1678,21 +1680,30 @@ def lower_reduction_to_meet_error(
     monotonic in the reduction, so the coarse steps are scanned in order
     and the bisection keeps the best valid result found. Returns (result,
     ErrorStats, zone_stats, requested reduction) or None if no step meets
-    the threshold."""
+    the threshold. The tuple also carries the mask, the refinement passes and the points
+    added of the returned result."""
     threshold = (error_threshold_pct / 100.0) * source.length
     distance_to_source = vtk.vtkImplicitPolyDataDistance()
     distance_to_source.SetInput(source)
 
     def attempt(pct: float):
         zone: dict = {}
-        result = decimate_with_mask(
-            source, mask, dataclass_replace(settings, reduction_pct=pct), zone_stats=zone
-        )
+        step_settings = dataclass_replace(settings, reduction_pct=pct)
+        result = decimate_with_mask(source, mask, step_settings, zone_stats=zone)
         if not result.n_cells:
             return None
-        fwd, _, rev, _ = measure_bidirectional_error(source, result, distance_to_source)
-        stats = bidirectional_error_summary(fwd, rev)
-        return (result, stats, zone, pct) if stats.max <= threshold else None
+        if refine_iterations > 0:
+            result, step_mask, stats, passes, added = refine_by_error(
+                source, result, mask.copy(), step_settings, error_threshold_pct, refine_iterations, zone_stats=zone
+            )
+        else:
+            fwd, _, rev, _ = measure_bidirectional_error(source, result, distance_to_source)
+            stats, step_mask, passes, added = bidirectional_error_summary(fwd, rev), mask, 0, 0
+        if not result.n_cells or stats.max > threshold:
+            return None
+        if 100.0 * (1 - result.n_cells / source.n_cells) < pct - step_pct:
+            return None  # refinement met the limit by keeping most of the mesh: a lower step does better
+        return (result, stats, zone, pct, step_mask, passes, added)
 
     pct = settings.reduction_pct - step_pct
     while pct >= step_pct:
@@ -1771,15 +1782,15 @@ def run_decimation_pipeline(
             lowered = lower_reduction_to_meet_error(
                 mesh, mask_before_refinement, decimation,
                 protection.error_threshold_pct, protection.reduction_step_pct,
+                refine_iterations=protection.error_max_iterations,
             )
             if lowered is not None:
-                candidate, candidate_stats, candidate_zone, candidate_pct = lowered
+                candidate, candidate_stats, candidate_zone, candidate_pct, candidate_mask, candidate_passes, candidate_added = lowered
                 if not within or 100.0 * (1 - candidate.n_cells / mesh.n_cells) > refined_reduction:
                     result, error_stats, zone_stats, lowered_to = (
                         candidate, candidate_stats, candidate_zone, candidate_pct,
                     )
-                    mask = mask_before_refinement
-                    iterations = added = 0
+                    mask, iterations, added = candidate_mask, candidate_passes, candidate_added
         if result.n_cells == 0:
             raise ValueError(
                 "Decimation left the mesh with no faces. Try a lower "
