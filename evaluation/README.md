@@ -228,7 +228,7 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   `vtkDecimatePro` on its own (no masking involved at all) and
   `merge_points=True` on the masked path - both now repaired
   automatically; the current checked-in results (re-run after the fix)
-  show 0 non-manifold edges on all 18 models (the default pipeline protects the UV seams, so bad edges are split locally: 138 duplicated vertices on 7 meshes, one degenerate face on the trilobite, median 2 boundary edges, 4 to 362 on nine meshes). This also used to confirm
+  show 0 non-manifold edges on all 18 models (the default pipeline protects the UV seams, so bad edges are split locally: 138 duplicated vertices on 7 meshes, no degenerate face (zero-area faces are removed at the end), median 2 boundary edges, 4 to 362 on nine meshes). This also used to confirm
   the DecimatePro/non-welded-mesh bug above from a different angle
   (electrocardiograph's "After" used to be byte-identical to "Before"
   under the default engine - now genuinely reduced) and surfaced a
@@ -280,7 +280,7 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   14/18 meshes; it is clearly below it on four: barrel (65.3% vs 70.5%), carrot cake (78.4% vs
   87.4%), rat netsuke (28.4% vs 73.5%) and Stanford Bunny (95.9% vs 96.7%); the T. rex tooth ends
   at 2.21% error at 99% (above the bound, which the 90% request met). MeshLab returns 0% on the
-  T. rex tooth and 20.1% on the netsuke (the bound is not reachable by bisection there). The
+  T. rex tooth and 20.1% on the netsuke (bisection assumes the error grows with the reduction; it may not there). The
   baselines do not protect anything and have no refinement step, so this measures reduction at
   equal error, not the preservation the application also guarantees. Run:
   `python -u -m evaluation.experiment_error_bounded qem 99` then

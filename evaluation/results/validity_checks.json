@@ -207,12 +207,12 @@
     "model": "Trilobite: Agnostid",
     "category": "Organic",
     "config": "After (default pipeline, 90%)",
-    "faces": 32066,
+    "faces": 32065,
     "vertices": 16008,
     "duplicate_vertices": 22,
-    "boundary_edges": 24,
+    "boundary_edges": 27,
     "non_manifold_edges": 0,
-    "degenerate_faces": 1,
+    "degenerate_faces": 0,
     "connected_components": 9
   },
   {

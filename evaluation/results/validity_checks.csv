@@ -16,7 +16,7 @@ Bolt Cutters 01,Mechanical,"After (default pipeline, 90%)",2919,1645,36,297,0,0,
 Drill 01,Mechanical,Before (raw load),2926,2267,1134,1468,0,0,79
 Drill 01,Mechanical,"After (default pipeline, 90%)",2302,1350,0,362,0,0,22
 Trilobite: Agnostid,Organic,Before (raw load),211874,122173,31717,32448,0,0,1630
-Trilobite: Agnostid,Organic,"After (default pipeline, 90%)",32066,16008,22,24,0,1,9
+Trilobite: Agnostid,Organic,"After (default pipeline, 90%)",32065,16008,22,27,0,0,9
 Blastoid: Pentremites godani (PRI 70771),Organic,Before (raw load),446670,279629,110737,112526,0,0,4790
 Blastoid: Pentremites godani (PRI 70771),Organic,"After (default pipeline, 90%)",56648,28326,42,60,0,0,5
 Vertebrate: T. rex tooth (PRI 55205),Organic,Before (raw load),108958,57711,6015,6344,0,0,161
