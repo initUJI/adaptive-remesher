@@ -868,3 +868,11 @@ def test_split_non_manifold_edges_keeps_every_face_and_duplicates_only_the_edge_
     out = rc._split_non_manifold_edges(mesh)
     assert out.n_cells == 5 and rc._non_manifold_edge_count(out) == 0
     assert out.n_points == mesh.n_points + 4  # two further pairs of pages, two vertices each
+
+
+def test_drop_degenerate_faces_removes_only_zero_area_faces():
+    pts = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [2, 2, 0], [3, 3, 0], [4, 4, 0.0]])
+    mesh = pv.PolyData(pts, np.hstack([[3, 0, 1, 2], [3, 3, 4, 5]]))
+    from remesh_core import _drop_degenerate_faces
+    out = _drop_degenerate_faces(mesh)
+    assert out.n_cells == 1

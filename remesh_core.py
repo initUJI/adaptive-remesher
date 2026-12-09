@@ -1036,7 +1036,7 @@ def decimate_with_mask(
         if zone_stats is not None:
             zone_stats["unprotected_tris_before"] = source.n_cells
             zone_stats["unprotected_tris_after"] = decimated.n_cells
-        return _repair_non_manifold_edges_if_any(decimated)
+        return _drop_degenerate_faces(_repair_non_manifold_edges_if_any(decimated))
 
     if src_boundary is None:
         src_boundary = _source_open_boundary(source)
@@ -1077,7 +1077,19 @@ def decimate_with_mask(
     # useful downstream than a non-manifold one, and boundary edges are
     # already a common, well-tolerated mesh state elsewhere in this
     # pipeline, unlike non-manifold topology.
-    return _repair_non_manifold_edges_if_any(stitched, protected_group)
+    return _drop_degenerate_faces(_repair_non_manifold_edges_if_any(stitched, protected_group))
+
+
+def _drop_degenerate_faces(mesh: pv.PolyData) -> pv.PolyData:
+    """Removes the zero-area faces the decimator or the repairs can leave. The welded source has
+    none (`_weld_coincident` drops them), so no protected face is ever removed."""
+    if mesh.n_cells == 0:
+        return mesh
+    area = mesh.compute_cell_sizes(length=False, area=True, volume=False).cell_data["Area"]
+    bad = area <= 1e-12 * max(mesh.length, 1e-9) ** 2
+    if not bad.any():
+        return mesh
+    return mesh.extract_cells(np.flatnonzero(~bad)).extract_surface(algorithm="dataset_surface")
 
 
 def _source_open_boundary(source: pv.PolyData):

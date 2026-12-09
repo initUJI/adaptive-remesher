@@ -270,6 +270,21 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   the sheer mesh size — 1 refinement iteration, no protection added),
   median 0.95 s.
   Run: `python -u -m evaluation.experiment_runtime`.
+- **`experiment_hausdorff_bounded.py`** — comparison with tolerance-driven (Hausdorff-bounded)
+  simplification. Each baseline (MeshLab QEM and fast-simplification, on welded input) has its
+  reduction bisected (7 steps, ceiling 98.2%) to the highest value whose bidirectional maximum
+  error stays within 1% of the diagonal; the application's flow is run with a 99% request
+  (`error_bounded_qem_99.json`: refinement, then the reduction lowered in steps of 5 points until
+  the 1% holds). Median reduction within the bound: application 95.6%, MeshLab 92.0%,
+  fast-simplification 86.3%. The application reaches the best baseline (within 0.5 points) on
+  14/18 meshes; it is clearly below it on four: barrel (65.3% vs 70.5%), carrot cake (78.4% vs
+  87.4%), rat netsuke (28.4% vs 73.5%) and Stanford Bunny (95.9% vs 96.7%); the T. rex tooth ends
+  at 2.21% error at 99% (above the bound, which the 90% request met). MeshLab returns 0% on the
+  T. rex tooth and 20.1% on the netsuke (the bound is not reachable by bisection there). The
+  baselines do not protect anything and have no refinement step, so this measures reduction at
+  equal error, not the preservation the application also guarantees. Run:
+  `python -u -m evaluation.experiment_error_bounded qem 99` then
+  `python -u -m evaluation.experiment_hausdorff_bounded`. Writes `results/hausdorff_bounded.{csv,json}`.
 - **`experiment_baselines.py`** — the same 18 models simplified by
   PyMeshLab quadric edge collapse (default and with `preserveboundary`) and
   by fast-simplification, scored with the same bidirectional error, at a
