@@ -876,3 +876,28 @@ def test_drop_degenerate_faces_removes_only_zero_area_faces():
     from remesh_core import _drop_degenerate_faces
     out = _drop_degenerate_faces(mesh)
     assert out.n_cells == 1
+
+
+def test_lowering_with_refinement_keeps_most_of_the_requested_reduction():
+    mesh = pv.Sphere(theta_resolution=40, phi_resolution=40).triangulate()
+    result = run_decimation_pipeline(
+        mesh, DecimationSettings(engine=ENGINE_QEM, reduction_pct=99.0),
+        ProtectionSettings(protect_uv_seams=False, auto_error_protection=True,
+                           error_threshold_pct=0.5, lower_reduction_if_needed=True),
+    )
+    assert result.error_max <= 0.005 * mesh.length
+    assert result.reduction_lowered_to_pct is not None and result.reduction_lowered_to_pct < 99.0
+    assert result.reduction_real_pct > 85.0  # refinement at each step, not a collapse to a few percent
+
+
+def test_weld_seam_gaps_leaves_a_non_manifold_mesh_alone_and_pymeshlab_keeps_working():
+    from remesh_core import _weld_seam_gaps
+
+    # three triangles sharing one edge: close_holes would reject it and corrupt PyMeshLab's state
+    points = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1]], dtype=float)
+    faces = np.hstack([np.full((3, 1), 3), np.array([[0, 1, 2], [0, 1, 3], [0, 1, 4]])]).astype(np.int64)
+    mesh = pv.PolyData(points, faces)
+    out = _weld_seam_gaps(mesh)
+    assert out.n_cells == 3
+    sphere = pv.Sphere(theta_resolution=10, phi_resolution=10).triangulate()
+    assert _weld_seam_gaps(sphere).n_cells == sphere.n_cells  # a later PyMeshLab call still works
