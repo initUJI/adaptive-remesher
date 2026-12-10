@@ -9,7 +9,7 @@
     "MeshLab_runtime_s": 4.0,
     "fast-simplification_reduction_pct": 98.23,
     "fast-simplification_error_pct": 0.6475,
-    "fast-simplification_runtime_s": 2.4
+    "fast-simplification_runtime_s": 2.3
   },
   {
     "model": "1993.165 Statuette of a Woman: \"The Stargazer\"",
@@ -21,7 +21,7 @@
     "MeshLab_runtime_s": 0.9,
     "fast-simplification_reduction_pct": 97.45,
     "fast-simplification_error_pct": 0.8785,
-    "fast-simplification_runtime_s": 0.6
+    "fast-simplification_runtime_s": 0.5
   },
   {
     "model": "Statuette of a Woman in Hunting Clothes",
@@ -33,7 +33,7 @@
     "MeshLab_runtime_s": 9.1,
     "fast-simplification_reduction_pct": 98.23,
     "fast-simplification_error_pct": 0.5789,
-    "fast-simplification_runtime_s": 5.1
+    "fast-simplification_runtime_s": 5.0
   },
   {
     "model": "Barrel 03",
@@ -105,7 +105,7 @@
     "MeshLab_runtime_s": 17.5,
     "fast-simplification_reduction_pct": 98.23,
     "fast-simplification_error_pct": 0.8658,
-    "fast-simplification_runtime_s": 10.3
+    "fast-simplification_runtime_s": 10.2
   },
   {
     "model": "Blastoid: Pentremites godani (PRI 70771)",
@@ -114,10 +114,10 @@
     "ours_error_pct": 0.3959,
     "MeshLab_reduction_pct": 98.23,
     "MeshLab_error_pct": 0.3905,
-    "MeshLab_runtime_s": 37.6,
+    "MeshLab_runtime_s": 38.0,
     "fast-simplification_reduction_pct": 98.23,
     "fast-simplification_error_pct": 0.567,
-    "fast-simplification_runtime_s": 20.4
+    "fast-simplification_runtime_s": 20.7
   },
   {
     "model": "Vertebrate: T. rex tooth (PRI 55205)",
@@ -126,10 +126,10 @@
     "ours_error_pct": 0.9421,
     "MeshLab_reduction_pct": 0.0,
     "MeshLab_error_pct": null,
-    "MeshLab_runtime_s": 19.2,
+    "MeshLab_runtime_s": 19.0,
     "fast-simplification_reduction_pct": 78.89,
     "fast-simplification_error_pct": 0.3796,
-    "fast-simplification_runtime_s": 7.9
+    "fast-simplification_runtime_s": 7.8
   },
   {
     "model": "Weisshai Great White Shark",
@@ -162,10 +162,10 @@
     "ours_error_pct": 0.996,
     "MeshLab_reduction_pct": 20.11,
     "MeshLab_error_pct": 0.3481,
-    "MeshLab_runtime_s": 6.9,
+    "MeshLab_runtime_s": 6.8,
     "fast-simplification_reduction_pct": 73.48,
     "fast-simplification_error_pct": 0.5259,
-    "fast-simplification_runtime_s": 3.7
+    "fast-simplification_runtime_s": 3.6
   },
   {
     "model": "Stanford Bunny (reconstruction)",
@@ -174,7 +174,7 @@
     "ours_error_pct": 0.3772,
     "MeshLab_reduction_pct": 96.68,
     "MeshLab_error_pct": 0.5865,
-    "MeshLab_runtime_s": 4.4,
+    "MeshLab_runtime_s": 4.5,
     "fast-simplification_reduction_pct": 84.31,
     "fast-simplification_error_pct": 0.9582,
     "fast-simplification_runtime_s": 3.1
@@ -186,10 +186,10 @@
     "ours_error_pct": 0.6681,
     "MeshLab_reduction_pct": 98.23,
     "MeshLab_error_pct": 0.443,
-    "MeshLab_runtime_s": 33.3,
+    "MeshLab_runtime_s": 33.9,
     "fast-simplification_reduction_pct": 98.23,
     "fast-simplification_error_pct": 0.3913,
-    "fast-simplification_runtime_s": 18.3
+    "fast-simplification_runtime_s": 21.8
   },
   {
     "model": "Electrocardiograph Machine (AI-generated)",
@@ -198,10 +198,10 @@
     "ours_error_pct": 0.1352,
     "MeshLab_reduction_pct": 98.23,
     "MeshLab_error_pct": 0.1305,
-    "MeshLab_runtime_s": 291.2,
+    "MeshLab_runtime_s": 307.3,
     "fast-simplification_reduction_pct": 98.23,
     "fast-simplification_error_pct": 0.3634,
-    "fast-simplification_runtime_s": 208.7
+    "fast-simplification_runtime_s": 220.1
   },
   {
     "model": "Realistic Heart (AI-generated)",
@@ -210,9 +210,9 @@
     "ours_error_pct": 0.9934,
     "MeshLab_reduction_pct": 92.04,
     "MeshLab_error_pct": 0.9556,
-    "MeshLab_runtime_s": 2.8,
+    "MeshLab_runtime_s": 2.9,
     "fast-simplification_reduction_pct": 95.13,
     "fast-simplification_error_pct": 0.9563,
-    "fast-simplification_runtime_s": 2.0
+    "fast-simplification_runtime_s": 2.1
   }
 ]
