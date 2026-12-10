@@ -787,7 +787,7 @@ class ProtectionSettings:
     # If protecting violating zones cannot bring the error under the
     # threshold, decimate less (in steps of `reduction_step_pct`) until it is.
     lower_reduction_if_needed: bool = True
-    reduction_step_pct: float = 5.0
+    reduction_step_pct: float = 2.5
 
 
 @dataclass
@@ -1718,6 +1718,9 @@ def lower_reduction_to_meet_error(
             return None  # refinement met the limit by keeping most of the mesh: a lower step does better
         return (result, stats, zone, pct, step_mask, passes, added)
 
+    def reduction_of(candidate) -> float:
+        return 1 - candidate[0].n_cells / source.n_cells
+
     pct = settings.reduction_pct - step_pct
     while pct >= step_pct:
         best = attempt(pct)
@@ -1727,7 +1730,11 @@ def lower_reduction_to_meet_error(
                 mid = 0.5 * (lo + hi)
                 candidate = attempt(mid)
                 if candidate is not None:
-                    best, lo = candidate, mid
+                    lo = mid
+                    # the requested reduction is not the achieved one once refinement protects
+                    # points: keep the candidate that really removes the most
+                    if reduction_of(candidate) > reduction_of(best):
+                        best = candidate
                 else:
                     hi = mid
             return best

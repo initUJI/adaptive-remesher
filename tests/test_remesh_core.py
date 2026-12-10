@@ -737,7 +737,7 @@ def test_weld_coincident_merges_private_copies_and_carries_the_mask():
 
 
 def test_decimate_with_mask_welds_private_vertex_copies():
-    sphere = pv.Sphere(theta_resolution=60, phi_resolution=60).triangulate()
+    sphere = pv.Sphere(theta_resolution=30, phi_resolution=30).triangulate()
     mesh = _exploded(sphere)
     settings = DecimationSettings(engine=ENGINE_QEM, reduction_pct=80.0)
 
@@ -901,3 +901,26 @@ def test_weld_seam_gaps_leaves_a_non_manifold_mesh_alone_and_pymeshlab_keeps_wor
     assert out.n_cells == 3
     sphere = pv.Sphere(theta_resolution=10, phi_resolution=10).triangulate()
     assert _weld_seam_gaps(sphere).n_cells == sphere.n_cells  # a later PyMeshLab call still works
+
+
+def test_pymeshlab_still_works_after_masked_pipelines_with_lowering():
+    import pymeshlab
+
+    rng = np.random.default_rng(0)
+    for seed_scale in (0.04, 0.08):
+        mesh = pv.Sphere(theta_resolution=30, phi_resolution=30).triangulate()
+        mesh.points = mesh.points * (1 + seed_scale * rng.standard_normal((mesh.n_points, 1)))
+        mask = np.zeros(mesh.n_points, dtype=bool)
+        mask[mesh.points[:, 2] > 0.4] = True
+        result = run_decimation_pipeline(
+            mesh, DecimationSettings(engine=ENGINE_QEM, reduction_pct=97.0),
+            ProtectionSettings(protect_uv_seams=False, auto_error_protection=True, error_threshold_pct=0.5,
+                               lower_reduction_if_needed=True),
+            manual_mask=mask,
+        )
+        assert result.mesh.n_cells > 0
+        # a corrupted native state (an exception left behind by a PyMeshLab filter) crashes a later load
+        ms = pymeshlab.MeshSet()
+        ms.add_mesh(pymeshlab.Mesh(vertex_matrix=np.asarray(mesh.points, dtype=float),
+                                   face_matrix=np.asarray(mesh.regular_faces, dtype=np.int32)))
+        assert ms.current_mesh().face_number() == mesh.n_cells
