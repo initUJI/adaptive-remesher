@@ -1,7 +1,7 @@
 {
  "summary": {
   "n": 12,
-  "ratio_median": 0.9424261987768954,
+  "ratio_median": 0.9379659959511384,
   "ratio_min": 0.6086039327959014,
   "ratio_max": 1.0673151750972762
  },
@@ -9,11 +9,11 @@
   {
    "model": "AnisotropyBarnLamp",
    "input_tris": 10203,
-   "output_tris": 6719,
-   "app_max_pct": 0.9427,
-   "meshlab_hausdorff_pct": 1.0014,
-   "meshlab_result_to_source_pct": 1.0014,
-   "meshlab_source_to_result_pct": 0.4412
+   "output_tris": 6439,
+   "app_max_pct": 0.9485,
+   "meshlab_hausdorff_pct": 1.0172,
+   "meshlab_result_to_source_pct": 1.0172,
+   "meshlab_source_to_result_pct": 0.1249
   },
   {
    "model": "ChronographWatch",
@@ -27,7 +27,7 @@
   {
    "model": "DamagedHelmet",
    "input_tris": 15452,
-   "output_tris": 3278,
+   "output_tris": 3230,
    "app_max_pct": 0.7794,
    "meshlab_hausdorff_pct": 0.8713,
    "meshlab_result_to_source_pct": 0.8305,
@@ -54,11 +54,11 @@
   {
    "model": "GlassHurricaneCandleHolder",
    "input_tris": 4126,
-   "output_tris": 1474,
-   "app_max_pct": 0.9507,
-   "meshlab_hausdorff_pct": 1.0933,
-   "meshlab_result_to_source_pct": 1.0933,
-   "meshlab_source_to_result_pct": 1.0624
+   "output_tris": 1494,
+   "app_max_pct": 0.9679,
+   "meshlab_hausdorff_pct": 1.2016,
+   "meshlab_result_to_source_pct": 1.0914,
+   "meshlab_source_to_result_pct": 1.2016
   },
   {
    "model": "IridescenceLamp",
@@ -90,7 +90,7 @@
   {
    "model": "MosquitoInAmber",
    "input_tris": 14349,
-   "output_tris": 8781,
+   "output_tris": 8739,
    "app_max_pct": 0.7444,
    "meshlab_hausdorff_pct": 0.7618,
    "meshlab_result_to_source_pct": 0.7618,

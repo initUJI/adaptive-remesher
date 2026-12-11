@@ -1,19 +1,19 @@
 model,input_tris,ours_reduction_pct,ours_error_pct,MeshLab_reduction_pct,MeshLab_error_pct,MeshLab_runtime_s,fast-simplification_reduction_pct,fast-simplification_error_pct,fast-simplification_runtime_s
-Sculpture of man and woman (Egyptian excavation),59996,98.96,0.8711,98.23,0.8828,4.0,98.23,0.6475,2.3
-"1993.165 Statuette of a Woman: ""The Stargazer""",15000,97.76,0.8171,95.91,0.7521,0.9,97.45,0.8785,0.5
-Statuette of a Woman in Hunting Clothes,130504,98.94,0.9713,98.23,0.8203,9.1,98.23,0.5789,5.0
-Barrel 03,1473,65.31,0.9414,54.92,0.8543,0.1,70.47,0.9673,0.1
-Carrot Cake,13790,76.54,0.9486,87.4,0.9836,0.9,78.9,0.9084,0.9
+Sculpture of man and woman (Egyptian excavation),59996,98.96,0.8711,98.23,0.8828,4.2,98.23,0.6475,2.4
+"1993.165 Statuette of a Woman: ""The Stargazer""",15000,97.76,0.8171,95.91,0.7521,0.9,97.45,0.8785,0.6
+Statuette of a Woman in Hunting Clothes,130504,98.94,0.9713,98.23,0.8203,9.6,98.23,0.5789,5.2
+Barrel 03,1473,65.58,0.9414,54.92,0.8543,0.1,70.47,0.9673,0.1
+Carrot Cake,13790,86.83,0.9424,87.4,0.9836,1.0,78.9,0.9084,1.0
 Carved Wooden Elephant,2752,78.42,0.95,72.75,0.9326,0.2,58.79,0.805,0.2
 Bolt Cutters 01,3410,87.27,0.6444,87.42,0.9862,0.2,87.45,0.7937,0.2
-Drill 01,2926,77.14,0.8372,75.8,0.9456,0.2,69.62,0.98,0.2
-Trilobite: Agnostid,211874,99.01,0.947,98.23,0.9317,17.5,98.23,0.8658,10.2
-Blastoid: Pentremites godani (PRI 70771),446670,99.0,0.3959,98.23,0.3905,38.0,98.23,0.567,20.7
-Vertebrate: T. rex tooth (PRI 55205),108958,96.05,0.9421,0.0,,19.0,78.89,0.3796,7.8
-Weisshai Great White Shark,5912,95.3,0.9609,92.05,0.6444,0.4,85.08,0.6047,0.3
-Vegetable Garden,16694,85.25,0.9751,78.12,0.8907,1.3,75.03,0.5608,1.1
+Drill 01,2926,77.48,0.8372,75.8,0.9456,0.2,69.62,0.98,0.2
+Trilobite: Agnostid,211874,99.01,0.947,98.23,0.9317,18.1,98.23,0.8658,10.4
+Blastoid: Pentremites godani (PRI 70771),446670,99.0,0.3959,98.23,0.3905,38.2,98.23,0.567,20.9
+Vertebrate: T. rex tooth (PRI 55205),108958,96.05,0.9421,0.0,,19.1,78.89,0.3796,7.9
+Weisshai Great White Shark,5912,95.6,0.9609,92.05,0.6444,0.4,85.08,0.6047,0.3
+Vegetable Garden,16694,85.56,0.9751,78.12,0.8907,1.3,75.03,0.5608,1.1
 "Curled Rat netsuke, test scan",63998,94.3,0.996,20.11,0.3481,6.8,73.48,0.5259,3.6
-Stanford Bunny (reconstruction),69451,95.88,0.3772,96.68,0.5865,4.5,84.31,0.9582,3.1
-Stanford Armadillo (reconstruction),345944,99.0,0.6681,98.23,0.443,33.9,98.23,0.3913,21.8
-Electrocardiograph Machine (AI-generated),1869988,99.0,0.1352,98.23,0.1305,307.3,98.23,0.3634,220.1
+Stanford Bunny (reconstruction),69451,96.19,0.5918,96.68,0.5865,4.5,84.31,0.9582,3.1
+Stanford Armadillo (reconstruction),345944,99.0,0.6681,98.23,0.443,34.0,98.23,0.3913,18.3
+Electrocardiograph Machine (AI-generated),1869988,99.0,0.1352,98.23,0.1305,291.7,98.23,0.3634,217.9
 Realistic Heart (AI-generated),31400,94.66,0.9934,92.04,0.9556,2.9,95.13,0.9563,2.1

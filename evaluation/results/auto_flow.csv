@@ -1,20 +1,20 @@
-model,category,in_dataset,input_tris,output_tris,reduction_pct,reduction_lowered_to_pct,geometry_error_pct,runtime_s,flow_cut_seams,flow_new_atlas,flow_bake_normal,textured,base_error_mean_pct,base_error_p95_pct,emissive_error_mean_pct,emissive_error_p95_pct,shading_normal_p95_deg,occlusion_error_mean_pct,shading_normal_mean_deg,normal_error_p95_deg,roughness_error_p95_pct,occlusion_error_p95_pct,metallic_error_mean_pct,normal_error_mean_deg,roughness_error_mean_pct,metallic_error_p95_pct
-Sculpture of man and woman (Egyptian excavation),Characters,True,59996,5998,90.0,,0.2404,21.8,True,True,False,True,0.3266,0.9677,0.3266,0.9677,,,,,,,,,,
-"1993.165 Statuette of a Woman: ""The Stargazer""",Characters,True,15000,1498,90.01,,0.4603,24.69,True,True,True,True,0.3866,1.3872,,,2.9702,0.3008,0.8547,38.6465,2.9802,0.8315,0.0,13.4916,0.6744,0.0
-Statuette of a Woman in Hunting Clothes,Characters,True,130504,13050,90.0,,0.1539,27.89,True,True,True,True,0.3968,1.1244,,,1.6694,,0.539,13.7931,1.0504,,0.0,5.384,0.3699,0.0
-Barrel 03,Objects,True,1473,505,65.72,65.625,0.896,24.39,False,True,True,True,0.8474,3.1947,,,10.7193,,2.7897,54.6006,5.33,,1.1046,10.1567,1.6616,2.8527
-Carrot Cake,Objects,True,13790,3269,76.29,81.25,0.9486,107.41,False,True,True,True,0.9503,3.0981,,,17.3826,,4.8355,68.6464,6.9588,,0.3217,23.8548,1.6249,1.269
-Carved Wooden Elephant,Objects,True,2752,602,78.12,78.125,0.95,19.12,False,True,True,True,0.5701,1.8689,,,4.6582,,1.2866,44.9375,4.4343,,1.2446,16.5415,1.2446,4.4343
-Bolt Cutters 01,Mechanical,True,3410,443,87.01,86.875,0.6444,26.72,False,True,True,True,1.1074,4.1255,,,22.9926,,6.0898,70.3437,4.8634,,2.5016,28.6033,1.3491,8.7885
-Drill 01,Mechanical,True,2926,675,76.93,76.875,0.8372,23.07,False,True,True,True,0.9868,1.5688,,,13.0327,,3.5691,69.8048,2.0748,,0.2868,20.4543,0.638,0.8331
-Trilobite: Agnostid,Organic,True,211874,21175,90.01,,0.7993,34.25,True,True,False,True,0.2292,0.6946,,,,,,,,,,,,
-Blastoid: Pentremites godani (PRI 70771),Organic,True,446670,44659,90.0,,0.3431,46.39,True,True,False,True,0.1327,0.5268,0.1327,0.5268,,,,,,,,,,
-Vertebrate: T. rex tooth (PRI 55205),Organic,True,108958,10976,89.93,,0.7359,33.32,True,True,False,True,0.5228,1.7381,,,,,,,,,,,,
-Weisshai Great White Shark,Scanned,True,5912,660,88.84,,0.5829,0.11,True,False,False,False,,,,,,,,,,,,,,
-Vegetable Garden,Scanned,True,16694,2398,85.64,85.625,0.9751,3.95,False,False,False,False,,,,,,,,,,,,,,
-"Curled Rat netsuke, test scan",Scanned,True,63998,6449,89.92,,0.6926,24.76,True,True,False,True,0.1686,0.5234,,,,,,,,,,,,
-Stanford Bunny (reconstruction),Scanned,True,69451,6944,90.0,,0.228,0.62,False,False,False,False,,,,,,,,,,,,,,
-Stanford Armadillo (reconstruction),Scanned,True,345944,34594,90.0,,0.1032,5.05,False,False,False,False,,,,,,,,,,,,,,
-Electrocardiograph Machine (AI-generated),Generated,True,1869988,186995,90.0,,0.0415,40.79,False,False,False,False,,,,,,,,,,,,,,
-Realistic Heart (AI-generated),Generated,True,31400,3128,90.04,,0.8272,24.11,False,True,False,True,0.3181,0.9127,,,,,,,,,,,,
-"Meshy AI doctor (T-pose, extra)",Generated,False,460224,45968,90.01,,0.2368,55.68,True,True,False,True,0.3361,1.6552,,,,,,,,,,,,
+model,category,in_dataset,input_tris,output_tris,reduction_pct,reduction_lowered_to_pct,geometry_error_pct,runtime_s,flow_cut_seams,flow_new_atlas,flow_bake_normal,textured,base_error_mean_pct,base_error_p95_pct,emissive_error_mean_pct,emissive_error_p95_pct,normal_error_p95_deg,occlusion_error_p95_pct,shading_normal_p95_deg,roughness_error_mean_pct,occlusion_error_mean_pct,normal_error_mean_deg,metallic_error_mean_pct,roughness_error_p95_pct,metallic_error_p95_pct,shading_normal_mean_deg
+Sculpture of man and woman (Egyptian excavation),Characters,True,59996,5998,90.0,,0.2404,21.57,True,True,False,True,0.3266,0.9677,0.3266,0.9677,,,,,,,,,,
+"1993.165 Statuette of a Woman: ""The Stargazer""",Characters,True,15000,1498,90.01,,0.4603,23.8,True,True,True,True,0.3866,1.3872,,,38.6465,0.8315,2.9702,0.6744,0.3008,13.4916,0.0,2.9802,0.0,0.8547
+Statuette of a Woman in Hunting Clothes,Characters,True,130504,13050,90.0,,0.1539,27.41,True,True,True,True,0.3968,1.1244,,,13.7931,,1.6694,0.3699,,5.384,0.0,1.0504,0.0,0.539
+Barrel 03,Objects,True,1473,505,65.72,65.625,0.896,23.24,False,True,True,True,0.8474,3.1947,,,54.6006,,10.7193,1.6616,,10.1567,1.1046,5.33,2.8527,2.7897
+Carrot Cake,Objects,True,13790,2924,78.8,78.75,0.7657,104.35,False,True,True,True,0.6433,1.728,,,67.7376,,9.5283,1.0269,,22.7174,0.2503,3.9055,0.9329,3.3378
+Carved Wooden Elephant,Objects,True,2752,602,78.12,78.125,0.95,19.45,False,True,True,True,0.5701,1.8689,,,44.9375,,4.6582,1.2446,,16.5415,1.2446,4.4343,4.4343,1.2866
+Bolt Cutters 01,Mechanical,True,3410,432,87.33,87.1875,0.6444,26.38,False,True,True,True,1.115,4.1551,,,70.9667,,23.0804,1.3587,,28.5974,2.5029,4.9157,9.0361,6.0931
+Drill 01,Mechanical,True,2926,667,77.2,77.1875,0.8372,23.69,False,True,True,True,1.0175,1.6003,,,70.2201,,13.3757,0.6436,,19.8825,0.2899,2.1549,0.8262,3.5553
+Trilobite: Agnostid,Organic,True,211874,21175,90.01,,0.7993,34.32,True,True,False,True,0.2292,0.6946,,,,,,,,,,,,
+Blastoid: Pentremites godani (PRI 70771),Organic,True,446670,44659,90.0,,0.3431,43.81,True,True,False,True,0.1327,0.5268,0.1327,0.5268,,,,,,,,,,
+Vertebrate: T. rex tooth (PRI 55205),Organic,True,108958,10976,89.93,,0.7359,34.21,True,True,False,True,0.5228,1.7381,,,,,,,,,,,,
+Weisshai Great White Shark,Scanned,True,5912,660,88.84,,0.5829,0.1,True,False,False,False,,,,,,,,,,,,,,
+Vegetable Garden,Scanned,True,16694,2398,85.64,85.625,0.9751,5.19,False,False,False,False,,,,,,,,,,,,,,
+"Curled Rat netsuke, test scan",Scanned,True,63998,6449,89.92,,0.6926,24.81,True,True,False,True,0.1686,0.5234,,,,,,,,,,,,
+Stanford Bunny (reconstruction),Scanned,True,69451,6944,90.0,,0.228,0.67,False,False,False,False,,,,,,,,,,,,,,
+Stanford Armadillo (reconstruction),Scanned,True,345944,34594,90.0,,0.1032,5.41,False,False,False,False,,,,,,,,,,,,,,
+Electrocardiograph Machine (AI-generated),Generated,True,1869988,186995,90.0,,0.0415,40.86,False,False,False,False,,,,,,,,,,,,,,
+Realistic Heart (AI-generated),Generated,True,31400,3128,90.04,,0.8272,24.32,False,True,False,True,0.3181,0.9127,,,,,,,,,,,,
+"Meshy AI doctor (T-pose, extra)",Generated,False,460224,45968,90.01,,0.2368,61.16,True,True,False,True,0.3361,1.6552,,,,,,,,,,,,
