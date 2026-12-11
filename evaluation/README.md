@@ -103,7 +103,7 @@ exceeds it, and on 1 (vegetable garden) the reverse.
 - **`experiment_error_bounded.py`** — Experiment B's configuration through
   `run_decimation_pipeline` with `lower_reduction_if_needed` on. All 18 meshes
   end within the 1% threshold (max 0.98%): 12 keep 90%; barrel 65.7%, carrot
-  cake 76.3%, elephant 78.1%, drill 76.9%, bolt cutters 87.0%, vegetable garden
+  cake 78.8%, elephant 78.1%, drill 77.2%, bolt cutters 87.3%, vegetable garden
   85.6% (refinement alone: 6 meshes above the threshold, and 1.6% and -0.4%
   reduction on two). MeshLab/fast-simplification on welded input at the same
   reduction deviate more than the result on all six (0.87-1.71% / 0.79-2.21%). Run:
@@ -276,11 +276,11 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   simplification. Each baseline (MeshLab QEM and fast-simplification, on welded input) has its
   reduction bisected (7 steps, ceiling 98.2%) to the highest value whose bidirectional maximum
   error stays within 1% of the diagonal; the application's flow is run with a 99% request
-  (`error_bounded_qem_99.json`: refinement, then the reduction lowered in steps of 5 points until
-  the 1% holds). Median reduction within the bound: application 95.6%, MeshLab 92.0%,
+  (`error_bounded_qem_99.json`: refinement, then the reduction lowered in steps of 2.5 points until
+  the 1% holds). Median reduction within the bound: application 95.8%, MeshLab 92.0%,
   fast-simplification 86.3%. All 18 meshes end within the bound (max 0.996%). The application reaches the best baseline (within 0.5 points) on
-  15/18 meshes; it is clearly below it on three: barrel (65.3% vs 70.5%), carrot cake (76.5% vs
-  87.4%) and Stanford Bunny (95.9% vs 96.7%). MeshLab returns 0% on the
+  16/18 meshes; it is more than 0.5 points below it on two: barrel (65.6% vs 70.5%) and carrot cake
+  (86.8% vs 87.4%). MeshLab returns 0% on the
   T. rex tooth and 20.1% on the netsuke (bisection assumes the error grows with the reduction; it may not there). The
   baselines do not protect anything and have no refinement step, so this measures reduction at
   equal error, not the preservation the application also guarantees. Run:

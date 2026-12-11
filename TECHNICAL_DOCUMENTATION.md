@@ -760,12 +760,12 @@ meshes a 90% request cannot meet a 1% error limit, and protecting violating
 vertices cannot help: partial protection leaves the error unchanged (tested with
 a worst-error-first budget, reverted) and full protection keeps the mesh.
 `lower_reduction_to_meet_error` scans requested reductions downward in steps of
-`reduction_step_pct` (5; the error is not monotonic in the reduction, so no
+`reduction_step_pct` (2.5; the error is not monotonic in the reduction, so no
 bisection) with the pre-refinement mask and returns the first result within the
 threshold. `run_decimation_pipeline` runs it when refinement fails the threshold
 or keeps less than `reduction - step`, and keeps the candidate if refinement
 failed or the candidate reduces more. Evaluation: all 18 meshes within 1%
-(barrel 65.7%, carrot cake 76.3%, elephant 78.1%, drill 76.9%, bolt cutters 87.0%, others 90%; after the coarse scan, 3 bisection steps recover part of the 5-point step).
+(barrel 65.7%, carrot cake 78.8%, elephant 78.1%, drill 77.2%, bolt cutters 87.3%, others 90%; after the coarse scan, 3 bisection steps recover part of the 2.5-point step).
 
 **Cutting faces at UV seams (`split_faces_at_seams`).** The texture error of a
 decimated result comes almost entirely from the UV transfer (geometry floor 0.05%
