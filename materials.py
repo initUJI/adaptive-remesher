@@ -1087,7 +1087,7 @@ NEW_ATLAS_SIZE = 2048  # the smallest atlas; `atlas_size` raises it for models w
 def atlas_size(high: pv.PolyData, maps) -> int:
     """Pixels per side of the new atlas: the texels `high` actually uses (the UV area of each face times
     the pixels of its material's map, so a texture that repeats counts every repeat) packed at about
-    80 % occupancy, rounded to the nearest power of two between `NEW_ATLAS_SIZE` and 4096. A fabric
+    80 % occupancy, rounded to the power of two below unless the need exceeds it by 25 %, between `NEW_ATLAS_SIZE` and 4096. A fabric
     that tiles 40 times does not fit a 2048 atlas without losing detail (floor error 3.7 % at 2048,
     1.9 % at 4096 on a damask chair)."""
     uv = high.active_texture_coordinates
@@ -1104,7 +1104,9 @@ def atlas_size(high: pv.PolyData, maps) -> int:
             needed += float(area[ids == i].sum()) * image.shape[0] * image.shape[1]
     if not np.isfinite(needed) or needed <= 0:
         return NEW_ATLAS_SIZE
-    side = 2 ** round(np.log2(np.sqrt(needed / 0.8)))
+    side = np.sqrt(needed / 0.8)
+    lower = 2 ** int(np.floor(np.log2(side)))
+    side = 2 * lower if side > 1.25 * lower else lower  # up only when the need clearly exceeds the lower size
     return int(min(4096, max(NEW_ATLAS_SIZE, side)))
 
 

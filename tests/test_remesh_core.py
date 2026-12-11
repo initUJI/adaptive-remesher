@@ -924,3 +924,19 @@ def test_pymeshlab_still_works_after_masked_pipelines_with_lowering():
         ms.add_mesh(pymeshlab.Mesh(vertex_matrix=np.asarray(mesh.points, dtype=float),
                                    face_matrix=np.asarray(mesh.regular_faces, dtype=np.int32)))
         assert ms.current_mesh().face_number() == mesh.n_cells
+
+
+def test_atlas_size_rounds_up_only_when_the_need_clearly_exceeds_the_lower_size():
+    import materials
+
+    def size_for(side):
+        mesh = pv.Plane(i_resolution=1, j_resolution=1).triangulate()
+        mesh.active_texture_coordinates = np.asarray(mesh.points)[:, :2] * 0 + np.array([[0, 0], [1, 0], [0, 1], [1, 1]])
+        px = int(round(side * np.sqrt(0.8)))
+        maps = materials.MaterialMaps(base=np.zeros((px, px, 3), dtype=np.uint8))
+        return materials.atlas_size(mesh, maps)
+
+    assert size_for(2300) == 2048  # 12% above 2048
+    assert size_for(2700) == 4096  # 32% above
+    assert size_for(900) == 2048   # never below the minimum
+    assert size_for(9000) == 4096  # never above the cap
