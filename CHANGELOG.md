@@ -4,6 +4,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed (finer lowering)
+- `reduction_step_pct` 5.0 -> 2.5, and the bisection keeps the candidate that really removes the most
+  triangles (the requested reduction is not the achieved one once refinement protects points). Carrot
+  cake at a 99% request: 76.5% -> 86.8% (best baseline 87.4%); all 18 meshes still within 1%. Hold-out
+  (experiments re-run): colour median 0.82%, 42 of 53 meshes below 2% (79%): the 80% criterion is no
+  longer met (before 43, 81%). The change is a single mesh crossing 2% (a 2,470-triangle model, 1.95% ->
+  2.37%, whose colour error is not what the lowering optimises); it was not tuned away.
+- Test: PyMeshLab still loads a mesh after masked pipelines with lowering.
+
 ### Changed (lowering with refinement)
 - `lower_reduction_to_meet_error` runs `refine_by_error` at each lowering step and rejects a step whose
   reduction falls more than one step below the target (refinement kept most of the mesh). At a 99%
