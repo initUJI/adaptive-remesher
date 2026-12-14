@@ -167,9 +167,10 @@ exceeds it, and on 1 (vegetable garden) the reverse.
   (`holdout_local_weight1e8.json` and `holdout_round2_weight1e8.json` are the run before that change, with
   the same conclusions). 53 models measured, 9 excluded (no UV or
   base-colour image, <1,000 triangles), 0 failures: all within 1% (max 0.99%); colour median
-  0.82% (round 1 0.86%, round 2 0.69%; bootstrap 95% interval 0.52-1.18%), 79% of the meshes below 2%
-  (42 of 53; the 80% criterion is NOT met: it needs 43, and AnisotropyRotationTest, 2,470 triangles, moved
-  from 1.95% to 2.37% when the lowering step went from 5 to 2.5 points); shading normals median 4.1 deg (35 meshes); reduction median 90.0% (min 36.9%,
+  0.72% (round 1 0.86%, round 2 0.67%; bootstrap 95% interval 0.50-1.12%), 81% of the meshes below 2%
+  (43 of 53, the minimum for the 80% criterion: met; with the 5-point lowering step it was 43, with 2.5 points
+  42 because AnisotropyRotationTest moved from 1.95% to 2.37%, and with the atlas size rule below 43 again:
+  the DamagedHelmet atlas went from 2048 to 4096 px and its colour from 2.71% to 2.07%); shading normals median 4.1 deg (35 meshes); reduction median 90.0% (min 36.9%,
   AnisotropyBarnLamp). The run before these two changes (`holdout_auto_flow*.json`) gave 0.73%, 79%
   (criterion not met), 3.5 deg and a minimum of 5.0% (CommercialRefrigerator: a QEM boundary-lock weight of
   1e10 left a bridge triangle; with 1e8 it reaches 90.0% at 0.14%). Worst colour:

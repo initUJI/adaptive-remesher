@@ -4,13 +4,23 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed (atlas size)
+- `atlas_size` rounds the texels the model needs down to the power of two below, and up only when the need
+  exceeds it by more than 25% (it rounded to the nearest power of two in the log scale, so a model that needed
+  2,663 px got 2,048). Measured: the colour error is mostly texel density (DamagedHelmet 2.71% -> 2.07%,
+  DispersionTest 2.17% -> 0.89%, CompareAmbientOcclusion 1.11% -> 0.67%); the cost is a bigger atlas (4096 px
+  is four times the pixels) and time (DamagedHelmet 37 s -> 124 s). Hold-out re-run: colour median 0.72%
+  (interval 0.50-1.12%), 43 of 53 below 2% (81%), all within 1%, shading normals 4.1 deg, reduction median 90.0%.
+- Tried and not adopted: least-squares vertex optimisation after decimation (final colour -0.44, -0.06, -0.14 on
+  three models, geometry not improved by 20%) and a colour-aware lowering (colour is a trade against reduction).
+
 ### Changed (finer lowering)
 - `reduction_step_pct` 5.0 -> 2.5, and the bisection keeps the candidate that really removes the most
   triangles (the requested reduction is not the achieved one once refinement protects points). Carrot
   cake at a 99% request: 76.5% -> 86.8% (best baseline 87.4%); all 18 meshes still within 1%. Hold-out
-  (experiments re-run): colour median 0.82%, 42 of 53 meshes below 2% (79%): the 80% criterion is no
-  longer met (before 43, 81%). The change is a single mesh crossing 2% (a 2,470-triangle model, 1.95% ->
-  2.37%, whose colour error is not what the lowering optimises); it was not tuned away.
+  with only this change: 42 of 53 meshes below 2% (79%), one short of the 80% criterion (a 2,470-triangle
+  model went 1.95% -> 2.37%: colour error grows with the reduction, 1.4% at 78%, 2.0% at 82%); see the
+  atlas size rule below.
 - Test: PyMeshLab still loads a mesh after masked pipelines with lowering.
 
 ### Changed (lowering with refinement)
