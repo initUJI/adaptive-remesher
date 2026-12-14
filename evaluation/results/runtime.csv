@@ -1,19 +1,19 @@
 model,source_tris,config,t_total_s,t_decimation_s,t_error_s,t_repair_s,t_refine_loop_s_informational,iterations,auto_added_vertices,result_tris
-Sculpture of man and woman (Egyptian excavation),59996,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.7496,0.2336,,,0.5037,1,0,20228
-"1993.165 Statuette of a Woman: ""The Stargazer""",15000,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.3785,0.0516,,,0.3242,2,66,6312
-Statuette of a Woman in Hunting Clothes,130504,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",1.7432,0.6626,,,1.0483,1,0,35952
-Barrel 03,1473,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.0326,0.0094,,,0.0226,1,0,1369
-Carrot Cake,13790,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",1.0366,0.0449,,,0.9881,3,16,11728
-Carved Wooden Elephant,2752,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.0947,0.0129,,,0.0811,2,5,2048
-Bolt Cutters 01,3410,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.0759,0.0233,,,0.0517,1,0,2919
-Drill 01,2926,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.0571,0.0148,,,0.0413,1,0,2302
-Trilobite: Agnostid,211874,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",2.9275,1.2524,,,1.6281,1,0,32065
-Blastoid: Pentremites godani (PRI 70771),446670,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",5.4379,2.9317,,,2.3897,1,0,56648
-Vertebrate: T. rex tooth (PRI 55205),108958,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",1.5755,0.5395,,,1.0132,1,0,21176
-Weisshai Great White Shark,5912,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.2054,0.0266,,,0.1707,2,52,3292
-Vegetable Garden,16694,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.3959,0.0646,,,0.3063,1,0,13858
-"Curled Rat netsuke, test scan",63998,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.8581,0.2959,,,0.5486,1,0,23160
-Stanford Bunny (reconstruction),69451,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.9689,0.1984,,,0.7705,2,10,7775
-Stanford Armadillo (reconstruction),345944,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",4.2152,1.8964,,,2.3188,1,0,48760
-Electrocardiograph Machine (AI-generated),1869988,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",36.539,13.7726,,,22.7664,1,0,186994
-Realistic Heart (AI-generated),31400,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",2.3906,0.1255,,,2.2134,3,200,21402
+Sculpture of man and woman (Egyptian excavation),59996,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.7558,0.2244,,,0.519,1,0,20228
+"1993.165 Statuette of a Woman: ""The Stargazer""",15000,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.3617,0.0531,,,0.3059,2,66,6312
+Statuette of a Woman in Hunting Clothes,130504,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",1.7343,0.6523,,,1.0553,1,0,35952
+Barrel 03,1473,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.0327,0.0094,,,0.0227,1,0,1369
+Carrot Cake,13790,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",1.0033,0.0422,,,0.9576,3,16,11728
+Carved Wooden Elephant,2752,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.0937,0.0126,,,0.0804,2,5,2048
+Bolt Cutters 01,3410,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.0765,0.0239,,,0.0516,1,0,2919
+Drill 01,2926,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.0553,0.0147,,,0.0397,1,0,2302
+Trilobite: Agnostid,211874,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",2.7724,1.117,,,1.6093,1,0,32065
+Blastoid: Pentremites godani (PRI 70771),446670,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",5.1387,2.6916,,,2.3353,1,0,56648
+Vertebrate: T. rex tooth (PRI 55205),108958,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",1.5592,0.5013,,,1.035,1,0,21176
+Weisshai Great White Shark,5912,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.2034,0.0269,,,0.1684,2,52,3292
+Vegetable Garden,16694,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.3891,0.0638,,,0.3009,1,0,13858
+"Curled Rat netsuke, test scan",63998,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",0.8649,0.3021,,,0.5493,1,0,23160
+Stanford Bunny (reconstruction),69451,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",1.0108,0.2186,,,0.7922,2,10,7775
+Stanford Armadillo (reconstruction),345944,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",4.1265,1.8517,,,2.2747,1,0,48760
+Electrocardiograph Machine (AI-generated),1869988,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",37.368,14.0034,,,23.3646,1,0,186994
+Realistic Heart (AI-generated),31400,"Default pipeline (DecimatePro, 90%, UV+auto-error protection)",2.3931,0.1315,,,2.2101,3,200,21402
